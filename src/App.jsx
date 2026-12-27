@@ -592,7 +592,6 @@ function Bracket({ state, teamById }) {
       state={state}
       teamById={teamById}
     />
-    <FightProgramme state={state} teamById={teamById}/>
     <div className="bracket-key"><span className="key-line"/><span>Advancement</span><span className="key-line dashed"/><span>Entry to the grand final</span></div>
     <aside className="bracket-note"><ScrollText/><div><b>Order of combat</b><p>Victors advance in the upper course. The first defeat sends a company to the lower course, where it may continue. A second defeat eliminates it. If the lower-course champion wins the first grand final, a deciding final is held because both finalists then have one defeat.</p></div></aside>
   </div>;
@@ -639,35 +638,54 @@ function BracketLane({ className, label, description, headings, slots, wireType,
   </section>;
 }
 
-function BracketMatch({ id, pair, winner, loser, record, state, teamById, style }) {
-  return <article className="match-card" style={style}>
-    <div className="match-label">{MATCH_LABELS[id]}</div>
-    {pair.map((teamId, index) => {
-      const team = teamId ? teamById(teamId) : null;
-      const fighters = team?.players || [];
-      return <div className={winner === teamId ? "match-entrant winner" : loser === teamId ? "match-entrant defeated" : "match-entrant"} key={index}>
-        <div className="entrant-top">
-          <span className="mini-crests">
-            {fighters.map((fighter, fighterIndex) => <span className="mini-crest" key={fighterIndex} title={fighter.name || "Fighter"}>
-              {fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={12}/>}
-            </span>)}
-          </span>
-          <strong>{team?.name || "To be decided"}</strong>
-          {winner === teamId && <Flag size={12}/>}
-        </div>
-        <div className="entrant-names">{fighters.map(fighter => fighter.name).filter(Boolean).join(" · ") || "Two fighters"}</div>
-      </div>;
-    })}
-    <div className="match-status">{matchStatus(pair, record, winner, teamById)}</div>
-    {pair.every(Boolean) && <div className="match-duel-hint">
-      {record.decider ? "DECIDING DUEL RECORDED" : record.first && record.second && record.first.teamId !== record.second.teamId ? "LEVEL 1–1 · DECIDER REQUIRED" : "TWO RANDOM DUELS · DECIDER IF 1–1"}
-    </div>}
-  </article>;
-}
-
-
 function fighterFor(teamById, teamId, playerIndex) {
   return teamById(teamId)?.players?.[playerIndex] || { name: "Fighter", crest: "" };
+}
+
+function getRecordedBoutScore(pair, record, teamId) {
+  if (!teamId || !pair?.every(Boolean)) return null;
+  return [record.first, record.second, record.decider]
+    .filter(Boolean)
+    .filter(result => result.teamId === teamId).length;
+}
+
+function BracketBout({ label, contestants, result, teamById }) {
+  if (!contestants || contestants.length !== 2 || !contestants.every(Boolean)) return null;
+  const winningTeam = result ? teamById(result.teamId) : null;
+  const winningFighter = result
+    ? fighterFor(teamById, result.teamId, result.playerIndex)
+    : null;
+
+  return <div className={"bracket-bout" + (result ? " recorded" : "")}>
+    <div className="bracket-bout-heading">
+      <strong>{label}</strong>
+      <span>{result ? "VICTORY · " + (winningFighter?.name || winningTeam?.name || "Winner") : "AWAITING RESULT"}</span>
+    </div>
+    <div className="bracket-bout-sides">
+      {contestants.map((contestant, index) => {
+        const team = teamById(contestant.teamId);
+        const fighter = fighterFor(teamById, contestant.teamId, contestant.playerIndex);
+        const isWinner = Boolean(result
+          && result.teamId === contestant.teamId
+          && result.playerIndex === contestant.playerIndex);
+        const isLoser = Boolean(result && !isWinner);
+        return <React.Fragment key={contestant.teamId + "-" + contestant.playerIndex}>
+          <div className={"bracket-bout-side" + (isWinner ? " victor" : "") + (isLoser ? " defeated" : "")}>
+            <span className="bracket-bout-crest">
+              {fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={12}/>}
+            </span>
+            <span className="bracket-bout-identity">
+              <strong>{fighter.name || "Unnamed fighter"}</strong>
+              <small>{team?.name || "Company"}</small>
+            </span>
+            {isWinner && <span className="bracket-bout-mark">WON</span>}
+            {isLoser && <span className="bracket-bout-mark lost">LOST</span>}
+          </div>
+          {index === 0 && <span className="bracket-bout-versus">VS</span>}
+        </React.Fragment>;
+      })}
+    </div>
+  </div>;
 }
 
 function matchStatus(pair, record, winner, teamById) {
@@ -686,74 +704,50 @@ function matchStatus(pair, record, winner, teamById) {
   return "TWO INDIVIDUAL DUELS";
 }
 
-function FightContestant({ contestant, result, teamById }) {
-  const team = teamById(contestant.teamId);
-  const fighter = fighterFor(teamById, contestant.teamId, contestant.playerIndex);
-  const isWinner = Boolean(result && result.teamId === contestant.teamId && result.playerIndex === contestant.playerIndex);
-  const isDefeated = Boolean(result && !isWinner);
-  return <div className={"fight-contestant" + (isWinner ? " winner" : "") + (isDefeated ? " defeated" : "")}>
-    <span className="fight-contestant-crest">{fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={17}/>}</span>
-    <span className="fight-contestant-name"><strong>{fighter.name || "Fighter"}</strong><small>{team?.name || "Company"}</small></span>
-    {isWinner && <Flag size={13}/>}
-  </div>;
-}
+function BracketMatch({ id, pair, winner, loser, record, state, teamById, style }) {
+  const hasPair = pair.every(Boolean);
+  const pairings = hasPair
+    ? getDuelPairings(state, id, pair)
+    : { first: [], second: [] };
+  const split = Boolean(record.first && record.second && record.first.teamId !== record.second.teamId);
+  const sameWinner = Boolean(record.first && record.second && record.first.teamId === record.second.teamId);
+  const scores = hasPair ? pair.map(teamId => getRecordedBoutScore(pair, record, teamId)) : [null, null];
 
-function FightPairing({ label, contestants, result, teamById }) {
-  return <div className={"fight-pairing" + (result ? " has-result" : "")}>
-    <span className="fight-pairing-label">{label}{result ? " · RECORDED" : ""}</span>
-    <div className="fight-pairing-contestants">
-      <FightContestant contestant={contestants[0]} result={result} teamById={teamById}/>
-      <span className="fight-versus">VS</span>
-      <FightContestant contestant={contestants[1]} result={result} teamById={teamById}/>
+  return <article className="match-card" style={style}>
+    <div className="match-label">{MATCH_LABELS[id]}</div>
+    <div className="match-teams">
+      {pair.map((teamId, index) => {
+        const team = teamId ? teamById(teamId) : null;
+        const fighters = team?.players || [];
+        return <div className={winner === teamId ? "match-entrant winner" : loser === teamId ? "match-entrant defeated" : "match-entrant"} key={index}>
+          <span className="mini-crests">
+            {fighters.map((fighter, fighterIndex) => <span className="mini-crest" key={fighterIndex} title={fighter.name || "Fighter"}>
+              {fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={10}/>}
+            </span>)}
+          </span>
+          <strong>{team?.name || "To be decided"}</strong>
+          {winner === teamId && <Flag size={11}/>}
+          {hasPair && <b className="match-team-score">{scores[index]}</b>}
+        </div>;
+      })}
     </div>
-  </div>;
-}
 
-function FightCard({ matchId, pair, state, teamById }) {
-  const record = state.bouts?.[matchId] || {};
-  const pairings = getDuelPairings(state, matchId, pair);
-  const firstTeam = teamById(pair[0]);
-  const secondTeam = teamById(pair[1]);
-  const split = record.first && record.second && record.first.teamId !== record.second.teamId;
-  const sameWinner = record.first && record.second && record.first.teamId === record.second.teamId;
-  const champion = getMatchWinner(state, matchId);
-  return <article className="fight-card">
-    <header className="fight-card-header">
-      <div className="fight-card-title"><span>{MATCH_LABELS[matchId]}</span><h4>{firstTeam?.name || "Company"} <i>vs</i> {secondTeam?.name || "Company"}</h4></div>
-      <span className={"fight-card-status" + (champion ? " complete" : "")}>{matchStatus(pair, record, champion, teamById)}</span>
-    </header>
-    <FightPairing label="DUEL I · RANDOM PAIRING" contestants={pairings.first} result={record.first} teamById={teamById}/>
-    <FightPairing label="DUEL II · RANDOM PAIRING" contestants={pairings.second} result={record.second} teamById={teamById}/>
-    <div className="fight-deciding">
-      <span className="fight-deciding-label">THE DECIDING DUEL</span>
+    {hasPair && <>
+      <BracketBout label="DUEL I" contestants={pairings.first} result={record.first} teamById={teamById}/>
+      <BracketBout label="DUEL II" contestants={pairings.second} result={record.second} teamById={teamById}/>
       {split
-        ? <FightPairing label="WINNERS OF DUELS I & II" contestants={[record.first, record.second]} result={record.decider} teamById={teamById}/>
-        : sameWinner
-          ? <p className="fight-deciding-note not-required">Not required. {teamById(record.first.teamId)?.name || "The company"} won both opening duels.</p>
-          : <div className="fight-deciding-pending">
-              <span>Winner of Duel I</span><b>VS</b><span>Winner of Duel II</span>
-              <small>Only fought if the first two duels finish 1–1.</small>
-            </div>}
-    </div>
+        ? <BracketBout label="DECIDING DUEL · WINNERS MEET" contestants={[record.first, record.second]} result={record.decider} teamById={teamById}/>
+        : <div className={"bracket-decider-note" + (sameWinner ? " not-needed" : "")}>
+            {sameWinner
+              ? "NO DECIDER · " + (teamById(record.first.teamId)?.name || "Company") + " WON BOTH DUELS"
+              : "DECIDER ONLY IF THE SCORE IS 1–1"}
+          </div>}
+      <div className="match-status">{matchStatus(pair, record, winner, teamById)}</div>
+    </>}
+    {!hasPair && <div className="match-status">AWAITING PRECEDING RESULTS</div>}
   </article>;
 }
 
-function FightProgramme({ state, teamById }) {
-  const availableMatches = SECTIONS.flatMap(section => section.matches.map(matchId => ({
-    matchId,
-    pair: getMatchPair(state, matchId)
-  }))).filter(match => match.pair.every(Boolean));
-  if (!availableMatches.length) return null;
-  return <section className="fight-programme">
-    <div className="fight-programme-heading">
-      <div><span>THE INDIVIDUAL PAIRINGS</span><h3>Order of combat</h3></div>
-      <p>Opponents are drawn at random for the two opening duels in every company encounter. If the result is 1–1, the two duel winners meet in the deciding fight.</p>
-    </div>
-    <div className="fight-card-grid">
-      {availableMatches.map(({ matchId, pair }) => <FightCard key={matchId} matchId={matchId} pair={pair} state={state} teamById={teamById}/>)}
-    </div>
-  </section>;
-}
 
 function BoutChoice({ matchId, duelKey, contestant, teamById, selected, onRecord }) {
   const team = teamById(contestant.teamId);
