@@ -32,6 +32,17 @@ npm install
 npm run dev
 ```
 
+## Steward PIN configuration
+
+The Steward's Office uses a server-side PIN check in the Vercel function at `/api/steward`. The PIN is not included in the public frontend source.
+
+Add these Production environment variables in Vercel:
+
+- `STEWARD_PIN`: the four-digit steward PIN.
+- `STEWARD_SESSION_SECRET`: a long, random signing secret used for six-hour HTTP-only sessions.
+
+Redeploy after adding or changing environment variables. Closing the Steward's Office clears the session cookie.
+
 ## Important prototype limitations
 
 This is an early frontend prototype. Data is saved only in the browser's local storage. The steward panel is not authenticated, and tournament changes do not synchronise between devices. The secure shared database, administrator sign-in, production image storage and hosting configuration are planned next. Do not enter private information until those features are implemented.
