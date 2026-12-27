@@ -934,3 +934,74 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
 .match-status{font-size:8.5px;line-height:1.2}
 .bracket-wires .wire{stroke-width:1.7}
 .bracket-wires .wire-final{stroke-width:1.6;stroke-dasharray:2 5}
+
+
+/* Compact four-column bracket: all stages fit in the page width */
+.bracket-page{
+  width:100%;
+  max-width:1500px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.bracket-scroll{
+  width:100%;
+  overflow-x:hidden;
+  padding:0 0 12px;
+}
+.bracket-canvas{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+.stage-headings{
+  width:100%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.bracket-columns{
+  width:100%;
+  height:2109.4px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.bracket-wires{
+  width:100%;
+  height:2109.4px;
+}
+.bracket-stage{
+  width:100%;
+  min-width:0;
+}
+.stage-track{
+  width:100%;
+  height:2109.4px;
+  grid-template-rows:repeat(7,265px);
+  row-gap:42.4px;
+}
+.match-card{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:265px;
+}
+.grand-final-feed{
+  width:100%;
+  max-width:100%;
+  height:129.6px;
+}
+.bracket-wires .wire-final{
+  stroke-width:1.6;
+  stroke-dasharray:2 4;
+}
+@media(max-width:1100px){
+  .bracket-scroll{overflow-x:auto}
+  .bracket-canvas{width:1200px;min-width:1200px;max-width:none}
+  .stage-headings,.bracket-columns{
+    grid-template-columns:repeat(4,279px);
+    gap:25px;
+  }
+  .bracket-columns{width:1200px}
+  .bracket-wires{width:1200px}
+  .bracket-stage,.stage-track{width:279px}
+  .match-card{width:279px}
+}
