@@ -560,7 +560,7 @@ function Bracket({ state, teamById }) {
   const winnerSlots = [
     [{ id: "W1-0", row: 1 }, { id: "W1-1", row: 3 }, { id: "W1-2", row: 5 }, { id: "W1-3", row: 7 }],
     [{ id: "W2-0", row: 2 }, { id: "W2-1", row: 6 }],
-    [{ id: "W3-0", row: 4 }],
+    [{ id: "W3-0", row: 4 }, { kind: "note", row: 5, message: "Losing company drops to the Losers Bracket Final" }],
     [{ id: "GF1-0", row: 4 }, ...(getMatchPair(state, "GF2-0").every(Boolean) ? [{ id: "GF2-0", row: 5 }] : [])]
   ];
   const loserSlots = [
@@ -622,7 +622,7 @@ function BracketLane({ className, label, description, headings, slots, wireType,
               {Array.from({ length: 7 }, (_, rowIndex) => {
                 const slot = stageSlots.find(item => item.row === rowIndex + 1);
                 if (!slot) return <div className="stage-empty" key={rowIndex} style={{ gridRow: rowIndex + 1 }}/>;
-                if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>Lower bracket winner advances to the grand final</span></div>;
+                if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>{slot.message || "Lower bracket winner advances to the grand final"}</span></div>;
                 const pair = getMatchPair(state, slot.id);
                 const winner = getMatchWinner(state, slot.id);
                 const loser = getMatchLoser(state, slot.id);
