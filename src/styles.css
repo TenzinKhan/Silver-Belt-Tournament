@@ -231,3 +231,39 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .bout-choice{min-height:44px}
   .bracket-note{max-width:none}
 }
+
+/* Readability pass: bracket is enlarged by 50% */
+.bracket-page{max-width:1840px;padding-left:42px;padding-right:42px}
+.bracket-canvas{width:1783.5px;min-width:1783.5px}
+.stage-headings{grid-template-columns:repeat(5,307.5px);gap:63px;min-height:55.5px;margin-bottom:12px}
+.stage-headings>div{font-size:12px;letter-spacing:1.6px}
+.bracket-columns{height:1194px;grid-template-columns:repeat(5,307.5px);gap:63px}
+.bracket-wires{width:1783.5px;height:1194px}
+.bracket-wires .wire{stroke-width:2.4}
+.bracket-wires .wire-final{stroke-width:2.55;stroke-dasharray:7.5 7.5}
+.bracket-stage{width:307.5px}
+.stage-track{height:1194px;grid-template-rows:repeat(7,150px);row-gap:24px}
+.match-card{height:144px;padding:9px 12px 8px}
+.match-label{height:15px;line-height:15px;font-size:10.5px;letter-spacing:.98px;margin-bottom:3px}
+.match-entrant{height:40.5px}
+.entrant-top{height:22.5px;gap:7.5px}
+.entrant-top>strong{font-size:18px}
+.mini-crests{gap:3px}
+.mini-crest{width:22.5px;height:25.5px}
+.entrant-names{font-size:12.75px;line-height:15px;padding-left:57px}
+.match-status{font-size:9.75px;line-height:13.5px;letter-spacing:.8px;margin-top:1.5px}
+.grand-final-feed{height:144px;padding:18px 15px;gap:10px;font-size:19.5px}
+.bracket-key{font-size:13.5px;gap:12px;margin:6px 0 37px}
+.key-line{width:40.5px;border-top-width:3px}
+.bracket-note{max-width:1380px;padding:22.5px 28px;gap:18px}
+.bracket-note b{font-size:25.5px}
+.bracket-note p{font-size:19.5px;line-height:1.55}
+.lane-heading{gap:19.5px;padding-bottom:19.5px;margin-bottom:22.5px}
+.lane-ornament{font-size:31.5px}
+.lane-heading h2{font-size:22.5px;letter-spacing:2.4px;margin-bottom:4.5px}
+.lane-heading p{font-size:19.5px}
+@media(max-width:800px){
+  .bracket-page{padding-left:18px;padding-right:18px}
+  .bracket-canvas{width:1783.5px;min-width:1783.5px}
+  .bracket-scroll{margin-right:-4px}
+}
