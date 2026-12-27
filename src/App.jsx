@@ -454,7 +454,7 @@ function matchStatus(pair, record, winner, teamById) {
   if (winner) {
     return sameWinner
       ? (teamById(winner)?.name || "Company") + " ADVANCES · 2–0"
-      : (teamById(winner)?.name || "Company") + " ADVANCES · DECIDER";
+      : (teamById(winner)?.name || "Company") + " ADVANCES · 2–1";
   }
   if (split) return "LEVEL AT 1–1 · DECIDING DUEL";
   if (first || second) return "ONE OF TWO DUELS RECORDED";
@@ -532,7 +532,7 @@ function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, 
         <button className="text-danger" onClick={onResetAll}>Restore sample entries</button>
       </div>
       {hasDraw && <section className="result-entry">
-        <div className="bracket-title"><span>✦</span><div><b>RECORD MATCH RESULTS</b><small>Select the victorious company for each completed match.</small></div></div>
+        <div className="bracket-title"><span>✦</span><div><b>RECORD INDIVIDUAL DUELS</b><small>Record both fighter bouts. If the result is 1–1, the two bout winners meet in a deciding duel.</small></div></div>
         {SECTIONS.map(section => section.matches.map(matchId => {
           if (matchId === "GF2-0" && !getMatchPair(state, matchId).every(Boolean)) return null;
           const pair = getMatchPair(state, matchId);
