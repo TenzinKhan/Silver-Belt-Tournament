@@ -1,18 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createClient } from "@supabase/supabase-js";
 import { Shield, Swords, ScrollText, Settings, Shuffle, Plus, Trash2, Upload, ChevronRight, Flag, X, Trophy, ArrowUpRight } from "lucide-react";
 import "./styles.css";
 
-const STORAGE_KEY = "silver-belt-tournament-v1";
+const TOURNAMENT_ROW_ID = "00000000-0000-4000-8000-000000000001";
 
 function makeBlankPlayer(name) {
   return { name: name || "", crest: "" };
 }
-
-const initialTeams = Array.from({ length: 8 }, (_, i) => ({
-  id: crypto.randomUUID(),
-  name: "House " + String.fromCharCode(65 + i),
-  players: [makeBlankPlayer("First competitor"), makeBlankPlayer("Second competitor")]
-}));
 
 const SECTIONS = [
   { id: "upperFirst", title: "The upper course", subtitle: "First round · quarter-finals", matches: ["W1-0", "W1-1", "W1-2", "W1-3"] },
@@ -51,41 +46,7 @@ const DESCENDANTS = {
   "GF1-0": ["GF2-0"]
 };
 
-function migrateTeam(team) {
-  const oldPlayers = Array.isArray(team.players) ? team.players : [];
-  const players = [0, 1].map(index => {
-    const old = oldPlayers[index];
-    if (old && typeof old === "object") return { name: old.name || "", crest: old.crest || "" };
-    return {
-      name: typeof old === "string" ? old : "",
-      crest: index === 0 ? (team.crest || "") : ""
-    };
-  });
-  return { id: team.id || crypto.randomUUID(), name: team.name || "", players };
-}
-
-function loadTournament() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return freshTournament(initialTeams);
-    const parsed = JSON.parse(saved);
-    const legacyBouts = Object.fromEntries(Object.entries(parsed.results || {}).map(([matchId, teamId]) => [
-      matchId,
-      { first: { teamId, playerIndex: 0 }, second: { teamId, playerIndex: 1 } }
-    ]));
-    const { results: _legacyResults, ...savedState } = parsed;
-    return {
-      ...freshTournament(initialTeams),
-      ...savedState,
-      teams: (parsed.teams || initialTeams).map(migrateTeam),
-      bouts: parsed.bouts || legacyBouts
-    };
-  } catch {
-    return freshTournament(initialTeams);
-  }
-}
-
-function shuffled(items) {
+local storage functionsfunction shuffled(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -160,21 +121,123 @@ function App() {
   const [pinError, setPinError] = useState("");
   const [pinLoading, setPinLoading] = useState(false);
   const [adminUnlocked, setAdminUnlocked] = useState(false);
-  const [state, setState] = useState(loadTournament);
+  const [state, setState] = useState(() => freshTournament([]));
+  const [realtimeStatus, setRealtimeStatus] = useState("connecting");
+  const [remoteReady, setRemoteReady] = useState(false);
+  const dirtyRef = useRef(false);
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   useEffect(() => {
     let active = true;
+    let supabase = null;
+    let channel = null;
+    let refreshTimer = null;
+
+    async function refreshSharedTournament() {
+      const response = await fetch("/api/tournament", { cache: "no-store" });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Could not load the shared tournament.");
+      if (active && payload.state) {
+        dirtyRef.current = false;
+        setState({
+          ...freshTournament([]),
+          ...payload.state,
+          teams: Array.isArray(payload.state.teams) ? payload.state.teams : [],
+          bouts: payload.state.bouts || {}
+        });
+        setRemoteReady(true);
+      }
+    }
+
+    async function connectToSharedTournament() {
+      try {
+        setRealtimeStatus("connecting");
+        const configResponse = await fetch("/api/tournament-config", { cache: "no-store" });
+        const config = await configResponse.json().catch(() => ({}));
+        if (!configResponse.ok || !config.url || !config.anonKey) {
+          throw new Error(config.error || "Supabase configuration is missing.");
+        }
+
+        supabase = createClient(config.url, config.anonKey, {
+          auth: { persistSession: false, autoRefreshToken: false }
+        });
+
+        await refreshSharedTournament();
+        if (!active) return;
+
+        channel = supabase
+          .channel("silver-belt-tournament-live")
+          .on("postgres_changes", {
+            event: "*",
+            schema: "public",
+            table: "tournament_revision",
+            filter: `id=eq.${TOURNAMENT_ROW_ID}`
+          }, () => {
+            if (!active || dirtyRef.current) return;
+            if (refreshTimer) clearTimeout(refreshTimer);
+            refreshTimer = setTimeout(() => {
+              refreshSharedTournament().catch(() => {
+                if (active) setRealtimeStatus("offline");
+              });
+            }, 120);
+          })
+          .subscribe(status => {
+            if (!active) return;
+            if (status === "SUBSCRIBED") {
+              setRealtimeStatus("live");
+            } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+              setRealtimeStatus("offline");
+            }
+          });
+      } catch (error) {
+        if (active) {
+          setRemoteReady(false);
+          setRealtimeStatus("setup-needed");
+          console.warn("Shared tournament connection:", error.message);
+        }
+      }
+    }
+
+    connectToSharedTournament();
+
     fetch("/api/steward", { method: "GET", credentials: "same-origin", cache: "no-store" })
       .then(response => response.ok ? response.json() : { authenticated: false })
       .then(data => { if (active) setAdminUnlocked(Boolean(data.authenticated)); })
       .catch(() => { if (active) setAdminUnlocked(false); });
-    return () => { active = false; };
+
+    return () => {
+      active = false;
+      if (refreshTimer) clearTimeout(refreshTimer);
+      if (supabase && channel) supabase.removeChannel(channel);
+    };
   }, []);
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-    catch { console.warn("Local storage is full. Use smaller coat-of-arms images."); }
-  }, [state]);
+    if (!remoteReady || !adminUnlocked || !dirtyRef.current) return undefined;
+    const snapshot = state;
+    const timer = setTimeout(async () => {
+      setRealtimeStatus("saving");
+      try {
+        const response = await fetch("/api/tournament", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state: snapshot })
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(payload.error || "The tournament could not be saved.");
+        if (stateRef.current === snapshot) {
+          dirtyRef.current = false;
+          setRealtimeStatus("live");
+        }
+      } catch (error) {
+        setRealtimeStatus("save-error");
+        console.error("Tournament save failed:", error);
+      }
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [state, adminUnlocked, remoteReady]);
 
   async function openStewardOffice() {
     try {
@@ -225,6 +288,20 @@ function App() {
   }
 
   async function lockStewardOffice() {
+    if (dirtyRef.current && remoteReady) {
+      try {
+        const snapshot = stateRef.current;
+        const saveResponse = await fetch("/api/tournament", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state: snapshot })
+        });
+        if (saveResponse.ok && stateRef.current === snapshot) dirtyRef.current = false;
+      } catch {
+        setRealtimeStatus("save-error");
+      }
+    }
     try {
       await fetch("/api/steward", {
         method: "POST",
@@ -247,11 +324,17 @@ function App() {
   const championId = getChampion(state);
   const teamById = id => teams.find(team => team.id === id);
 
+  function updateTournament(updater) {
+    dirtyRef.current = true;
+    setRealtimeStatus("saving");
+    setState(updater);
+  }
+
   function updateTeam(id, patch) {
-    setState(current => ({ ...current, teams: current.teams.map(team => team.id === id ? { ...team, ...patch } : team) }));
+    updateTournament(current => ({ ...current, teams: current.teams.map(team => team.id === id ? { ...team, ...patch } : team) }));
   }
   function updatePlayer(teamId, playerIndex, patch) {
-    setState(current => ({
+    updateTournament(current => ({
       ...current,
       teams: current.teams.map(team => team.id === teamId
         ? { ...team, players: team.players.map((player, index) => index === playerIndex ? { ...player, ...patch } : player) }
@@ -260,11 +343,11 @@ function App() {
   }
   function addTeam() {
     if (teams.length >= 8 || hasDraw) return;
-    setState(current => ({ ...current, teams: [...current.teams, { id: crypto.randomUUID(), name: "", players: [makeBlankPlayer(""), makeBlankPlayer("")] }] }));
+    updateTournament(current => ({ ...current, teams: [...current.teams, { id: crypto.randomUUID(), name: "", players: [makeBlankPlayer(""), makeBlankPlayer("")] }] }));
   }
   function removeTeam(id) {
     if (hasDraw) return;
-    setState(current => ({ ...current, teams: current.teams.filter(team => team.id !== id) }));
+    updateTournament(current => ({ ...current, teams: current.teams.filter(team => team.id !== id) }));
   }
   async function uploadCrest(teamId, playerIndex, file) {
     if (!file) return;
@@ -297,7 +380,7 @@ function App() {
     if (incomplete) return alert("Every company needs a name and two fighter names. Coat-of-arms images are optional.");
     if (hasDraw && !window.confirm("A draw already exists. Replace it and erase all recorded results?")) return;
     const drawOrder = shuffled(teams.map(team => team.id));
-    setState(current => ({ ...current, drawOrder, drawPublished: true, bouts: {}, champion: null, drawId: new Date().toISOString() }));
+    updateTournament(current => ({ ...current, drawOrder, drawPublished: true, bouts: {}, champion: null, drawId: new Date().toISOString() }));
     setView("bracket");
   }
   function recordBoutWinner(matchId, duelKey, teamId, playerIndex) {
@@ -319,7 +402,7 @@ function App() {
       return;
     }
 
-    setState(current => {
+    updateTournament(current => {
       const nextBouts = { ...(current.bouts || {}) };
       const nextRecord = { ...(nextBouts[matchId] || {}) };
       nextRecord[duelKey] = { teamId, playerIndex };
@@ -333,11 +416,11 @@ function App() {
   }
   function resetTournament() {
     if (!window.confirm("Clear the draw and all match results? Company registrations will be preserved.")) return;
-    setState(current => ({ ...current, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null }));
+    updateTournament(current => ({ ...current, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null }));
   }
   function resetAll() {
     if (!window.confirm("Restore the eight sample company entries and delete all current local data?")) return;
-    setState(freshTournament(initialTeams.map(migrateTeam)));
+    updateTournament(freshTournament([]));
   }
 
   return <div className="site-shell">
@@ -351,6 +434,7 @@ function App() {
         <button className={view === "bracket" ? "nav-link active" : "nav-link"} onClick={() => setView("bracket")}>The Draw</button>
         <button className={view === "houses" ? "nav-link active" : "nav-link"} onClick={() => setView("houses")}>The Companies</button>
       </nav>
+      <span className={"live-indicator " + realtimeStatus}><i/>{realtimeStatus === "live" ? "LIVE" : realtimeStatus === "saving" ? "SAVING" : realtimeStatus === "save-error" ? "SYNC ERROR" : realtimeStatus === "setup-needed" ? "SETUP NEEDED" : realtimeStatus === "offline" ? "OFFLINE" : "CONNECTING"}</span>
       <button className="steward-button" onClick={openStewardOffice}><Settings size={15}/> Steward's office</button>
     </header>
 
@@ -389,7 +473,7 @@ function App() {
     </main>}
 
     {pinOpen && <PinGate pin={pin} setPin={value => setPin(value.replace(/[^0-9]/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
-    {adminOpen && adminUnlocked && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
+    {adminOpen && adminUnlocked && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} remoteReady={remoteReady} realtimeStatus={realtimeStatus} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
     <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>A tournament record in a historical manner · c. 1400</small></footer>
   </div>;
 }
