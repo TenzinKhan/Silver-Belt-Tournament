@@ -4,7 +4,7 @@ import {
   setStewardSessionCookie,
   clearStewardSessionCookie,
   safeSecretEqual
-} from "./_lib/steward-auth.js";
+} from "../lib/steward-auth.js";
 
 function readBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
