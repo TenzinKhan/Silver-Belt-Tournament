@@ -442,3 +442,37 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .fighter-edit{padding:13px}
   .fighter-portrait-stage{height:150px;min-height:150px}
 }
+
+/* Champion announcement: separate the caption from the winning company name */
+.champion-banner{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:fit-content;
+  max-width:100%;
+  margin:0 0 24px;
+  padding:15px 20px;
+  border:1px solid #c8b99f;
+  background:#ded2bf;
+  color:#806746;
+}
+.champion-banner>svg{width:26px;height:26px;flex:none;color:#98794f}
+.champion-banner>div{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  min-width:0;
+}
+.champion-banner small{
+  display:block;
+  font:700 9px/1.35 Inter,sans-serif;
+  letter-spacing:1.35px;
+  color:#806746;
+}
+.champion-banner strong{
+  display:block;
+  font:600 22px/1.15 'Cormorant Garamond',serif;
+  color:#30251c;
+  overflow-wrap:anywhere;
+}
