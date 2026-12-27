@@ -17,7 +17,7 @@ A company that loses a bracket match drops from the winners bracket into the los
 
 - Restrained late-medieval visual direction, natural materials, parchment and muted colours.
 - Eight team entries, each with two named fighters.
-- An individual coat-of-arms image for each of the sixteen fighters.
+- Optional individual coat-of-arms images for each fighter; missing images use a neutral shield placeholder.
 - Randomised first-round draw for four opening team encounters.
 - Horizontal winners and losers bracket diagram with progression connectors.
 - Match result entry by individual fighter duel, including the deciding duel where required.
