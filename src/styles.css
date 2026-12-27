@@ -1096,3 +1096,22 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .bracket-stage,.stage-track{width:279px}
   .match-card{width:279px}
 }
+
+
+/* Compact the lower bracket vertically while keeping every feeder connected */
+.loser-lane .bracket-columns,
+.loser-lane .bracket-wires{
+  height:1189.2px;
+}
+.loser-lane .stage-track{
+  height:1189.2px;
+  grid-template-rows:repeat(4,265px);
+  row-gap:42.4px;
+}
+@media(max-width:1300px){
+  .loser-lane .bracket-columns,
+  .loser-lane .bracket-wires,
+  .loser-lane .stage-track{
+    height:1189.2px;
+  }
+}
