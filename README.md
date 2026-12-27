@@ -2,13 +2,25 @@
 
 A historically styled 2v2 double-elimination tournament website.
 
+## Tournament rules
+
+Each bracket match is a team encounter between two companies, each fielding two fighters:
+
+1. Duel I: Fighter 1 from each company faces the opposing Fighter 1.
+2. Duel II: Fighter 2 from each company faces the opposing Fighter 2.
+3. If one company wins both duels, it advances 2–0.
+4. If the duels are split 1–1, the two individual duel winners face each other in a deciding duel. The deciding duel winner's company advances 2–1.
+
+A company that loses a bracket match drops from the winners bracket into the losers bracket. A second team-match defeat eliminates it. The final uses a bracket reset if the lower-bracket finalist wins the first grand final.
+
 ## Current prototype
 
 - Restrained late-medieval visual direction, natural materials, parchment and muted colours.
-- Eight team entries, each with two competitor names and a coat-of-arms image.
-- Randomised first-round draw for four opening matches.
-- Double-elimination progression through an upper and lower bracket.
-- Match winner entry and a grand-final reset when the lower-bracket finalist wins the first final.
+- Eight team entries, each with two named fighters.
+- An individual coat-of-arms image for each of the sixteen fighters.
+- Randomised first-round draw for four opening team encounters.
+- Horizontal winners and losers bracket diagram with progression connectors.
+- Match result entry by individual fighter duel, including the deciding duel where required.
 - Browser-local prototype storage.
 
 ## Development
