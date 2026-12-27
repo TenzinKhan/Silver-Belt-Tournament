@@ -881,3 +881,36 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .bracket-canvas{width:1933px;min-width:1933px}
   .bracket-columns,.bracket-wires,.stage-track{height:2109.4px}
 }
+
+
+/* Responsive bracket canvas: keep every stage visible on wide screens */
+.bracket-canvas{
+  width:100%;
+  min-width:1660px;
+}
+.stage-headings{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2.41%;
+}
+.bracket-columns{
+  width:100%;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2.41%;
+}
+.bracket-wires{
+  width:100%;
+}
+.bracket-stage{width:100%}
+.bracket-wires .wire{
+  vector-effect:non-scaling-stroke;
+  stroke-width:1.6;
+}
+.bracket-wires .wire-final{
+  vector-effect:non-scaling-stroke;
+  stroke-width:1.5;
+  stroke-dasharray:2 5;
+}
+@media(max-width:800px){
+  .bracket-canvas{width:1660px;min-width:1660px}
+  .bracket-scroll{overflow-x:auto}
+}
