@@ -518,12 +518,19 @@ function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, 
       <div className="admin-team-list">{teams.map((team, index) => <div className="admin-team" key={team.id}>
         <div className="admin-team-title"><b>Company {index + 1}</b>{!hasDraw && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
         <label className="company-name-label">Company name<input disabled={hasDraw} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder="Name of house or company"/></label>
-        <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <div className="fighter-edit" key={fighterIndex}>
-          <div className="fighter-edit-title">FIGHTER {fighterIndex + 1}</div>
-          <div className="fighter-upload-preview">{player.crest ? <img src={player.crest} alt="Coat of arms preview"/> : <Shield size={30} strokeWidth={1}/>}</div>
-          <label>Fighter's name<input disabled={hasDraw} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter" : "Second fighter"}/></label>
-          <label className="upload-field"><span><Upload size={14}/>{player.crest ? "Replace coat of arms" : "Upload this fighter's arms"}</span><input disabled={hasDraw} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/></label>
-        </div>)}</div>
+        <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <section className="fighter-edit" key={fighterIndex}>
+          <div className="fighter-edit-title"><span>FIGHTER {fighterIndex + 1}</span><small>{fighterIndex === 0 ? "FIRST DUEL" : "SECOND DUEL"}</small></div>
+          <div className="fighter-portrait-stage">
+            {player.crest
+              ? <img className="fighter-portrait-image" src={player.crest} alt={player.name ? player.name + " coat of arms" : "Fighter coat of arms"}/>
+              : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>NO ARMS UPLOADED</span></div>}
+          </div>
+          <label className="fighter-name-field"><span>FIGHTER'S NAME</span><input disabled={hasDraw} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter's name" : "Second fighter's name"}/></label>
+          <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw ? " is-disabled" : "")}>
+            <Upload size={14}/><span>{player.crest ? "Change coat of arms" : "Choose coat of arms"}</span>
+            <input disabled={hasDraw} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
+          </label>
+        </section>)}</div>
       </div>)}</div>
       {!hasDraw && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> Add a company</button>}
       <div className="drawer-actions">
