@@ -286,7 +286,7 @@ function App() {
         <div className="hero-caption">THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400</div>
       </section>
       <section className="intro-grid">
-        <div><span className="section-kicker">THE CHAMPIONSHIP</span><h2>A trial in the lists</h2><p>The tournament is contested by teams of two. The first pairings are drawn at random. A company defeated once may continue through the lower course; a second defeat ends its claim.</p></div>
+        <div><span className="section-kicker">THE CHAMPIONSHIP</span><h2>A trial in the lists</h2><p>Each company fields two fighters. A team encounter contains two individual duels: first fighter against first fighter, and second against second. If each company wins one duel, those two duel winners meet in a deciding fight. The company whose fighter wins that deciding duel advances.</p></div>
         <div className="fact-card"><div className="fact"><strong>08</strong><span>COMPANIES</span></div><div className="fact"><strong>16</strong><span>COMPETITORS</span></div><div className="fact"><strong>02</strong><span>DEFEATS TO ELIMINATION</span></div></div>
       </section>
       <section className="home-actions">
@@ -301,7 +301,7 @@ function App() {
     </main>}
 
     {view === "bracket" && <main className="page-wrap bracket-page">
-      <PageHeading icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. One defeat sends a company to the lower bracket; a second defeat eliminates it."/>
+      <PageHeading icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. Each bracket match is decided by two individual duels, with a third deciding duel between the first two winners if the score is split 1–1. One team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
       {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight complete companies and sixteen individual coats of arms before the first pairings can be drawn.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
         {championId && <div className="champion-banner"><Trophy/><div><small>CHAMPION OF THE SILVER BELT</small><strong>{teamById(championId)?.name}</strong></div></div>}
         <Bracket state={state} teamById={teamById}/>
