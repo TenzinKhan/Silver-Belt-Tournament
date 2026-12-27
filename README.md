@@ -29,8 +29,9 @@ The production project is configured with these components:
 
 1. `supabase/migrations/0001_shared_tournament.sql` creates the shared state and revision tables, enables read-only public access, and enables Realtime on the revision table.
 2. `supabase/migrations/0002_secure_shared_writes.sql` creates a private credential-hash record and a restricted database function used by the write service.
-3. `supabase/functions/save-tournament/index.ts` is the server-side write service. It uses Supabase's server-side service-role key from the Edge Function runtime. That key is never sent to Vercel or the browser.
-4. `/api/tournament` checks the Steward's signed session, then relays accepted writes to the Supabase Edge Function using a separate server-only credential.
+3. `supabase/migrations/0003_least_privilege_server_writes.sql` removes direct write privileges from the Supabase service role on the public state tables; writes go through the restricted function only.
+4. `supabase/functions/save-tournament/index.ts` is the server-side write service. It uses Supabase's server-side service-role key from the Edge Function runtime. That key is never sent to Vercel or the browser.
+5. `/api/tournament` checks the Steward's signed session, then relays accepted writes to the Supabase Edge Function using a separate server-only credential.
 
 The following environment variables are set on the Vercel Production environment:
 
