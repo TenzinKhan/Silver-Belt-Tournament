@@ -195,7 +195,7 @@ function App() {
 
   async function unlockStewardOffice(event) {
     event.preventDefault();
-    if (!/^\\d{4}$/.test(pin)) {
+    if (!/^[0-9]{4}$/.test(pin)) {
       setPinError("Enter all four digits of the steward's PIN.");
       return;
     }
@@ -388,7 +388,7 @@ function App() {
       </>}
     </main>}
 
-    {pinOpen && <PinGate pin={pin} setPin={value => setPin(value.replace(/\\D/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
+    {pinOpen && <PinGate pin={pin} setPin={value => setPin(value.replace(/[^0-9]/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
     {adminOpen && adminUnlocked && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
     <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>A tournament record in a historical manner · c. 1400</small></footer>
   </div>;
