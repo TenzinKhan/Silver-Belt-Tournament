@@ -561,22 +561,20 @@ function Bracket({ state, teamById }) {
     [{ id: "W1-0", row: 1 }, { id: "W1-1", row: 3 }, { id: "W1-2", row: 5 }, { id: "W1-3", row: 7 }],
     [{ id: "W2-0", row: 2 }, { id: "W2-1", row: 6 }],
     [{ id: "W3-0", row: 4 }],
-    [],
     [{ id: "GF1-0", row: 4 }, ...(getMatchPair(state, "GF2-0").every(Boolean) ? [{ id: "GF2-0", row: 5 }] : [])]
   ];
   const loserSlots = [
     [{ id: "L1-0", row: 2 }, { id: "L1-1", row: 6 }],
     [{ id: "L2-0", row: 2 }, { id: "L2-1", row: 6 }],
     [{ id: "L3-0", row: 4 }],
-    [{ id: "L4-0", row: 4 }],
-    [{ kind: "note", row: 4 }]
+    [{ id: "L4-0", row: 4 }, { kind: "note", row: 5 }]
   ];
   return <div className="bracket-board">
     <BracketLane
       className="winner-lane"
       label="WINNERS BRACKET"
       description="Victory advances a company through the upper course."
-      headings={["WB QUARTER-FINALS", "WB SEMI-FINALS", "WB FINAL", "", "GRAND FINAL"]}
+      headings={["WB QUARTER-FINALS", "WB SEMI-FINALS", "WB FINAL", "GRAND FINAL"]}
       slots={winnerSlots}
       wireType="winners"
       state={state}
@@ -586,7 +584,7 @@ function Bracket({ state, teamById }) {
       className="loser-lane"
       label="LOSERS BRACKET"
       description="A first defeat drops a company here. A second defeat ends its tournament."
-      headings={["LB R1 · DROP-IN", "LB R2 · DROP-IN", "LB R3 · CONSOLATION", "LB FINAL", "GRAND FINAL PATH"]}
+      headings={["LB R1 · DROP-IN", "LB R2 · DROP-IN", "LB R3 · CONSOLATION", "LB FINAL · GRAND FINAL PATH"]}
       slots={loserSlots}
       wireType="losers"
       state={state}
@@ -600,15 +598,15 @@ function Bracket({ state, teamById }) {
 function BracketLane({ className, label, description, headings, slots, wireType, state, teamById }) {
   const paths = wireType === "winners"
     ? [
-      "M380 50 H400 V166 H421", "M380 282 H400 V166 H421",
-      "M380 514 H400 V630 H421", "M380 746 H400 V630 H421",
-      "M801 166 H821 V398 H842", "M801 630 H821 V398 H842",
-      "M1222 398 H1684"
+      "M364 50 H371 V166 H378", "M364 282 H371 V166 H378",
+      "M364 514 H371 V630 H378", "M364 746 H371 V630 H378",
+      "M742 166 H749 V398 H756", "M742 630 H749 V398 H756",
+      "M1120 398 H1134"
     ]
     : [
-      "M380 166 H421", "M380 630 H421",
-      "M801 166 H821 V398 H842", "M801 630 H821 V398 H842",
-      "M1222 398 H1263", "M1643 398 H1684"
+      "M364 166 H378", "M364 630 H378",
+      "M742 166 H749 V398 H756", "M742 630 H749 V398 H756",
+      "M1120 398 H1134"
     ];
   return <section className={"bracket-lane " + className}>
     <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{label}</h2><p>{description}</p></div></div>
@@ -616,8 +614,8 @@ function BracketLane({ className, label, description, headings, slots, wireType,
       <div className="bracket-canvas">
         <div className="stage-headings">{headings.map((heading, index) => <div key={index}>{heading}</div>)}</div>
         <div className="bracket-columns">
-          <svg className="bracket-wires" viewBox="0 0 2064 796" preserveAspectRatio="none" aria-hidden="true">
-            {paths.map((path, index) => <path key={index} d={path} className={(wireType === "winners" && index === 6) || (wireType === "losers" && index === 5) ? "wire wire-final" : "wire"}/>)}
+          <svg className="bracket-wires" viewBox="0 0 1500 796" preserveAspectRatio="none" aria-hidden="true">
+            {paths.map((path, index) => <path key={index} d={path} className={(wireType === "winners" && index === 6) ? "wire wire-final" : "wire"}/>)}
           </svg>
           {slots.map((stageSlots, stageIndex) => <div className="bracket-stage" key={stageIndex}>
             <div className="stage-track">
