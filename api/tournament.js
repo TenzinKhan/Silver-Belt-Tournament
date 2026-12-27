@@ -1,7 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { isStewardAuthenticated } from "../lib/steward-auth.js";
 
-const STATE_ID = "00000000-0000-4000-8000-000000000001";
 const EMPTY_STATE = {
   teams: [],
   drawPublished: false,
@@ -13,9 +12,9 @@ const EMPTY_STATE = {
 
 function getSupabase() {
   const url = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return null;
-  return createClient(url, serviceKey, {
+  const anonKey = process.env.SUPABASE_ANON_KEY;
+  if (!url || !anonKey) return null;
+  return createClient(url, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
 }
@@ -63,7 +62,7 @@ export default async function handler(req, res) {
     const { data, error } = await supabase
       .from("tournament_state")
       .select("state, updated_at")
-      .eq("id", STATE_ID)
+      .eq("id", "00000000-0000-4000-8000-000000000001")
       .maybeSingle();
 
     if (error) {
@@ -84,38 +83,40 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "Only the steward may change tournament data." });
   }
 
+  const backendToken = process.env.TOURNAMENT_BACKEND_TOKEN;
+  if (!backendToken) {
+    return res.status(503).json({ error: "The tournament write service is not configured." });
+  }
+
   const body = readBody(req);
   if (!validateState(body.state)) {
     return res.status(400).json({ error: "The supplied tournament data is invalid." });
   }
 
-  const updatedAt = new Date().toISOString();
-  const { error: saveError } = await supabase
-    .from("tournament_state")
-    .upsert({ id: STATE_ID, state: body.state, updated_at: updatedAt }, { onConflict: "id" });
-
-  if (saveError) {
-    return res.status(500).json({ error: "Could not save the tournament state." });
+  let response;
+  try {
+    response = await fetch(`${process.env.SUPABASE_URL}/functions/v1/save-tournament`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": process.env.SUPABASE_ANON_KEY,
+        "x-tournament-backend-token": backendToken
+      },
+      body: JSON.stringify({ state: body.state })
+    });
+  } catch {
+    return res.status(502).json({ error: "Could not reach the tournament write service." });
   }
 
-  const { data: revisionRow, error: revisionReadError } = await supabase
-    .from("tournament_revision")
-    .select("revision")
-    .eq("id", STATE_ID)
-    .maybeSingle();
-
-  if (revisionReadError) {
-    return res.status(500).json({ error: "Tournament saved, but the live update could not be signalled." });
+  let result = {};
+  try { result = await response.json(); } catch {}
+  if (!response.ok) {
+    return res.status(response.status === 401 ? 401 : 502).json({
+      error: response.status === 401
+        ? "The tournament write service rejected the request."
+        : "Could not save the tournament state."
+    });
   }
 
-  const nextRevision = Number(revisionRow?.revision || 0) + 1;
-  const { error: revisionWriteError } = await supabase
-    .from("tournament_revision")
-    .upsert({ id: STATE_ID, revision: nextRevision, updated_at: updatedAt }, { onConflict: "id" });
-
-  if (revisionWriteError) {
-    return res.status(500).json({ error: "Tournament saved, but the live update could not be signalled." });
-  }
-
-  return res.status(200).json({ saved: true, revision: nextRevision, updatedAt });
+  return res.status(200).json(result);
 }
