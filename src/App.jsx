@@ -212,9 +212,9 @@ function App() {
     if (teams.length !== 8) return alert("The first draw requires exactly eight teams.");
     const incomplete = teams.some(team =>
       !team.name.trim() ||
-      team.players.some(player => !player.name.trim() || !player.crest)
+      team.players.some(player => !player.name.trim())
     );
-    if (incomplete) return alert("Every company needs a name, two fighter names and an individual coat of arms for each fighter.");
+    if (incomplete) return alert("Every company needs a name and two fighter names. Coat-of-arms images are optional.");
     if (hasDraw && !window.confirm("A draw already exists. Replace it and erase all recorded results?")) return;
     const drawOrder = shuffled(teams.map(team => team.id));
     setState(current => ({ ...current, drawOrder, drawPublished: true, bouts: {}, champion: null, drawId: new Date().toISOString() }));
