@@ -1005,3 +1005,94 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .bracket-stage,.stage-track{width:279px}
   .match-card{width:279px}
 }
+
+
+/* Use the full desktop width for wider, more readable fighter entries */
+.bracket-page{
+  width:100%;
+  max-width:none;
+  padding-left:clamp(24px,2.5vw,48px);
+  padding-right:clamp(24px,2.5vw,48px);
+}
+.bracket-lane,
+.bracket-scroll,
+.bracket-canvas,
+.stage-headings,
+.bracket-columns,
+.bracket-wires{
+  max-width:none;
+}
+.bracket-scroll{overflow-x:hidden}
+.bracket-canvas{
+  width:100%;
+  min-width:0;
+}
+.stage-headings,
+.bracket-columns{
+  width:100%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+.bracket-columns{height:2109.4px}
+.bracket-wires{
+  width:100%;
+  height:2109.4px;
+}
+.bracket-stage,
+.stage-track{
+  width:100%;
+  min-width:0;
+}
+.stage-track{
+  height:2109.4px;
+  grid-template-rows:repeat(7,265px);
+  row-gap:42.4px;
+}
+.match-card{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  height:265px;
+}
+.grand-final-feed{width:100%;max-width:100%}
+.bracket-bout-heading>strong{font-size:10px}
+.bracket-bout-heading>span{font-size:8.5px}
+.bracket-bout-sides{
+  grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);
+  gap:7px;
+}
+.bracket-bout-side{
+  min-height:36px;
+  gap:6px;
+  padding:4px 7px;
+}
+.bracket-bout-crest{width:20px;height:23px}
+.bracket-bout-identity>strong{
+  font-size:13px;
+  line-height:1.08;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:anywhere;
+}
+.bracket-bout-identity>small{
+  font-size:8.5px;
+  line-height:1.1;
+}
+.bracket-bout-mark{font-size:7.5px}
+.bracket-bout-versus{font-size:8px}
+.bracket-wires .wire{stroke-width:1.7}
+.bracket-wires .wire-final{stroke-width:1.5;stroke-dasharray:2 4}
+@media(max-width:1300px){
+  .bracket-scroll{overflow-x:auto}
+  .bracket-canvas{width:1200px;min-width:1200px;max-width:none}
+  .stage-headings,.bracket-columns{
+    width:1200px;
+    grid-template-columns:repeat(4,279px);
+    gap:25px;
+  }
+  .bracket-columns{height:2109.4px}
+  .bracket-wires{width:1200px;height:2109.4px}
+  .bracket-stage,.stage-track{width:279px}
+  .match-card{width:279px}
+}
