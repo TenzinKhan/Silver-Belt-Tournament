@@ -419,7 +419,7 @@ function App() {
     updateTournament(current => ({ ...current, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null }));
   }
   function resetAll() {
-    if (!window.confirm("Restore the eight sample company entries and delete all current local data?")) return;
+    if (!window.confirm("Delete all eight company registrations, the draw and every recorded result?")) return;
     updateTournament(freshTournament([]));
   }
 
@@ -714,7 +714,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
               : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>NO ARMS UPLOADED</span></div>}
           </div>
           <label className="fighter-name-field"><span>FIGHTER'S NAME</span><input disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter's name" : "Second fighter's name"}/></label>
-          <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw ? " is-disabled" : "")}>
+          <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw || !remoteReady ? " is-disabled" : "")}>
             <Upload size={14}/><span>{player.crest ? "Change coat of arms" : "Choose coat of arms"}</span>
             <input disabled={hasDraw || !remoteReady} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
           </label>
