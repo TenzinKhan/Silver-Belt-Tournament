@@ -565,3 +565,49 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   color:#92816a;
   font:italic 12px 'Cormorant Garamond',serif;
 }
+
+
+/* Shared tournament status */
+.live-indicator{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  flex:none;
+  color:#b9ab99;
+  font:700 8px Inter,sans-serif;
+  letter-spacing:1.15px;
+  white-space:nowrap;
+}
+.live-indicator i,.sync-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  flex:none;
+  border-radius:50%;
+  background:#9a8668;
+}
+.live-indicator.live i,.shared-sync-message.connected .sync-dot{
+  background:#8b9b70;
+  box-shadow:0 0 0 3px rgba(139,155,112,.14);
+}
+.live-indicator.saving i{background:#c59b5b}
+.live-indicator.offline i,.live-indicator.save-error i,.live-indicator.setup-needed i,
+.shared-sync-message.disconnected .sync-dot{background:#a66d58}
+.shared-sync-message{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:12px 0 16px;
+  padding:11px 12px;
+  border:1px solid #c9b99f;
+  background:#e9dfd0;
+  color:#66563f;
+  font:12px/1.5 Inter,sans-serif;
+}
+.shared-sync-message .sync-dot{margin-top:4px}
+.shared-sync-message.connected{background:#e8eadf;border-color:#c3cbb5;color:#59664b}
+.shared-sync-message.disconnected{background:#efe2d6;border-color:#d6bdab;color:#835d4d}
+@media(max-width:700px){
+  .live-indicator{font-size:7px;letter-spacing:.7px;gap:5px}
+  .topbar{gap:9px}
+}
