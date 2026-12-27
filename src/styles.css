@@ -884,3 +884,53 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .bracket-canvas{width:1660px;min-width:1660px}
   .bracket-scroll{overflow-x:auto}
 }
+
+
+/* Wider landscape match cards, following the user's 380 × 265 reference proportion */
+.bracket-canvas{width:2064px;min-width:2064px}
+.stage-headings{
+  grid-template-columns:repeat(5,380px);
+  gap:41px;
+  min-height:60px;
+  margin-bottom:15px;
+}
+.bracket-columns{
+  width:2064px;
+  height:2109.4px;
+  grid-template-columns:repeat(5,380px);
+  gap:41px;
+}
+.bracket-wires{width:2064px;height:2109.4px}
+.bracket-stage{width:380px}
+.stage-track{
+  width:380px;
+  height:2109.4px;
+  grid-template-rows:repeat(7,265px);
+  row-gap:42.4px;
+}
+.match-card{
+  width:380px;
+  height:265px;
+  padding:10px 12px 9px;
+}
+.bracket-bout{padding:5px 7px 6px}
+.bracket-bout-heading>strong{font-size:9.5px}
+.bracket-bout-heading>span{font-size:8px}
+.bracket-bout-sides{
+  grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);
+  gap:6px;
+}
+.bracket-bout-side{
+  min-height:32px;
+  gap:6px;
+  padding:4px 6px;
+}
+.bracket-bout-crest{width:19px;height:22px}
+.bracket-bout-identity>strong{font-size:11.5px;line-height:1.1}
+.bracket-bout-identity>small{font-size:8px;line-height:1.1}
+.bracket-bout-mark{font-size:7px}
+.bracket-bout-versus{font-size:7.5px}
+.bracket-decider-note{font-size:8px;line-height:1.2}
+.match-status{font-size:8.5px;line-height:1.2}
+.bracket-wires .wire{stroke-width:1.7}
+.bracket-wires .wire-final{stroke-width:1.6;stroke-dasharray:2 5}
