@@ -600,15 +600,15 @@ function Bracket({ state, teamById }) {
 function BracketLane({ className, label, description, headings, slots, wireType, state, teamById }) {
   const paths = wireType === "winners"
     ? [
-      "M205 50 H226 V166 H247", "M205 282 H226 V166 H247",
-      "M205 514 H226 V630 H247", "M205 746 H226 V630 H247",
-      "M452 166 H473 V398 H494", "M452 630 H473 V398 H494",
-      "M699 398 H988"
+      "M300 50 H320 V166 H340", "M300 282 H320 V166 H340",
+      "M300 514 H320 V630 H340", "M300 746 H320 V630 H340",
+      "M640 166 H660 V398 H680", "M640 630 H660 V398 H680",
+      "M980 398 H1360"
     ]
     : [
-      "M205 166 H247", "M205 630 H247",
-      "M452 166 H473 V398 H494", "M452 630 H473 V398 H494",
-      "M699 398 H741", "M946 398 H988"
+      "M300 166 H340", "M300 630 H340",
+      "M640 166 H660 V398 H680", "M640 630 H660 V398 H680",
+      "M980 398 H1020", "M1320 398 H1360"
     ];
   return <section className={"bracket-lane " + className}>
     <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{label}</h2><p>{description}</p></div></div>
@@ -616,7 +616,7 @@ function BracketLane({ className, label, description, headings, slots, wireType,
       <div className="bracket-canvas">
         <div className="stage-headings">{headings.map((heading, index) => <div key={index}>{heading}</div>)}</div>
         <div className="bracket-columns">
-          <svg className="bracket-wires" viewBox="0 0 1189 796" preserveAspectRatio="none" aria-hidden="true">
+          <svg className="bracket-wires" viewBox="0 0 1660 796" preserveAspectRatio="none" aria-hidden="true">
             {paths.map((path, index) => <path key={index} d={path} className={(wireType === "winners" && index === 6) || (wireType === "losers" && index === 5) ? "wire wire-final" : "wire"}/>)}
           </svg>
           {slots.map((stageSlots, stageIndex) => <div className="bracket-stage" key={stageIndex}>
