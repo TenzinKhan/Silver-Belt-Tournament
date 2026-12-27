@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { Shield, Swords, ScrollText, Settings, Shuffle, Plus, Trash2, Upload, ChevronRight, Flag, X, Trophy } from "lucide-react";
+import { Shield, Swords, ScrollText, Settings, Shuffle, Plus, Trash2, Upload, ChevronRight, Flag, X, Trophy, ArrowUpRight } from "lucide-react";
 import "./styles.css";
 
 const STORAGE_KEY = "silver-belt-tournament-v1";
+
+function makeBlankPlayer(name) {
+  return { name: name || "", crest: "" };
+}
+
 const initialTeams = Array.from({ length: 8 }, (_, i) => ({
   id: crypto.randomUUID(),
-  name: `House ${String.fromCharCode(65 + i)}`,
-  players: ["First competitor", "Second competitor"],
-  crest: ""
+  name: "House " + String.fromCharCode(65 + i),
+  players: [makeBlankPlayer("First competitor"), makeBlankPlayer("Second competitor")]
 }));
 
 const SECTIONS = [
@@ -23,10 +27,10 @@ const SECTIONS = [
 
 const MATCH_LABELS = {
   "W1-0": "Quarter-final I", "W1-1": "Quarter-final II", "W1-2": "Quarter-final III", "W1-3": "Quarter-final IV",
-  "W2-0": "Upper semi-final I", "W2-1": "Upper semi-final II",
+  "W2-0": "Semi-final I", "W2-1": "Semi-final II",
   "L1-0": "Lower round I · match I", "L1-1": "Lower round I · match II",
   "L2-0": "Lower round II · match I", "L2-1": "Lower round II · match II",
-  "W3-0": "Upper final", "L3-0": "Lower semi-final", "L4-0": "Lower final",
+  "W3-0": "Winners bracket final", "L3-0": "Lower bracket semi-final", "L4-0": "Lower bracket final",
   "GF1-0": "Grand final", "GF2-0": "Grand final · reset"
 };
 
@@ -47,6 +51,35 @@ const DESCENDANTS = {
   "GF1-0": ["GF2-0"]
 };
 
+function migrateTeam(team) {
+  const oldPlayers = Array.isArray(team.players) ? team.players : [];
+  const players = [0, 1].map(index => {
+    const old = oldPlayers[index];
+    if (old && typeof old === "object") return { name: old.name || "", crest: old.crest || "" };
+    return {
+      name: typeof old === "string" ? old : "",
+      crest: index === 0 ? (team.crest || "") : ""
+    };
+  });
+  return { id: team.id || crypto.randomUUID(), name: team.name || "", players };
+}
+
+function loadTournament() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return freshTournament(initialTeams);
+    const parsed = JSON.parse(saved);
+    return {
+      ...freshTournament(initialTeams),
+      ...parsed,
+      teams: (parsed.teams || initialTeams).map(migrateTeam),
+      results: parsed.results || {}
+    };
+  } catch {
+    return freshTournament(initialTeams);
+  }
+}
+
 function shuffled(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -66,7 +99,7 @@ function getMatchPair(state, matchId) {
   const loser = id => {
     const pair = getMatchPair(state, id);
     const winningTeam = winner(id);
-    return winningTeam && pair?.includes(winningTeam) ? pair.find(teamId => teamId !== winningTeam) || null : null;
+    return winningTeam && pair.includes(winningTeam) ? pair.find(teamId => teamId !== winningTeam) || null : null;
   };
   if (matchId.startsWith("W1-")) {
     if (draw.length !== 8) return [null, null];
@@ -103,12 +136,7 @@ function getChampion(state) {
 function App() {
   const [view, setView] = useState("home");
   const [adminOpen, setAdminOpen] = useState(false);
-  const [state, setState] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : freshTournament(initialTeams);
-    } catch { return freshTournament(initialTeams); }
-  });
+  const [state, setState] = useState(loadTournament);
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -123,25 +151,51 @@ function App() {
   function updateTeam(id, patch) {
     setState(current => ({ ...current, teams: current.teams.map(team => team.id === id ? { ...team, ...patch } : team) }));
   }
+  function updatePlayer(teamId, playerIndex, patch) {
+    setState(current => ({
+      ...current,
+      teams: current.teams.map(team => team.id === teamId
+        ? { ...team, players: team.players.map((player, index) => index === playerIndex ? { ...player, ...patch } : player) }
+        : team)
+    }));
+  }
   function addTeam() {
     if (teams.length >= 8 || hasDraw) return;
-    setState(current => ({ ...current, teams: [...current.teams, { id: crypto.randomUUID(), name: "", players: ["", ""], crest: "" }] }));
+    setState(current => ({ ...current, teams: [...current.teams, { id: crypto.randomUUID(), name: "", players: [makeBlankPlayer(""), makeBlankPlayer("")] }] }));
   }
   function removeTeam(id) {
     if (hasDraw) return;
     setState(current => ({ ...current, teams: current.teams.filter(team => team.id !== id) }));
   }
-  function uploadCrest(id, file) {
+  async function uploadCrest(teamId, playerIndex, file) {
     if (!file) return;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return alert("Please choose a PNG, JPG or WebP image.");
-    if (file.size > 800 * 1024) return alert("Please use an image smaller than 800 KB.");
-    const reader = new FileReader();
-    reader.onload = () => updateTeam(id, { crest: reader.result });
-    reader.readAsDataURL(file);
+    if (file.size > 8 * 1024 * 1024) return alert("Please choose an image smaller than 8 MB.");
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 320 / bitmap.width, 420 / bitmap.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext("2d");
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close?.();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.82));
+      if (!blob) throw new Error("Image conversion failed");
+      const reader = new FileReader();
+      reader.onload = () => updatePlayer(teamId, playerIndex, { crest: reader.result });
+      reader.readAsDataURL(blob);
+    } catch {
+      alert("This image could not be processed. Please try a PNG, JPG or WebP file.");
+    }
   }
   function publishDraw() {
     if (teams.length !== 8) return alert("The first draw requires exactly eight teams.");
-    if (teams.some(team => !team.name.trim() || team.players.some(player => !player.trim()))) return alert("Every company needs a name and two competitor names.");
+    const incomplete = teams.some(team =>
+      !team.name.trim() ||
+      team.players.some(player => !player.name.trim() || !player.crest)
+    );
+    if (incomplete) return alert("Every company needs a name, two fighter names and an individual coat of arms for each fighter.");
     if (hasDraw && !window.confirm("A draw already exists. Replace it and erase all recorded results?")) return;
     const drawOrder = shuffled(teams.map(team => team.id));
     setState(current => ({ ...current, drawOrder, drawPublished: true, results: {}, champion: null, drawId: new Date().toISOString() }));
@@ -166,7 +220,7 @@ function App() {
   }
   function resetAll() {
     if (!window.confirm("Restore the eight sample company entries and delete all current local data?")) return;
-    setState(freshTournament(initialTeams));
+    setState(freshTournament(initialTeams.map(migrateTeam)));
   }
 
   return <div className="site-shell">
@@ -200,24 +254,24 @@ function App() {
       </section>
       <section className="home-actions">
         <button className="action-card" onClick={() => setView("bracket")}><Swords/><span><b>View the draw</b><small>{hasDraw ? "See the published matches" : "The first draw has not yet been made"}</small></span><ChevronRight/></button>
-        <button className="action-card" onClick={() => setView("houses")}><Shield/><span><b>Meet the companies</b><small>Names, competitors and coats of arms</small></span><ChevronRight/></button>
+        <button className="action-card" onClick={() => setView("houses")}><Shield/><span><b>Meet the companies</b><small>Names and the individual arms of all sixteen fighters</small></span><ChevronRight/></button>
       </section>
     </main>}
 
     {view === "houses" && <main className="page-wrap">
-      <PageHeading icon={<Shield/>} kicker="THE COMPANIES" title="Houses entered" text="Each company is represented by its name, two competitors and its armorial bearings."/>
+      <PageHeading icon={<Shield/>} kicker="THE COMPANIES" title="Houses entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
       <div className="house-grid">{teams.map((team, index) => <HouseCard key={team.id} team={team} index={index}/>)}</div>
     </main>}
 
-    {view === "bracket" && <main className="page-wrap">
-      <PageHeading icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Double elimination: one defeat sends a company to the lower course; a second defeat eliminates it."/>
-      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight complete companies before the first pairings can be drawn.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
+    {view === "bracket" && <main className="page-wrap bracket-page">
+      <PageHeading icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. One defeat sends a company to the lower bracket; a second defeat eliminates it."/>
+      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight complete companies and sixteen individual coats of arms before the first pairings can be drawn.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
         {championId && <div className="champion-banner"><Trophy/><div><small>CHAMPION OF THE SILVER BELT</small><strong>{teamById(championId)?.name}</strong></div></div>}
-        <Bracket state={state} teams={teams} teamById={teamById}/>
+        <Bracket state={state} teamById={teamById}/>
       </>}
     </main>}
 
-    {adminOpen && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={() => setAdminOpen(false)} onUpdate={updateTeam} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onResult={recordWinner} teamById={teamById}/>}
+    {adminOpen && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={() => setAdminOpen(false)} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onResult={recordWinner} teamById={teamById}/>}
     <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>A tournament record in a historical manner · c. 1400</small></footer>
   </div>;
 }
@@ -226,66 +280,144 @@ function PageHeading({ icon, kicker, title, text }) {
   return <div className="page-heading"><div className="heading-icon">{icon}</div><div><span className="section-kicker">{kicker}</span><h1>{title}</h1><p>{text}</p></div></div>;
 }
 
-function HouseCard({ team, index }) {
-  return <article className="house-card">
-    <div className="house-number">COMPANY {String(index + 1).padStart(2, "0")}</div>
-    <div className="crest-frame">{team.crest ? <img src={team.crest} alt={team.name + " coat of arms"}/> : <Shield size={46} strokeWidth={1}/>}</div>
-    <h3>{team.name || "Unnamed company"}</h3>
-    <div className="house-rule"/>
-    <p>{team.players?.[0] || "First competitor"} <span>·</span> {team.players?.[1] || "Second competitor"}</p>
-  </article>;
-}
-
-function getPairForDisplay(state, matchId) { return getMatchPair(state, matchId); }
-function getWinnerForDisplay(state, matchId) { return state.results?.[matchId] || null; }
-function getLoserForDisplay(state, matchId) {
-  const pair = getPairForDisplay(state, matchId);
-  const winner = getWinnerForDisplay(state, matchId);
-  return winner && pair.includes(winner) ? pair.find(id => id !== winner) : null;
-}
-
-function Bracket({ state, teams, teamById }) {
-  return <div className="bracket-board">
-    {SECTIONS.map(section => {
-      const matches = section.matches.filter(id => id !== "GF2-0" || (getMatchPair(state, "GF2-0") || []).every(Boolean));
-      if (!matches.length) return null;
-      const titleClass = section.title === "The lower course" ? "lower" : section.title === "The championship" ? "final" : "";
-      return <section className="bracket-section" key={section.id}>
-        <div className="bracket-title"><span>{section.id === "upperFirst" ? "01" : section.id === "upperSecond" ? "02" : section.id === "lowerFirst" ? "03" : section.id === "lowerSecond" ? "04" : section.id === "upperFinal" ? "05" : section.id === "lowerThird" ? "06" : section.id === "lowerFinal" ? "07" : "08"}</span><div><b className={titleClass}>{section.title}</b><small>{section.subtitle}</small></div></div>
-        <div className="match-list">{matches.map(id => <BracketMatch key={id} id={id} pair={getPairForDisplay(state,id)} winner={getWinnerForDisplay(state,id)} loser={getLoserForDisplay(state,id)} teamById={teamById}/>)}</div>
-      </section>;
-    })}
-    <aside className="bracket-note"><ScrollText/><b>Order of combat</b><p>Victors advance in the upper course. The defeated enter the lower course and may continue until defeated a second time. Should the lower-course champion win the first grand final, a deciding final is required because both finalists then have one defeat.</p></aside>
+function FighterPortrait({ player, compact = false }) {
+  return <div className={compact ? "fighter-portrait compact" : "fighter-portrait"}>
+    <div className="fighter-crest">
+      {player?.crest ? <img src={player.crest} alt={(player.name || "Fighter") + " coat of arms"}/> : <Shield size={compact ? 14 : 31} strokeWidth={1}/>}
+    </div>
+    <span>{player?.name || "Unnamed fighter"}</span>
   </div>;
 }
 
-function BracketMatch({ id, pair, winner, loser, teamById }) {
-  return <article className="match-card">
-    <div className="match-label">{MATCH_LABELS[id]}</div>
-    {pair.map((teamId, index) => {
-      const team = teamId ? teamById(teamId) : null;
-      return <div className={winner === teamId ? "match-side winner" : loser === teamId ? "match-side defeated" : "match-side"} key={index}>
-        <span className="match-team">{team?.crest ? <img src={team.crest} alt=""/> : <Shield size={15}/>}<span>{team?.name || "To be decided"}</span></span>
-        {winner === teamId && <Flag size={13}/>}
-        {loser === teamId && <small>DEFEATED</small>}
-      </div>;
-    })}
-    <div className="match-status">{winner ? "Result recorded" : pair.every(Boolean) ? "Awaiting result" : "Awaiting competitors"}</div>
+function HouseCard({ team, index }) {
+  return <article className="house-card">
+    <div className="house-number">COMPANY {String(index + 1).padStart(2, "0")}</div>
+    <h3>{team.name || "Unnamed company"}</h3>
+    <div className="house-rule"/>
+    <div className="house-fighters">{team.players.map((player, fighterIndex) => <FighterPortrait key={fighterIndex} player={player}/>)}</div>
   </article>;
 }
 
-function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onResult, teamById }) {
+function Bracket({ state, teamById }) {
+  const winnerSlots = [
+    [{ id: "W1-0", row: 1 }, { id: "W1-1", row: 3 }, { id: "W1-2", row: 5 }, { id: "W1-3", row: 7 }],
+    [{ id: "W2-0", row: 2 }, { id: "W2-1", row: 6 }],
+    [{ id: "W3-0", row: 4 }],
+    [],
+    [{ id: "GF1-0", row: 4 }, ...(getMatchPair(state, "GF2-0").every(Boolean) ? [{ id: "GF2-0", row: 5 }] : [])]
+  ];
+  const loserSlots = [
+    [{ id: "L1-0", row: 2 }, { id: "L1-1", row: 6 }],
+    [{ id: "L2-0", row: 2 }, { id: "L2-1", row: 6 }],
+    [{ id: "L3-0", row: 4 }],
+    [{ id: "L4-0", row: 4 }],
+    [{ kind: "note", row: 4 }]
+  ];
+  return <div className="bracket-board">
+    <BracketLane
+      className="winner-lane"
+      label="WINNERS BRACKET"
+      description="Victory advances a company through the upper course."
+      headings={["WB QUARTER-FINALS", "WB SEMI-FINALS", "WB FINAL", "", "GRAND FINAL"]}
+      slots={winnerSlots}
+      wireType="winners"
+      state={state}
+      teamById={teamById}
+    />
+    <BracketLane
+      className="loser-lane"
+      label="LOSERS BRACKET"
+      description="A first defeat drops a company here. A second defeat ends its tournament."
+      headings={["LB R1 · DROP-IN", "LB R2 · DROP-IN", "LB R3 · CONSOLATION", "LB FINAL", "GRAND FINAL PATH"]}
+      slots={loserSlots}
+      wireType="losers"
+      state={state}
+      teamById={teamById}
+    />
+    <div className="bracket-key"><span className="key-line"/><span>Advancement</span><span className="key-line dashed"/><span>Entry to the grand final</span></div>
+    <aside className="bracket-note"><ScrollText/><div><b>Order of combat</b><p>Victors advance in the upper course. The first defeat sends a company to the lower course, where it may continue. A second defeat eliminates it. If the lower-course champion wins the first grand final, a deciding final is held because both finalists then have one defeat.</p></div></aside>
+  </div>;
+}
+
+function BracketLane({ className, label, description, headings, slots, wireType, state, teamById }) {
+  const paths = wireType === "winners"
+    ? [
+      "M205 50 H226 V166 H247", "M205 282 H226 V166 H247",
+      "M205 514 H226 V630 H247", "M205 746 H226 V630 H247",
+      "M452 166 H473 V398 H494", "M452 630 H473 V398 H494",
+      "M699 398 H988"
+    ]
+    : [
+      "M205 166 H247", "M205 630 H247",
+      "M452 166 H473 V398 H494", "M452 630 H473 V398 H494",
+      "M699 398 H741", "M946 398 H988"
+    ];
+  return <section className={"bracket-lane " + className}>
+    <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{label}</h2><p>{description}</p></div></div>
+    <div className="bracket-scroll">
+      <div className="bracket-canvas">
+        <div className="stage-headings">{headings.map((heading, index) => <div key={index}>{heading}</div>)}</div>
+        <div className="bracket-columns">
+          <svg className="bracket-wires" viewBox="0 0 1189 796" preserveAspectRatio="none" aria-hidden="true">
+            {paths.map((path, index) => <path key={index} d={path} className={(wireType === "winners" && index === 6) || (wireType === "losers" && index === 5) ? "wire wire-final" : "wire"}/>)}
+          </svg>
+          {slots.map((stageSlots, stageIndex) => <div className="bracket-stage" key={stageIndex}>
+            <div className="stage-track">
+              {Array.from({ length: 7 }, (_, rowIndex) => {
+                const slot = stageSlots.find(item => item.row === rowIndex + 1);
+                if (!slot) return <div className="stage-empty" key={rowIndex} style={{ gridRow: rowIndex + 1 }}/>;
+                if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>Lower bracket winner advances to the grand final</span></div>;
+                const pair = getMatchPair(state, slot.id);
+                const winner = state.results?.[slot.id] || null;
+                const loser = winner && pair.includes(winner) ? pair.find(id => id !== winner) : null;
+                return <BracketMatch key={slot.id} id={slot.id} pair={pair} winner={winner} loser={loser} teamById={teamById} style={{ gridRow: rowIndex + 1 }}/>;
+              })}
+            </div>
+          </div>)}
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function BracketMatch({ id, pair, winner, loser, teamById, style }) {
+  return <article className="match-card" style={style}>
+    <div className="match-label">{MATCH_LABELS[id]}</div>
+    {pair.map((teamId, index) => {
+      const team = teamId ? teamById(teamId) : null;
+      const fighters = team?.players || [];
+      return <div className={winner === teamId ? "match-entrant winner" : loser === teamId ? "match-entrant defeated" : "match-entrant"} key={index}>
+        <div className="entrant-top">
+          <span className="mini-crests">
+            {fighters.map((fighter, fighterIndex) => <span className="mini-crest" key={fighterIndex} title={fighter.name || "Fighter"}>
+              {fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={12}/>}
+            </span>)}
+          </span>
+          <strong>{team?.name || "To be decided"}</strong>
+          {winner === teamId && <Flag size={12}/>}
+        </div>
+        <div className="entrant-names">{fighters.map(fighter => fighter.name).filter(Boolean).join(" · ") || "Two fighters"}</div>
+      </div>;
+    })}
+    <div className="match-status">{winner ? "RESULT RECORDED" : pair.every(Boolean) ? "AWAITING RESULT" : "AWAITING PAIRING"}</div>
+  </article>;
+}
+
+function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onResult, teamById }) {
   return <div className="drawer-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <aside className="admin-drawer">
       <div className="drawer-head"><div><span className="section-kicker">PRIVATE ADMINISTRATION</span><h2>Steward's office</h2></div><button className="close-button" onClick={onClose} aria-label="Close"><X/></button></div>
-      <p className="drawer-intro">Enter eight companies, their two competitors and their armorial bearings. After the draw, record each match winner here.</p>
-      <div className="team-count"><strong>{teams.length} / 8</strong><span>COMPANIES ENTERED</span></div>
+      <p className="drawer-intro">Register eight companies. Each of the two fighters must have an individual name and coat of arms.</p>
+      <div className="team-count"><strong>{teams.length} / 8</strong><span>COMPANIES ENTERED · {teams.length * 2} FIGHTERS</span></div>
       <div className="admin-team-list">{teams.map((team, index) => <div className="admin-team" key={team.id}>
         <div className="admin-team-title"><b>Company {index + 1}</b>{!hasDraw && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
-        <label>Company name<input disabled={hasDraw} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder="Name of house or company"/></label>
-        <div className="players-row"><label>Competitor I<input disabled={hasDraw} value={team.players[0]} onChange={event => onUpdate(team.id,{players:[event.target.value,team.players[1]]})} placeholder="First name"/></label><label>Competitor II<input disabled={hasDraw} value={team.players[1]} onChange={event => onUpdate(team.id,{players:[team.players[0],event.target.value]})} placeholder="Second name"/></label></div>
-        <label className="upload-field"><span><Upload size={15}/> {team.crest ? "Replace coat of arms" : "Upload coat of arms"}</span><input disabled={hasDraw} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,event.target.files?.[0])}/></label>
-        {team.crest && <img className="crest-preview" src={team.crest} alt="Coat of arms preview"/>}
+        <label className="company-name-label">Company name<input disabled={hasDraw} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder="Name of house or company"/></label>
+        <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <div className="fighter-edit" key={fighterIndex}>
+          <div className="fighter-edit-title">FIGHTER {fighterIndex + 1}</div>
+          <div className="fighter-upload-preview">{player.crest ? <img src={player.crest} alt="Coat of arms preview"/> : <Shield size={30} strokeWidth={1}/>}</div>
+          <label>Fighter's name<input disabled={hasDraw} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter" : "Second fighter"}/></label>
+          <label className="upload-field"><span><Upload size={14}/>{player.crest ? "Replace coat of arms" : "Upload this fighter's arms"}</span><input disabled={hasDraw} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/></label>
+        </div>)}</div>
       </div>)}</div>
       {!hasDraw && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> Add a company</button>}
       <div className="drawer-actions">
