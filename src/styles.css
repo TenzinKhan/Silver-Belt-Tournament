@@ -476,3 +476,92 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   color:#30251c;
   overflow-wrap:anywhere;
 }
+
+
+/* Steward PIN screen */
+.pin-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(20,15,11,.76);
+  backdrop-filter:blur(3px);
+}
+.pin-panel{
+  position:relative;
+  width:min(390px,100%);
+  padding:35px 32px 27px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:#eee5d7;
+  border:1px solid #aa9068;
+  box-shadow:0 20px 70px rgba(0,0,0,.4);
+  text-align:center;
+}
+.pin-emblem{
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  margin-bottom:18px;
+  border:1px solid #b39a72;
+  color:#98794f;
+}
+.pin-panel>.section-kicker{font-size:8px;letter-spacing:2px}
+.pin-panel h2{
+  margin:8px 0 7px;
+  color:#30251c;
+  font:500 32px 'Cormorant Garamond',serif;
+}
+.pin-panel p{
+  margin:0 0 23px;
+  color:#766653;
+  font:15px/1.5 'Cormorant Garamond',serif;
+}
+.pin-close{
+  position:absolute;
+  top:10px;
+  right:13px;
+  border:0;
+  background:transparent;
+  color:#75634e;
+  font:28px/1 Arial,sans-serif;
+}
+.pin-input-label{
+  width:100%;
+  margin-bottom:8px;
+  color:#79674f;
+  text-align:left;
+  font:700 8px Inter,sans-serif;
+  letter-spacing:1.3px;
+}
+.pin-input{
+  width:100%;
+  height:54px;
+  border:1px solid #c8b99f;
+  background:#faf6ee;
+  color:#30251c;
+  text-align:center;
+  font:600 25px Inter,sans-serif;
+  letter-spacing:12px;
+  padding:8px 8px 8px 20px;
+  outline:none;
+}
+.pin-input:focus{border-color:#9c7e52;box-shadow:0 0 0 2px rgba(156,126,82,.14)}
+.pin-error{
+  width:100%;
+  margin-top:10px;
+  color:#975b4e;
+  text-align:left;
+  font:12px/1.45 Inter,sans-serif;
+}
+.pin-submit{width:100%;margin-top:17px;min-height:44px}
+.pin-footnote{
+  margin-top:18px;
+  color:#92816a;
+  font:italic 12px 'Cormorant Garamond',serif;
+}
