@@ -301,3 +301,144 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
 @media(max-width:800px){
   .bracket-canvas{width:1605.15px;min-width:1605.15px}
 }
+
+/* Clean fighter registration: fixed image frame, separate identity and upload controls */
+.admin-drawer{width:min(660px,100%);padding:30px clamp(20px,3.8vw,40px) 42px}
+.admin-team-list{gap:16px}
+.admin-team{padding:16px;background:#f4ede2;border-color:#cbbda7}
+.admin-team-title{margin-bottom:10px;font-size:10px}
+.fighter-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:stretch}
+.fighter-edit{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  min-width:0;
+  padding:12px;
+  background:#e9dfd0;
+  border:1px solid #c9b99e;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+.fighter-edit-title{
+  min-height:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin:0 0 9px;
+  padding-bottom:7px;
+  border-bottom:1px solid #d2c3ad;
+  color:#6f5939;
+  font:700 9px Inter,sans-serif;
+  letter-spacing:1.15px;
+}
+.fighter-edit-title small{
+  color:#a18a69;
+  font:600 7px Inter,sans-serif;
+  letter-spacing:.8px;
+}
+.fighter-portrait-stage{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:132px;
+  min-height:132px;
+  overflow:hidden;
+  margin:0 0 12px;
+  padding:10px;
+  border:1px solid #d2c5b2;
+  background:#f6f0e6;
+  color:#ad9978;
+}
+.fighter-portrait-image{
+  display:block!important;
+  position:static!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  flex:none;
+}
+.fighter-portrait-empty{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:7px;
+  color:#a28b67;
+}
+.fighter-portrait-empty span{
+  font:600 7px Inter,sans-serif;
+  letter-spacing:1px;
+}
+.admin-team .fighter-name-field{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  width:100%;
+  margin:0 0 10px!important;
+  color:#746047;
+  font:700 8px Inter,sans-serif!important;
+  letter-spacing:.85px!important;
+}
+.fighter-name-field input{
+  display:block;
+  width:100%!important;
+  min-width:0;
+  height:39px;
+  margin:0;
+  padding:9px 10px!important;
+  border:1px solid #cbbba2!important;
+  background:#fbf8f1!important;
+  color:#382d22!important;
+  font:500 13px Inter,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  box-shadow:none;
+}
+.fighter-name-field input:focus{
+  outline:2px solid rgba(157,127,82,.18);
+  border-color:#a88b60!important;
+}
+.admin-team .fighter-upload-button{
+  position:relative;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  flex-direction:row!important;
+  gap:8px;
+  width:100%;
+  min-height:39px;
+  margin:0!important;
+  padding:9px 8px;
+  overflow:hidden;
+  border:1px solid #bba98b;
+  background:#f1e8d9;
+  color:#725b3c;
+  cursor:pointer;
+  font:700 8px Inter,sans-serif!important;
+  letter-spacing:.55px!important;
+  text-transform:uppercase;
+  text-align:center;
+}
+.fighter-upload-button:hover{background:#e8dcc9;border-color:#9f8053}
+.fighter-upload-button.has-image{background:#e7e8dc;border-color:#b9c0a9;color:#5d694e}
+.fighter-upload-button.is-disabled{opacity:.55;cursor:not-allowed}
+.fighter-upload-button input[type=file]{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
+.fighter-upload-button input[type=file]:disabled{cursor:not-allowed}
+@media(max-width:600px){
+  .fighter-edit-grid{grid-template-columns:1fr;gap:12px}
+  .fighter-edit{padding:13px}
+  .fighter-portrait-stage{height:150px;min-height:150px}
+}
