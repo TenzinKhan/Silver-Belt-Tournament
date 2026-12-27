@@ -13,15 +13,33 @@ Each bracket match is a team encounter between two companies, each fielding two 
 
 A company that loses a bracket match drops from the winners bracket into the losers bracket. A second team-match defeat eliminates it. The final uses a bracket reset if the lower-bracket finalist wins the first grand final.
 
-## Current prototype
+## Shared tournament and live updates
 
-- Restrained late-medieval visual direction, natural materials, parchment and muted colours.
-- Eight team entries, each with two named fighters.
-- Optional individual coat-of-arms images for each fighter; missing images use a neutral shield placeholder.
-- Randomised first-round draw for four opening team encounters.
-- Horizontal winners and losers bracket diagram with progression connectors.
-- Match result entry by individual fighter duel, including the deciding duel where required.
-- Browser-local prototype storage.
+The tournament has one shared public state:
+
+- Everyone can view the same teams, fighters, coats of arms, draw, bracket and results.
+- Visitors do not need an account.
+- The bracket subscribes to Supabase Realtime and refreshes itself when the Steward records a change. Visitors do not need to reload the page.
+- Only a valid Steward session can write tournament data. Public Supabase access is read-only under Row Level Security.
+- The Steward PIN is verified server-side by `/api/steward`; the signed session cookie is shared with the tournament write API.
+
+## Supabase setup
+
+1. Create a Supabase project.
+2. Open **SQL Editor** in Supabase.
+3. Copy and run the complete SQL file `supabase/migrations/0001_shared_tournament.sql` from this repository.
+4. In Supabase Project Settings, copy the Project URL, the anon/publishable key, and the service_role/secret key.
+5. In Vercel → Project → Settings → Environment Variables, add the following for **Production**:
+
+| Variable | Value |
+|---|---|
+| `SUPABASE_URL` | Supabase Project URL |
+| `SUPABASE_ANON_KEY` | Supabase anon/publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role/secret key |
+
+Keep `SUPABASE_SERVICE_ROLE_KEY` marked Secret. Never add it to a `VITE_...` variable or browser code.
+
+The existing Vercel variables `STEWARD_PIN` and `STEWARD_SESSION_SECRET` must remain configured. After adding the Supabase variables, redeploy the Production deployment. The site should show a green **LIVE** indicator when its Realtime subscription is connected.
 
 ## Development
 
@@ -32,25 +50,13 @@ npm install
 npm run dev
 ```
 
-## Steward PIN configuration
+The Vercel API routes require the Vercel development environment and the same environment variables to run locally.
 
-The Steward's Office uses a server-side PIN check in the Vercel function at `/api/steward`. The PIN is not included in the public frontend source.
-
-Add these Production environment variables in Vercel:
-
-- `STEWARD_PIN`: the four-digit steward PIN.
-- `STEWARD_SESSION_SECRET`: a long, random signing secret used for six-hour HTTP-only sessions.
-
-Redeploy after adding or changing environment variables. Closing the Steward's Office clears the session cookie.
-
-## Important prototype limitations
-
-This is an early frontend prototype. Data is saved only in the browser's local storage. The steward panel is not authenticated, and tournament changes do not synchronise between devices. The secure shared database, administrator sign-in, production image storage and hosting configuration are planned next. Do not enter private information until those features are implemented.
-
-## Planned production architecture
+## Architecture
 
 - React + Vite frontend
-- Supabase database and object storage
-- Supabase Auth for administrator access
-- Server-side validation of tournament state transitions
-- Vercel deployment
+- Supabase Postgres stores the single shared tournament state and a lightweight revision row
+- Supabase Realtime sends revision changes to all open browsers
+- Vercel serverless API reads the shared state and accepts writes only with the Steward's signed session cookie
+- Public browser clients receive only the Supabase anon/publishable key; RLS grants read-only access
+- Coat-of-arms images are compressed in the browser and included in the shared tournament state
