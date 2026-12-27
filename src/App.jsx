@@ -564,10 +564,10 @@ function Bracket({ state, teamById }) {
     [{ id: "GF1-0", row: 4 }, ...(getMatchPair(state, "GF2-0").every(Boolean) ? [{ id: "GF2-0", row: 5 }] : [])]
   ];
   const loserSlots = [
-    [{ id: "L1-0", row: 2 }, { id: "L1-1", row: 6 }],
-    [{ id: "L2-0", row: 2 }, { id: "L2-1", row: 6 }],
-    [{ id: "L3-0", row: 4 }],
-    [{ id: "L4-0", row: 4 }, { kind: "note", row: 5 }]
+    [{ id: "L1-0", row: 2 }, { id: "L1-1", row: 4 }],
+    [{ id: "L2-0", row: 2 }, { id: "L2-1", row: 4 }],
+    [{ id: "L3-0", row: 3 }],
+    [{ id: "L4-0", row: 3 }, { kind: "note", row: 4 }]
   ];
   return <div className="bracket-board">
     <BracketLane
@@ -604,9 +604,9 @@ function BracketLane({ className, label, description, headings, slots, wireType,
       "M1120 398 H1134"
     ]
     : [
-      "M364 166 H378", "M364 630 H378",
-      "M742 166 H749 V398 H756", "M742 630 H749 V398 H756",
-      "M1120 398 H1134"
+      "M364 166 H378", "M364 398 H378",
+      "M742 166 H749 V282 H756", "M742 398 H749 V282 H756",
+      "M1120 282 H1134"
     ];
   return <section className={"bracket-lane " + className}>
     <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{label}</h2><p>{description}</p></div></div>
@@ -614,12 +614,12 @@ function BracketLane({ className, label, description, headings, slots, wireType,
       <div className="bracket-canvas">
         <div className="stage-headings">{headings.map((heading, index) => <div key={index}>{heading}</div>)}</div>
         <div className="bracket-columns">
-          <svg className="bracket-wires" viewBox="0 0 1500 796" preserveAspectRatio="none" aria-hidden="true">
+          <svg className="bracket-wires" viewBox={wireType === "winners" ? "0 0 1500 796" : "0 0 1500 448.8"} preserveAspectRatio="none" aria-hidden="true">
             {paths.map((path, index) => <path key={index} d={path} className={(wireType === "winners" && index === 6) ? "wire wire-final" : "wire"}/>)}
           </svg>
           {slots.map((stageSlots, stageIndex) => <div className="bracket-stage" key={stageIndex}>
             <div className="stage-track">
-              {Array.from({ length: 7 }, (_, rowIndex) => {
+              {Array.from({ length: wireType === "winners" ? 7 : 4 }, (_, rowIndex) => {
                 const slot = stageSlots.find(item => item.row === rowIndex + 1);
                 if (!slot) return <div className="stage-empty" key={rowIndex} style={{ gridRow: rowIndex + 1 }}/>;
                 if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>{slot.message || "Lower bracket winner advances to the grand final"}</span></div>;
