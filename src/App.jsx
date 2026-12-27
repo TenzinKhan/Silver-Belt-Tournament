@@ -155,12 +155,92 @@ function getChampion(state) {
 function App() {
   const [view, setView] = useState("home");
   const [adminOpen, setAdminOpen] = useState(false);
+  const [pinOpen, setPinOpen] = useState(false);
+  const [pin, setPin] = useState("");
+  const [pinError, setPinError] = useState("");
+  const [pinLoading, setPinLoading] = useState(false);
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
   const [state, setState] = useState(loadTournament);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/steward", { method: "GET", credentials: "same-origin", cache: "no-store" })
+      .then(response => response.ok ? response.json() : { authenticated: false })
+      .then(data => { if (active) setAdminUnlocked(Boolean(data.authenticated)); })
+      .catch(() => { if (active) setAdminUnlocked(false); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
     catch { console.warn("Local storage is full. Use smaller coat-of-arms images."); }
   }, [state]);
+
+  async function openStewardOffice() {
+    try {
+      const response = await fetch("/api/steward", { method: "GET", credentials: "same-origin", cache: "no-store" });
+      const data = await response.json();
+      if (response.ok && data.authenticated) {
+        setAdminUnlocked(true);
+        setAdminOpen(true);
+        return;
+      }
+    } catch {
+      // The PIN screen remains available; it will explain if server setup is incomplete.
+    }
+    setPin("");
+    setPinError("");
+    setPinOpen(true);
+  }
+
+  async function unlockStewardOffice(event) {
+    event.preventDefault();
+    if (!/^\\d{4}$/.test(pin)) {
+      setPinError("Enter all four digits of the steward's PIN.");
+      return;
+    }
+    setPinLoading(true);
+    setPinError("");
+    try {
+      const response = await fetch("/api/steward", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "unlock", pin })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.authenticated) {
+        setPinError(data.error || "The PIN was not accepted.");
+        return;
+      }
+      setAdminUnlocked(true);
+      setPinOpen(false);
+      setAdminOpen(true);
+      setPin("");
+    } catch {
+      setPinError("The Steward's Office could not be reached. Please try again.");
+    } finally {
+      setPinLoading(false);
+    }
+  }
+
+  async function lockStewardOffice() {
+    try {
+      await fetch("/api/steward", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "lock" })
+      });
+    } catch {
+      // Closing the panel locally still hides the office if the network is unavailable.
+    } finally {
+      setAdminOpen(false);
+      setAdminUnlocked(false);
+      setPin("");
+      setPinError("");
+    }
+  }
 
   const teams = state.teams || [];
   const hasDraw = Boolean(state.drawPublished && state.drawOrder?.length === 8);
@@ -271,7 +351,7 @@ function App() {
         <button className={view === "bracket" ? "nav-link active" : "nav-link"} onClick={() => setView("bracket")}>The Draw</button>
         <button className={view === "houses" ? "nav-link active" : "nav-link"} onClick={() => setView("houses")}>The Companies</button>
       </nav>
-      <button className="steward-button" onClick={() => setAdminOpen(true)}><Settings size={15}/> Steward's office</button>
+      <button className="steward-button" onClick={openStewardOffice}><Settings size={15}/> Steward's office</button>
     </header>
 
     {view === "home" && <main>
@@ -308,8 +388,26 @@ function App() {
       </>}
     </main>}
 
-    {adminOpen && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={() => setAdminOpen(false)} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
+    {pinOpen && <PinGate pin={pin} setPin={value => setPin(value.replace(/\\D/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
+    {adminOpen && adminUnlocked && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
     <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>A tournament record in a historical manner · c. 1400</small></footer>
+  </div>;
+}
+
+function PinGate({ pin, setPin, error, loading, onSubmit, onClose }) {
+  return <div className="pin-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <form className="pin-panel" onSubmit={onSubmit}>
+      <button className="pin-close" type="button" onClick={onClose} aria-label="Close">×</button>
+      <div className="pin-emblem"><Shield size={31} strokeWidth={1.2}/></div>
+      <span className="section-kicker">RESTRICTED ACCESS</span>
+      <h2>The Steward's Office</h2>
+      <p>Enter the four-digit steward's seal to continue.</p>
+      <label className="pin-input-label" htmlFor="steward-pin">FOUR-DIGIT PIN</label>
+      <input id="steward-pin" className="pin-input" type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} autoComplete="one-time-code" autoFocus value={pin} onChange={event => setPin(event.target.value)} placeholder="••••" aria-describedby={error ? "pin-error" : undefined}/>
+      {error && <div className="pin-error" id="pin-error">{error}</div>}
+      <button className="primary-button pin-submit" type="submit" disabled={loading || pin.length !== 4}>{loading ? "Checking..." : "Unlock the office"} <ChevronRight size={15}/></button>
+      <div className="pin-footnote">The lists remain open to all visitors.</div>
+    </form>
   </div>;
 }
 
