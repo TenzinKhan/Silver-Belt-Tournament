@@ -9,6 +9,57 @@ function makeBlankPlayer(name) {
   return { name: name || "", crest: "" };
 }
 
+function readLegacyTournamentFromBrowser() {
+  try {
+    const raw = localStorage.getItem("silver-belt-tournament-v1");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const oldTeams = Array.isArray(parsed.teams) ? parsed.teams : [];
+    const teams = oldTeams.map((team, index) => {
+      const oldPlayers = Array.isArray(team.players) ? team.players : [];
+      const players = [0, 1].map(playerIndex => {
+        const old = oldPlayers[playerIndex];
+        if (old && typeof old === "object") {
+          return { name: old.name || "", crest: old.crest || "" };
+        }
+        return {
+          name: typeof old === "string" ? old : "",
+          crest: playerIndex === 0 ? (team.crest || "") : ""
+        };
+      });
+      return { id: team.id || crypto.randomUUID(), name: team.name || "", players };
+    });
+
+    const hasRealData = Boolean(parsed.drawPublished) ||
+      Object.keys(parsed.bouts || {}).length > 0 ||
+      Object.keys(parsed.results || {}).length > 0 ||
+      teams.some((team, index) => {
+        const defaultTeamName = "House " + String.fromCharCode(65 + index);
+        return (team.name && team.name !== defaultTeamName) ||
+          team.players.some((player, playerIndex) =>
+            (player.name && player.name !== (playerIndex === 0 ? "First competitor" : "Second competitor")) ||
+            Boolean(player.crest)
+          );
+      });
+
+    if (!hasRealData) return null;
+
+    const legacyBouts = Object.fromEntries(Object.entries(parsed.results || {}).map(([matchId, teamId]) => [
+      matchId,
+      { first: { teamId, playerIndex: 0 }, second: { teamId, playerIndex: 1 } }
+    ]));
+
+    return {
+      ...freshTournament([]),
+      ...parsed,
+      teams,
+      bouts: parsed.bouts || legacyBouts
+    };
+  } catch {
+    return null;
+  }
+}
+
 const SECTIONS = [
   { id: "upperFirst", title: "The upper course", subtitle: "First round · quarter-finals", matches: ["W1-0", "W1-1", "W1-2", "W1-3"] },
   { id: "upperSecond", title: "The upper course", subtitle: "Second round · semi-finals", matches: ["W2-0", "W2-1"] },
@@ -126,6 +177,8 @@ function App() {
   const [remoteReady, setRemoteReady] = useState(false);
   const dirtyRef = useRef(false);
   const stateRef = useRef(state);
+  const legacyStateRef = useRef(undefined);
+  if (legacyStateRef.current === undefined) legacyStateRef.current = readLegacyTournamentFromBrowser();
   stateRef.current = state;
 
   useEffect(() => {
@@ -212,6 +265,16 @@ function App() {
       if (supabase && channel) supabase.removeChannel(channel);
     };
   }, []);
+
+  useEffect(() => {
+    if (!remoteReady || !adminUnlocked || !legacyStateRef.current) return;
+    const legacyState = legacyStateRef.current;
+    legacyStateRef.current = null;
+    const sharedTournamentIsEmpty = !state.teams?.length && !state.drawPublished;
+    if (sharedTournamentIsEmpty && window.confirm("Previous team registrations or match results were found in this browser. Import them into the new shared tournament?")) {
+      updateTournament(legacyState);
+    }
+  }, [remoteReady, adminUnlocked, state]);
 
   useEffect(() => {
     if (!remoteReady || !adminUnlocked || !dirtyRef.current) return undefined;
