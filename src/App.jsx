@@ -691,15 +691,21 @@ function BoutResultEditor({ matchId, pair, record, teamById, onRecord }) {
   </div>;
 }
 
-function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onRecordBout, teamById }) {
+function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onRecordBout, teamById }) {
   return <div className="drawer-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <aside className="admin-drawer">
       <div className="drawer-head"><div><span className="section-kicker">PRIVATE ADMINISTRATION</span><h2>Steward's office</h2></div><button className="close-button" onClick={onClose} aria-label="Close"><X/></button></div>
-      <p className="drawer-intro">Register eight companies. Each of the two fighters must have an individual name and coat of arms.</p>
+      <p className="drawer-intro">Register eight companies and their two fighters. Coats of arms are optional. Changes are shared with everyone when the live database is connected.</p>
+      <div className={"shared-sync-message " + (remoteReady ? "connected" : "disconnected")}>
+        <span className="sync-dot"/>
+        {remoteReady
+          ? realtimeStatus === "save-error" ? "The latest change could not be saved. Check the connection before closing." : "Shared tournament storage is connected. Saved changes appear for all visitors."
+          : "Shared storage is not configured yet. Finish the Supabase setup before entering real tournament data."}
+      </div>
       <div className="team-count"><strong>{teams.length} / 8</strong><span>COMPANIES ENTERED · {teams.length * 2} FIGHTERS</span></div>
       <div className="admin-team-list">{teams.map((team, index) => <div className="admin-team" key={team.id}>
-        <div className="admin-team-title"><b>Company {index + 1}</b>{!hasDraw && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
-        <label className="company-name-label">Company name<input disabled={hasDraw} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder="Name of house or company"/></label>
+        <div className="admin-team-title"><b>Company {index + 1}</b>{!hasDraw && remoteReady && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
+        <label className="company-name-label">Company name<input disabled={hasDraw || !remoteReady} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder="Name of house or company"/></label>
         <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <section className="fighter-edit" key={fighterIndex}>
           <div className="fighter-edit-title"><span>FIGHTER {fighterIndex + 1}</span><small>{fighterIndex === 0 ? "FIRST DUEL" : "SECOND DUEL"}</small></div>
           <div className="fighter-portrait-stage">
@@ -707,18 +713,18 @@ function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, 
               ? <img className="fighter-portrait-image" src={player.crest} alt={player.name ? player.name + " coat of arms" : "Fighter coat of arms"}/>
               : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>NO ARMS UPLOADED</span></div>}
           </div>
-          <label className="fighter-name-field"><span>FIGHTER'S NAME</span><input disabled={hasDraw} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter's name" : "Second fighter's name"}/></label>
+          <label className="fighter-name-field"><span>FIGHTER'S NAME</span><input disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter's name" : "Second fighter's name"}/></label>
           <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw ? " is-disabled" : "")}>
             <Upload size={14}/><span>{player.crest ? "Change coat of arms" : "Choose coat of arms"}</span>
-            <input disabled={hasDraw} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
+            <input disabled={hasDraw || !remoteReady} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
           </label>
         </section>)}</div>
       </div>)}</div>
-      {!hasDraw && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> Add a company</button>}
+      {!hasDraw && remoteReady && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> Add a company</button>}
       <div className="drawer-actions">
-        <button className="primary-button full" disabled={teams.length !== 8} onClick={onDraw}><Shuffle size={16}/> {hasDraw ? "Redraw first round" : "Generate random first draw"}</button>
-        {hasDraw && <button className="secondary-button full" onClick={onReset}>Clear draw, retain registrations</button>}
-        <button className="text-danger" onClick={onResetAll}>Restore sample entries</button>
+        <button className="primary-button full" disabled={teams.length !== 8 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {hasDraw ? "Redraw first round" : "Generate random first draw"}</button>
+        {hasDraw && remoteReady && <button className="secondary-button full" onClick={onReset}>Clear draw, retain registrations</button>}
+        <button className="text-danger" disabled={!remoteReady} onClick={onResetAll}>Clear all tournament entries</button>
       </div>
       {hasDraw && <section className="result-entry">
         <div className="bracket-title"><span>✦</span><div><b>RECORD INDIVIDUAL DUELS</b><small>Record both fighter bouts. If the result is 1–1, the two bout winners meet in a deciding duel.</small></div></div>
@@ -733,7 +739,7 @@ function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, 
           </div>;
         }))}
       </section>}
-      <p className="local-warning">Prototype notice: entries, images and results are stored only in this browser. The steward panel is not yet password-protected and this version does not synchronise between devices. Secure administrator sign-in and shared storage must be added before public use.</p>
+      <p className="local-warning">Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.</p>
     </aside>
   </div>;
 }
