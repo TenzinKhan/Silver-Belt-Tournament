@@ -17,7 +17,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Check steward API syntax
-        run: node --check api/steward.js
+      - name: Check API syntax
+        run: |
+          node --check api/steward.js
+          node --check api/tournament-config.js
+          node --check api/tournament.js
+          node --check api/_lib/steward-auth.js
       - name: Build website
         run: npm run build
