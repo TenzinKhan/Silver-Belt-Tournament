@@ -302,7 +302,7 @@ function App() {
 
     {view === "bracket" && <main className="page-wrap bracket-page">
       <PageHeading icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. Each bracket match is decided by two individual duels, with a third deciding duel between the first two winners if the score is split 1–1. One team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
-      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight complete companies and sixteen individual coats of arms before the first pairings can be drawn.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
+      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
         {championId && <div className="champion-banner"><Trophy/><div><small>CHAMPION OF THE SILVER BELT</small><strong>{teamById(championId)?.name}</strong></div></div>}
         <Bracket state={state} teamById={teamById}/>
       </>}
