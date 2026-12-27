@@ -17,7 +17,7 @@ button{cursor:pointer}
 .nav-link.active:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#b89764}
 .steward-button{display:flex;align-items:center;gap:9px;border:1px solid #766247;background:transparent;color:#e8dfd0;padding:11px 15px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
 .steward-button:hover{background:#382c20}
-.hero{min-height:570px;position:relative;background:#574735 url('/arena.jpg') center 53%/cover no-repeat;display:flex;align-items:center;color:#f2e8d8}
+.hero{min-height:570px;position:relative;background:#574735 url('/arena.svg') center 53%/cover no-repeat;display:flex;align-items:center;color:#f2e8d8}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,18,14,.91) 0%,rgba(24,18,14,.75) 40%,rgba(24,18,14,.14) 100%),linear-gradient(0deg,rgba(20,15,12,.45),transparent 38%)}
 .hero-scrim{display:none}
 .hero-content{position:relative;z-index:1;margin-left:clamp(28px,11vw,165px);max-width:620px;padding:70px 20px 82px 0}
