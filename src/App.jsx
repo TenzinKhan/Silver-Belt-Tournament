@@ -729,7 +729,7 @@ function FightCard({ matchId, pair, state, teamById }) {
       {split
         ? <FightPairing label="WINNERS OF DUELS I & II" contestants={[record.first, record.second]} result={record.decider} teamById={teamById}/>
         : sameWinner
-          ? <p className="fight-deciding-note not-required">Not required. {firstTeam?.name === record.first.teamId ? firstTeam?.name : teamById(record.first.teamId)?.name} won both opening duels.</p>
+          ? <p className="fight-deciding-note not-required">Not required. {teamById(record.first.teamId)?.name || "The company"} won both opening duels.</p>
           : <div className="fight-deciding-pending">
               <span>Winner of Duel I</span><b>VS</b><span>Winner of Duel II</span>
               <small>Only fought if the first two duels finish 1–1.</small>
@@ -833,7 +833,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
       </div>)}</div>
       {!hasDraw && remoteReady && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> Add a company</button>}
       <div className="drawer-actions">
-        <button className="primary-button full" disabled={teams.length !== 8 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {hasDraw ? "Redraw first round" : "Generate random first draw"}</button>
+        <button className="primary-button full" disabled={teams.length !== 8 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {hasDraw ? "Redraw teams & fighter pairings" : "Draw teams & fighter pairings"}</button>
         {hasDraw && remoteReady && <button className="secondary-button full" onClick={onReset}>Clear draw, retain registrations</button>}
         <button className="text-danger" disabled={!remoteReady} onClick={onResetAll}>Clear all tournament entries</button>
       </div>
