@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { isStewardAuthenticated } from "./_lib/steward-auth.js";
+import { isStewardAuthenticated } from "../lib/steward-auth.js";
 
 const STATE_ID = "00000000-0000-4000-8000-000000000001";
 const EMPTY_STATE = {
