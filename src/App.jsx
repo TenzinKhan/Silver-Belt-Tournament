@@ -69,11 +69,16 @@ function loadTournament() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return freshTournament(initialTeams);
     const parsed = JSON.parse(saved);
+    const legacyBouts = Object.fromEntries(Object.entries(parsed.results || {}).map(([matchId, teamId]) => [
+      matchId,
+      { first: { teamId, playerIndex: 0 }, second: { teamId, playerIndex: 1 } }
+    ]));
+    const { results: _legacyResults, ...savedState } = parsed;
     return {
       ...freshTournament(initialTeams),
-      ...parsed,
+      ...savedState,
       teams: (parsed.teams || initialTeams).map(migrateTeam),
-      results: parsed.results || {}
+      bouts: parsed.bouts || legacyBouts
     };
   } catch {
     return freshTournament(initialTeams);
@@ -90,17 +95,30 @@ function shuffled(items) {
 }
 
 function freshTournament(teams) {
-  return { teams, drawPublished: false, drawOrder: null, results: {}, champion: null, drawId: null };
+  return { teams, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null };
+}
+
+function getMatchWinner(state, matchId) {
+  const pair = getMatchPair(state, matchId);
+  if (!pair.every(Boolean)) return null;
+  const record = state.bouts?.[matchId] || {};
+  const first = record.first?.teamId || null;
+  const second = record.second?.teamId || null;
+  if (!first || !second) return null;
+  if (first === second) return first;
+  return record.decider?.teamId || null;
+}
+
+function getMatchLoser(state, matchId) {
+  const pair = getMatchPair(state, matchId);
+  const winner = getMatchWinner(state, matchId);
+  return winner && pair.includes(winner) ? pair.find(teamId => teamId !== winner) || null : null;
 }
 
 function getMatchPair(state, matchId) {
   const draw = state.drawOrder || [];
-  const winner = id => state.results?.[id] || null;
-  const loser = id => {
-    const pair = getMatchPair(state, id);
-    const winningTeam = winner(id);
-    return winningTeam && pair.includes(winningTeam) ? pair.find(teamId => teamId !== winningTeam) || null : null;
-  };
+  const winner = id => getMatchWinner(state, id);
+  const loser = id => getMatchLoser(state, id);
   if (matchId.startsWith("W1-")) {
     if (draw.length !== 8) return [null, null];
     const index = Number(matchId.split("-")[1]) * 2;
@@ -126,11 +144,12 @@ function getMatchPair(state, matchId) {
 }
 
 function getChampion(state) {
-  const upperChampion = state.results?.["W3-0"];
-  const firstFinalWinner = state.results?.["GF1-0"];
-  if (!upperChampion || !firstFinalWinner) return null;
+  const upperChampion = getMatchWinner(state, "W3-0");
+  const lowerChampion = getMatchWinner(state, "L4-0");
+  const firstFinalWinner = getMatchWinner(state, "GF1-0");
+  if (!upperChampion || !lowerChampion || !firstFinalWinner) return null;
   if (firstFinalWinner === upperChampion) return upperChampion;
-  return state.results?.["GF2-0"] || null;
+  return getMatchWinner(state, "GF2-0");
 }
 
 function App() {
@@ -198,25 +217,43 @@ function App() {
     if (incomplete) return alert("Every company needs a name, two fighter names and an individual coat of arms for each fighter.");
     if (hasDraw && !window.confirm("A draw already exists. Replace it and erase all recorded results?")) return;
     const drawOrder = shuffled(teams.map(team => team.id));
-    setState(current => ({ ...current, drawOrder, drawPublished: true, results: {}, champion: null, drawId: new Date().toISOString() }));
+    setState(current => ({ ...current, drawOrder, drawPublished: true, bouts: {}, champion: null, drawId: new Date().toISOString() }));
     setView("bracket");
   }
-  function recordWinner(matchId, teamId) {
+  function recordBoutWinner(matchId, duelKey, teamId, playerIndex) {
     const pair = getMatchPair(state, matchId);
-    if (!pair?.includes(teamId) || !pair.every(Boolean)) return;
+    if (!pair.every(Boolean) || !pair.includes(teamId)) return;
+    const record = state.bouts?.[matchId] || {};
+    if (duelKey === "first" || duelKey === "second") {
+      const expectedIndex = duelKey === "first" ? 0 : 1;
+      if (playerIndex !== expectedIndex) return;
+    } else if (duelKey === "decider") {
+      const first = record.first;
+      const second = record.second;
+      const isSplit = first && second && first.teamId !== second.teamId;
+      const isActualWinner = [first, second].some(entry =>
+        entry && entry.teamId === teamId && entry.playerIndex === playerIndex
+      );
+      if (!isSplit || !isActualWinner) return;
+    } else {
+      return;
+    }
+
     setState(current => {
-      const nextResults = { ...current.results };
-      if (nextResults[matchId] === teamId) return current;
-      nextResults[matchId] = teamId;
-      (DESCENDANTS[matchId] || []).forEach(id => delete nextResults[id]);
-      const next = { ...current, results: nextResults };
+      const nextBouts = { ...(current.bouts || {}) };
+      const nextRecord = { ...(nextBouts[matchId] || {}) };
+      nextRecord[duelKey] = { teamId, playerIndex };
+      if (duelKey !== "decider") delete nextRecord.decider;
+      nextBouts[matchId] = nextRecord;
+      (DESCENDANTS[matchId] || []).forEach(id => delete nextBouts[id]);
+      const next = { ...current, bouts: nextBouts };
       next.champion = getChampion(next);
       return next;
     });
   }
   function resetTournament() {
     if (!window.confirm("Clear the draw and all match results? Company registrations will be preserved.")) return;
-    setState(current => ({ ...current, drawPublished: false, drawOrder: null, results: {}, champion: null, drawId: null }));
+    setState(current => ({ ...current, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null }));
   }
   function resetAll() {
     if (!window.confirm("Restore the eight sample company entries and delete all current local data?")) return;
@@ -271,7 +308,7 @@ function App() {
       </>}
     </main>}
 
-    {adminOpen && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={() => setAdminOpen(false)} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onResult={recordWinner} teamById={teamById}/>}
+    {adminOpen && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} onClose={() => setAdminOpen(false)} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
     <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>A tournament record in a historical manner · c. 1400</small></footer>
   </div>;
 }
@@ -368,9 +405,9 @@ function BracketLane({ className, label, description, headings, slots, wireType,
                 if (!slot) return <div className="stage-empty" key={rowIndex} style={{ gridRow: rowIndex + 1 }}/>;
                 if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>Lower bracket winner advances to the grand final</span></div>;
                 const pair = getMatchPair(state, slot.id);
-                const winner = state.results?.[slot.id] || null;
-                const loser = winner && pair.includes(winner) ? pair.find(id => id !== winner) : null;
-                return <BracketMatch key={slot.id} id={slot.id} pair={pair} winner={winner} loser={loser} teamById={teamById} style={{ gridRow: rowIndex + 1 }}/>;
+                const winner = getMatchWinner(state, slot.id);
+                const loser = getMatchLoser(state, slot.id);
+                return <BracketMatch key={slot.id} id={slot.id} pair={pair} winner={winner} loser={loser} record={state.bouts?.[slot.id] || {}} teamById={teamById} style={{ gridRow: rowIndex + 1 }}/>;
               })}
             </div>
           </div>)}
@@ -380,7 +417,7 @@ function BracketLane({ className, label, description, headings, slots, wireType,
   </section>;
 }
 
-function BracketMatch({ id, pair, winner, loser, teamById, style }) {
+function BracketMatch({ id, pair, winner, loser, record, teamById, style }) {
   return <article className="match-card" style={style}>
     <div className="match-label">{MATCH_LABELS[id]}</div>
     {pair.map((teamId, index) => {
@@ -399,11 +436,80 @@ function BracketMatch({ id, pair, winner, loser, teamById, style }) {
         <div className="entrant-names">{fighters.map(fighter => fighter.name).filter(Boolean).join(" · ") || "Two fighters"}</div>
       </div>;
     })}
-    <div className="match-status">{winner ? "RESULT RECORDED" : pair.every(Boolean) ? "AWAITING RESULT" : "AWAITING PAIRING"}</div>
+    <div className="match-status">{matchStatus(pair, record, winner, teamById)}</div>
   </article>;
 }
 
-function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onResult, teamById }) {
+
+function fighterFor(teamById, teamId, playerIndex) {
+  return teamById(teamId)?.players?.[playerIndex] || { name: "Fighter", crest: "" };
+}
+
+function matchStatus(pair, record, winner, teamById) {
+  if (!pair.every(Boolean)) return "AWAITING PAIRING";
+  const first = record.first;
+  const second = record.second;
+  const sameWinner = first && second && first.teamId === second.teamId;
+  const split = first && second && first.teamId !== second.teamId;
+  if (winner) {
+    return sameWinner
+      ? (teamById(winner)?.name || "Company") + " ADVANCES · 2–0"
+      : (teamById(winner)?.name || "Company") + " ADVANCES · DECIDER";
+  }
+  if (split) return "LEVEL AT 1–1 · DECIDING DUEL";
+  if (first || second) return "ONE OF TWO DUELS RECORDED";
+  return "TWO INDIVIDUAL DUELS";
+}
+
+function BoutChoice({ matchId, duelKey, contestant, teamById, selected, onRecord }) {
+  const team = teamById(contestant.teamId);
+  const fighter = fighterFor(teamById, contestant.teamId, contestant.playerIndex);
+  return <button
+    type="button"
+    className={"bout-choice" + (selected ? " selected" : "")}
+    onClick={() => onRecord(matchId, duelKey, contestant.teamId, contestant.playerIndex)}
+  >
+    <span className="bout-choice-crest">{fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={15}/>}</span>
+    <span><strong>{fighter.name || "Unnamed fighter"}</strong><small>{team?.name || "Company"}</small></span>
+    {selected && <Flag size={14}/>}
+  </button>;
+}
+
+function BoutResultEditor({ matchId, pair, record, teamById, onRecord }) {
+  const duelOne = pair.map(teamId => ({ teamId, playerIndex: 0 }));
+  const duelTwo = pair.map(teamId => ({ teamId, playerIndex: 1 }));
+  const split = record.first && record.second && record.first.teamId !== record.second.teamId;
+  const sameWinner = record.first && record.second && record.first.teamId === record.second.teamId;
+
+  const duel = (label, key, contestants) => <div className="bout-result">
+    <span className="bout-number">{label}</span>
+    <div className="bout-choices">
+      {contestants.map(contestant => <BoutChoice
+        key={contestant.teamId + "-" + contestant.playerIndex}
+        matchId={matchId}
+        duelKey={key}
+        contestant={contestant}
+        teamById={teamById}
+        selected={record[key]?.teamId === contestant.teamId && record[key]?.playerIndex === contestant.playerIndex}
+        onRecord={onRecord}
+      />)}
+    </div>
+  </div>;
+
+  const decidingContestants = split ? [record.first, record.second] : [];
+  return <div className="bout-editor">
+    {duel("DUEL I · FIRST FIGHTERS", "first", duelOne)}
+    {duel("DUEL II · SECOND FIGHTERS", "second", duelTwo)}
+    {sameWinner && <div className="bout-outcome"><Flag size={13}/> Both duels won. {teamById(record.first.teamId)?.name} advances.</div>}
+    {split && <>
+      <div className="deciding-divider"><span>THE DECIDING DUEL</span></div>
+      {duel("WINNERS MEET", "decider", decidingContestants)}
+      {record.decider && <div className="bout-outcome"><Flag size={13}/> {teamById(record.decider.teamId)?.name} advances.</div>}
+    </>}
+  </div>;
+}
+
+function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onRecordBout, teamById }) {
   return <div className="drawer-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <aside className="admin-drawer">
       <div className="drawer-head"><div><span className="section-kicker">PRIVATE ADMINISTRATION</span><h2>Steward's office</h2></div><button className="close-button" onClick={onClose} aria-label="Close"><X/></button></div>
@@ -430,11 +536,11 @@ function AdminPanel({ teams, state, hasDraw, onClose, onUpdate, onUpdatePlayer, 
         {SECTIONS.map(section => section.matches.map(matchId => {
           if (matchId === "GF2-0" && !getMatchPair(state, matchId).every(Boolean)) return null;
           const pair = getMatchPair(state, matchId);
-          const currentWinner = state.results?.[matchId];
           return <div className="result-row" key={matchId}>
             <strong>{MATCH_LABELS[matchId]}</strong>
-            {pair.every(Boolean) ? <div className="result-buttons">{pair.map(teamId => <button key={teamId} className={currentWinner === teamId ? "selected" : ""} onClick={() => onResult(matchId,teamId)}>{teamById(teamId)?.name || "Company"}</button>)}</div> : <small>Awaiting preceding match results</small>}
-            {currentWinner && <span className="result-confirmation">Winner: {teamById(currentWinner)?.name}</span>}
+            {pair.every(Boolean)
+              ? <BoutResultEditor matchId={matchId} pair={pair} record={state.bouts?.[matchId] || {}} teamById={teamById} onRecord={onRecordBout}/>
+              : <small>Awaiting preceding match results</small>}
           </div>;
         }))}
       </section>}
