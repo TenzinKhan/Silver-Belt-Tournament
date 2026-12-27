@@ -642,13 +642,6 @@ function fighterFor(teamById, teamId, playerIndex) {
   return teamById(teamId)?.players?.[playerIndex] || { name: "Fighter", crest: "" };
 }
 
-function getRecordedBoutScore(pair, record, teamId) {
-  if (!teamId || !pair?.every(Boolean)) return null;
-  return [record.first, record.second, record.decider]
-    .filter(Boolean)
-    .filter(result => result.teamId === teamId).length;
-}
-
 function BracketBout({ label, contestants, result, teamById }) {
   if (!contestants || contestants.length !== 2 || !contestants.every(Boolean)) return null;
   const winningTeam = result ? teamById(result.teamId) : null;
@@ -711,27 +704,8 @@ function BracketMatch({ id, pair, winner, loser, record, state, teamById, style 
     : { first: [], second: [] };
   const split = Boolean(record.first && record.second && record.first.teamId !== record.second.teamId);
   const sameWinner = Boolean(record.first && record.second && record.first.teamId === record.second.teamId);
-  const scores = hasPair ? pair.map(teamId => getRecordedBoutScore(pair, record, teamId)) : [null, null];
-
   return <article className="match-card" style={style}>
     <div className="match-label">{MATCH_LABELS[id]}</div>
-    <div className="match-teams">
-      {pair.map((teamId, index) => {
-        const team = teamId ? teamById(teamId) : null;
-        const fighters = team?.players || [];
-        return <div className={winner === teamId ? "match-entrant winner" : loser === teamId ? "match-entrant defeated" : "match-entrant"} key={index}>
-          <span className="mini-crests">
-            {fighters.map((fighter, fighterIndex) => <span className="mini-crest" key={fighterIndex} title={fighter.name || "Fighter"}>
-              {fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={10}/>}
-            </span>)}
-          </span>
-          <strong>{team?.name || "To be decided"}</strong>
-          {winner === teamId && <Flag size={11}/>}
-          {hasPair && <b className="match-team-score">{scores[index]}</b>}
-        </div>;
-      })}
-    </div>
-
     {hasPair && <>
       <BracketBout label="DUEL I" contestants={pairings.first} result={record.first} teamById={teamById}/>
       <BracketBout label="DUEL II" contestants={pairings.second} result={record.second} teamById={teamById}/>
