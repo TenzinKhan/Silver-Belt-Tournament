@@ -75,11 +75,11 @@ const TRANSLATIONS = {
     "Semi-final I":"Demi-finale I","Semi-final II":"Demi-finale II",
     "Lower round I · match I":"Repêchage · match I","Lower round I · match II":"Repêchage · match II","Lower round II · match I":"Repêchage · match III","Lower round II · match II":"Repêchage · match IV",
     "Winners bracket final":"Finale du tableau des vainqueurs","Lower bracket semi-final":"Demi-finale des repêchés","Lower bracket final":"Finale des repêchés","Grand final":"Grande finale","Grand final · reset":"Grande finale · revanche",
-    "COMPANY":"COMPAGNIE","FIGHTER":"COMBATTANT","Fighter":"Combattant","Unnamed fighter":"Combattant sans nom","Unnamed company":"Compagnie sans nom","Company":"Compagnie",
+    "COMPANY":"COMPAGNIE","FIGHTER":"COMBATTANT","Remove company":"Retirer la compagnie","Fighter":"Combattant","Winner":"Vainqueur","Unnamed fighter":"Combattant sans nom","Unnamed company":"Compagnie sans nom","Company":"Compagnie",
     "Close":"Fermer","RESTRICTED ACCESS":"ACCÈS RÉSERVÉ","The Steward's Office":"Le Bureau du Connétable","Enter the four-digit steward's seal to continue.":"Saisissez le sceau à quatre chiffres du Connétable pour continuer.",
     "FOUR-DIGIT PIN":"CODE À QUATRE CHIFFRES","Checking...":"Vérification...","Unlock the office":"Ouvrir le bureau","The lists remain open to all visitors.":"Les lices restent ouvertes à tous les visiteurs.",
     "Enter all four digits of the steward's PIN.":"Saisissez les quatre chiffres du code du Connétable.",
-    "The PIN was not accepted.":"Le code n'a pas été accepté.","The Steward's Office could not be reached. Please try again.":"Impossible de joindre le bureau du Connétable. Veuillez réessayer.",
+    "The PIN was not accepted.":"Le code n'a pas été accepté.","Incorrect PIN. Please try again.":"Code incorrect. Veuillez réessayer.","The steward PIN has not yet been configured in Vercel.":"Le code du Connétable n'a pas encore été configuré dans Vercel.","Unknown steward action.":"Action du Connétable inconnue.","The Steward's Office could not be reached. Please try again.":"Impossible de joindre le bureau du Connétable. Veuillez réessayer.",
     "Please choose a PNG, JPG or WebP image.":"Veuillez choisir une image PNG, JPG ou WebP.",
     "Please choose an image smaller than 8 MB.":"Veuillez choisir une image de moins de 8 Mo.",
     "This image could not be processed. Please try a PNG, JPG or WebP file.":"Cette image n'a pas pu être traitée. Veuillez choisir un fichier PNG, JPG ou WebP.",
@@ -168,11 +168,11 @@ const TRANSLATIONS = {
     "Semi-final I":"Полуфинал I","Semi-final II":"Полуфинал II",
     "Lower round I · match I":"Нижняя сетка · матч I","Lower round I · match II":"Нижняя сетка · матч II","Lower round II · match I":"Нижняя сетка · матч III","Lower round II · match II":"Нижняя сетка · матч IV",
     "Winners bracket final":"Финал верхней сетки","Lower bracket semi-final":"Полуфинал нижней сетки","Lower bracket final":"Финал нижней сетки","Grand final":"Большой финал","Grand final · reset":"Большой финал · переигровка",
-    "COMPANY":"КОМАНДА","FIGHTER":"БОЕЦ","Fighter":"Боец","Unnamed fighter":"Боец без имени","Unnamed company":"Команда без названия","Company":"Команда",
+    "COMPANY":"КОМАНДА","FIGHTER":"БОЕЦ","Remove company":"Удалить команду","Fighter":"Боец","Winner":"Победитель","Unnamed fighter":"Боец без имени","Unnamed company":"Команда без названия","Company":"Команда",
     "Close":"Закрыть","RESTRICTED ACCESS":"ДОСТУП ОГРАНИЧЕН","The Steward's Office":"Канцелярия распорядителя","Enter the four-digit steward's seal to continue.":"Введите четырёхзначный код распорядителя, чтобы продолжить.",
     "FOUR-DIGIT PIN":"ЧЕТЫРЁХЗНАЧНЫЙ PIN-КОД","Checking...":"Проверка...","Unlock the office":"Открыть канцелярию","The lists remain open to all visitors.":"Ристалище открыто для всех посетителей.",
     "Enter all four digits of the steward's PIN.":"Введите все четыре цифры PIN-кода распорядителя.",
-    "The PIN was not accepted.":"PIN-код не принят.","The Steward's Office could not be reached. Please try again.":"Не удалось связаться с канцелярией распорядителя. Попробуйте ещё раз.",
+    "The PIN was not accepted.":"PIN-код не принят.","Incorrect PIN. Please try again.":"Неверный PIN-код. Попробуйте ещё раз.","The steward PIN has not yet been configured in Vercel.":"PIN-код распорядителя ещё не настроен в Vercel.","Unknown steward action.":"Неизвестное действие распорядителя.","The Steward's Office could not be reached. Please try again.":"Не удалось связаться с канцелярией распорядителя. Попробуйте ещё раз.",
     "Please choose a PNG, JPG or WebP image.":"Выберите изображение PNG, JPG или WebP.",
     "Please choose an image smaller than 8 MB.":"Выберите изображение размером менее 8 МБ.",
     "This image could not be processed. Please try a PNG, JPG or WebP file.":"Не удалось обработать это изображение. Попробуйте файл PNG, JPG или WebP.",
@@ -260,11 +260,11 @@ const TRANSLATIONS = {
     "Semi-final I":"Semifinal I","Semi-final II":"Semifinal II",
     "Lower round I · match I":"Cuadro inferior · duelo I","Lower round I · match II":"Cuadro inferior · duelo II","Lower round II · match I":"Cuadro inferior · duelo III","Lower round II · match II":"Cuadro inferior · duelo IV",
     "Winners bracket final":"Final del cuadro de ganadores","Lower bracket semi-final":"Semifinal del cuadro de perdedores","Lower bracket final":"Final del cuadro de perdedores","Grand final":"Gran final","Grand final · reset":"Gran final · reinicio",
-    "COMPANY":"COMPAÑÍA","FIGHTER":"COMBATIENTE","Fighter":"Combatiente","Unnamed fighter":"Combatiente sin nombre","Unnamed company":"Compañía sin nombre","Company":"Compañía",
+    "COMPANY":"COMPAÑÍA","FIGHTER":"COMBATIENTE","Remove company":"Eliminar compañía","Fighter":"Combatiente","Winner":"Vencedor","Unnamed fighter":"Combatiente sin nombre","Unnamed company":"Compañía sin nombre","Company":"Compañía",
     "Close":"Cerrar","RESTRICTED ACCESS":"ACCESO RESTRINGIDO","The Steward's Office":"Despacho del Maestre","Enter the four-digit steward's seal to continue.":"Introduce el código de cuatro cifras del Maestre para continuar.",
     "FOUR-DIGIT PIN":"CÓDIGO PIN DE CUATRO CIFRAS","Checking...":"Comprobando...","Unlock the office":"Abrir el despacho","The lists remain open to all visitors.":"La liza permanece abierta a todos los visitantes.",
     "Enter all four digits of the steward's PIN.":"Introduce las cuatro cifras del código PIN del Maestre.",
-    "The PIN was not accepted.":"El PIN no ha sido aceptado.","The Steward's Office could not be reached. Please try again.":"No se pudo acceder al despacho del Maestre. Inténtalo de nuevo.",
+    "The PIN was not accepted.":"El PIN no ha sido aceptado.","Incorrect PIN. Please try again.":"PIN incorrecto. Inténtalo de nuevo.","The steward PIN has not yet been configured in Vercel.":"El PIN del Maestre aún no se ha configurado en Vercel.","Unknown steward action.":"Acción desconocida del Maestre.","The Steward's Office could not be reached. Please try again.":"No se pudo acceder al despacho del Maestre. Inténtalo de nuevo.",
     "Please choose a PNG, JPG or WebP image.":"Elige una imagen PNG, JPG o WebP.",
     "Please choose an image smaller than 8 MB.":"Elige una imagen de menos de 8 MB.",
     "This image could not be processed. Please try a PNG, JPG or WebP file.":"No se pudo procesar la imagen. Prueba con un archivo PNG, JPG o WebP.",
@@ -1165,7 +1165,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
       </div>
       <div className="team-count"><strong>{teams.length} / 8</strong><span>{tr(language,"COMPANIES ENTERED")} · {teams.length * 2} {tr(language,"FIGHTERS")}</span></div>
       <div className="admin-team-list">{teams.map((team, index) => <div className="admin-team" key={team.id}>
-        <div className="admin-team-title"><b>{tr(language,"Company")} {index + 1}</b>{!hasDraw && remoteReady && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
+        <div className="admin-team-title"><b>{tr(language,"Company")} {index + 1}</b>{!hasDraw && remoteReady && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label={tr(language,"Remove company")}><Trash2 size={15}/></button>}</div>
         <label className="company-name-label">{tr(language,"Company name")}<input disabled={hasDraw || !remoteReady} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder={tr(language,"Name of house or company")}/></label>
         <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <section className="fighter-edit" key={fighterIndex}>
           <div className="fighter-edit-title"><span>{tr(language,"FIGHTER")} {fighterIndex + 1}</span><small>{tr(language,"RANDOM PAIRING")}</small></div>
