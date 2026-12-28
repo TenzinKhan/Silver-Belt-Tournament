@@ -917,29 +917,29 @@ function PinGate({ pin, setPin, error, loading, onSubmit, onClose }) {
   </div>;
 }
 
-function PageHeading({ icon, kicker, title, text }) {
-  return <div className="page-heading"><div className="heading-icon">{icon}</div><div><span className="section-kicker">{kicker}</span><h1>{title}</h1><p>{text}</p></div></div>;
+function PageHeading({ icon, kicker, title, text, language = "en" }) {
+  return <div className="page-heading"><div className="heading-icon">{icon}</div><div><span className="section-kicker">{tr(language,kicker)}</span><h1>{tr(language,title)}</h1><p>{tr(language,text)}</p></div></div>;
 }
 
-function FighterPortrait({ player, compact = false }) {
+function FighterPortrait({ player, compact = false, language = "en" }) {
   return <div className={compact ? "fighter-portrait compact" : "fighter-portrait"}>
     <div className="fighter-crest">
-      {player?.crest ? <img src={player.crest} alt={(player.name || "Fighter") + " coat of arms"}/> : <Shield size={compact ? 14 : 31} strokeWidth={1}/>}
+      {player?.crest ? <img src={player.crest} alt={(player.name || tr(language,"Fighter")) + " coat of arms"}/> : <Shield size={compact ? 14 : 31} strokeWidth={1}/>}
     </div>
-    <span>{player?.name || "Unnamed fighter"}</span>
+    <span>{player?.name || tr(language,"Unnamed fighter")}</span>
   </div>;
 }
 
-function HouseCard({ team, index }) {
+function HouseCard({ team, index, language = "en" }) {
   return <article className="house-card">
-    <div className="house-number">COMPANY {String(index + 1).padStart(2, "0")}</div>
-    <h3>{team.name || "Unnamed company"}</h3>
+    <div className="house-number">{tr(language,"COMPANY")} {String(index + 1).padStart(2, "0")}</div>
+    <h3>{team.name || tr(language,"Unnamed company")}</h3>
     <div className="house-rule"/>
-    <div className="house-fighters">{team.players.map((player, fighterIndex) => <FighterPortrait key={fighterIndex} player={player}/>)}</div>
+    <div className="house-fighters">{team.players.map((player, fighterIndex) => <FighterPortrait key={fighterIndex} player={player} language={language}/>)}</div>
   </article>;
 }
 
-function Bracket({ state, teamById }) {
+function Bracket({ state, teamById, language = "en" }) {
   const winnerSlots = [
     [{ id: "W1-0", row: 1 }, { id: "W1-1", row: 3 }, { id: "W1-2", row: 5 }, { id: "W1-3", row: 7 }],
     [{ id: "W2-0", row: 2 }, { id: "W2-1", row: 6 }],
@@ -958,6 +958,7 @@ function Bracket({ state, teamById }) {
       label="WINNERS BRACKET"
       description="Victory advances a company through the upper course."
       headings={["WB QUARTER-FINALS", "WB SEMI-FINALS", "WB FINAL", "GRAND FINAL"]}
+      language={language}
       slots={winnerSlots}
       wireType="winners"
       state={state}
@@ -968,17 +969,18 @@ function Bracket({ state, teamById }) {
       label="LOSERS BRACKET"
       description="A first defeat drops a company here. A second defeat ends its tournament."
       headings={["LB R1 · DROP-IN", "LB R2 · DROP-IN", "LB R3 · CONSOLATION", "LB FINAL · GRAND FINAL PATH"]}
+      language={language}
       slots={loserSlots}
       wireType="losers"
       state={state}
       teamById={teamById}
     />
-    <div className="bracket-key"><span className="key-line"/><span>Advancement</span><span className="key-line dashed"/><span>Entry to the grand final</span></div>
-    <aside className="bracket-note"><ScrollText/><div><b>Order of combat</b><p>Victors advance in the upper course. The first defeat sends a company to the lower course, where it may continue. A second defeat eliminates it. If the lower-course champion wins the first grand final, a deciding final is held because both finalists then have one defeat.</p></div></aside>
+    <div className="bracket-key"><span className="key-line"/><span>{tr(language,"Advancement")}</span><span className="key-line dashed"/><span>{tr(language,"Entry to the grand final")}</span></div>
+    <aside className="bracket-note"><ScrollText/><div><b>{tr(language,"Order of combat")}</b><p>{tr(language,"Victors advance in the upper course. The first defeat sends a company to the lower course, where it may continue. A second defeat eliminates it. If the lower-course champion wins the first grand final, a deciding final is held because both finalists then have one defeat.")}</p></div></aside>
   </div>;
 }
 
-function BracketLane({ className, label, description, headings, slots, wireType, state, teamById }) {
+function BracketLane({ className, label, description, headings, slots, wireType, state, teamById, language = "en" }) {
   const paths = wireType === "winners"
     ? [
       "M364 50 H371 V166 H378", "M364 282 H371 V166 H378",
@@ -992,10 +994,10 @@ function BracketLane({ className, label, description, headings, slots, wireType,
       "M1120 282 H1134"
     ];
   return <section className={"bracket-lane " + className}>
-    <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{label}</h2><p>{description}</p></div></div>
+    <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{tr(language,label)}</h2><p>{tr(language,description)}</p></div></div>
     <div className="bracket-scroll">
       <div className="bracket-canvas">
-        <div className="stage-headings">{headings.map((heading, index) => <div key={index}>{heading}</div>)}</div>
+        <div className="stage-headings">{headings.map((heading, index) => <div key={index}>{tr(language,heading)}</div>)}</div>
         <div className="bracket-columns">
           <svg className="bracket-wires" viewBox={wireType === "winners" ? "0 0 1500 796" : "0 0 1500 448.8"} preserveAspectRatio="none" aria-hidden="true">
             {paths.map((path, index) => <path key={index} d={path} className={(wireType === "winners" && index === 6) ? "wire wire-final" : "wire"}/>)}
@@ -1005,11 +1007,11 @@ function BracketLane({ className, label, description, headings, slots, wireType,
               {Array.from({ length: wireType === "winners" ? 7 : 4 }, (_, rowIndex) => {
                 const slot = stageSlots.find(item => item.row === rowIndex + 1);
                 if (!slot) return <div className="stage-empty" key={rowIndex} style={{ gridRow: rowIndex + 1 }}/>;
-                if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>{slot.message || "Lower bracket winner advances to the grand final"}</span></div>;
+                if (slot.kind === "note") return <div className="grand-final-feed" key={rowIndex} style={{ gridRow: rowIndex + 1 }}><ArrowUpRight size={16}/><span>{tr(language,slot.message || "Lower bracket winner advances to the grand final")}</span></div>;
                 const pair = getMatchPair(state, slot.id);
                 const winner = getMatchWinner(state, slot.id);
                 const loser = getMatchLoser(state, slot.id);
-                return <BracketMatch key={slot.id} id={slot.id} pair={pair} winner={winner} loser={loser} record={state.bouts?.[slot.id] || {}} state={state} teamById={teamById} style={{ gridRow: rowIndex + 1 }}/>;
+                return <BracketMatch key={slot.id} id={slot.id} pair={pair} winner={winner} loser={loser} record={state.bouts?.[slot.id] || {}} state={state} teamById={teamById} language={language} style={{ gridRow: rowIndex + 1 }}/>;
               })}
             </div>
           </div>)}
