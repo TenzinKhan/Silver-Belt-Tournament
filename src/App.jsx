@@ -530,7 +530,7 @@ function App() {
           <div className="law-content">
             <h2>The Measure of a Victory</h2>
             <p>Let no herald proclaim a victor whilst both champions remain standing. The first whose strength is wholly spent shall be declared defeated, and his adversary shall receive the honour of victory. Such a defeat shall carry no stain of dishonour upon the fallen.</p>
-            <p className="law-mechanics">(The first fighter whose life bar reaches 0% loses the duel. The opponent is declared the winner. Reaching 0% represents a knockout, not the death of the character.)</p>
+            <p className="law-mechanics">(The first fighter whose life bar reaches 0% loses the duel. The opponent is declared the winner.)</p>
             <p>Should the two Companies each claim one victory, their surviving champions shall return to the field. This final contest shall settle which house may proceed.</p>
             <p className="law-mechanics">(The first two duels produce a score of either 2–0 or 1–1. In the latter case, their two winners face one another in a deciding duel. Its victor secures advancement for their Company, 2–1.)</p>
           </div>
