@@ -20,7 +20,7 @@ button{cursor:pointer}
 .hero{min-height:570px;position:relative;background:#574735 url('/arena-1536-q35.webp') center center/cover no-repeat;display:flex;align-items:center;color:#f2e8d8}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,18,14,.56) 0%,rgba(24,18,14,.44) 35%,rgba(24,18,14,.18) 72%,rgba(24,18,14,.06) 100%),linear-gradient(0deg,rgba(20,15,12,.32),transparent 38%)}
 .hero-scrim{display:none}
-.hero-content{position:relative;z-index:1;margin-left:clamp(28px,11vw,165px);max-width:620px;padding:70px 20px 82px 0}
+.hero-content{position:relative;z-index:1;margin-left:clamp(28px,11vw,165px);max-width:900px;padding:70px 20px 82px 0}
 .eyebrow,.section-kicker{font-size:9px;letter-spacing:2.5px;font-weight:700;color:#ad8d60}
 .eyebrow{display:flex;align-items:center;gap:12px;color:#d0b386}
 .eyebrow span{height:1px;width:25px;background:#b89968}
