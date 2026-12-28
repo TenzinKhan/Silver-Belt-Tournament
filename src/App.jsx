@@ -947,10 +947,10 @@ function Bracket({ state, teamById, language = "en" }) {
     [{ id: "GF1-0", row: 4 }, ...(getMatchPair(state, "GF2-0").every(Boolean) ? [{ id: "GF2-0", row: 5 }] : [])]
   ];
   const loserSlots = [
-    [{ id: "L1-0", row: 2 }, { id: "L1-1", row: 4 }],
-    [{ id: "L2-0", row: 2 }, { id: "L2-1", row: 4 }],
-    [{ id: "L3-0", row: 3 }],
-    [{ id: "L4-0", row: 3 }, { kind: "note", row: 4 }]
+    [{ id: "L1-0", row: 1 }, { id: "L1-1", row: 3 }],
+    [{ id: "L2-0", row: 1 }, { id: "L2-1", row: 3 }],
+    [{ id: "L3-0", row: 2 }],
+    [{ id: "L4-0", row: 2 }, { kind: "note", row: 3 }]
   ];
   return <div className="bracket-board">
     <BracketLane
@@ -989,9 +989,9 @@ function BracketLane({ className, label, description, headings, slots, wireType,
       "M1120 398 H1134"
     ]
     : [
-      "M364 166 H378", "M364 398 H378",
-      "M742 166 H749 V282 H756", "M742 398 H749 V282 H756",
-      "M1120 282 H1134"
+      "M364 67.6 H378", "M364 381.1 H378",
+      "M742 67.6 H749 V224.4 H756", "M742 381.1 H749 V224.4 H756",
+      "M1120 224.4 H1134"
     ];
   return <section className={"bracket-lane " + className}>
     <div className="lane-heading"><span className="lane-ornament">{wireType === "winners" ? "✦" : "✥"}</span><div><h2>{tr(language,label)}</h2><p>{tr(language,description)}</p></div></div>
