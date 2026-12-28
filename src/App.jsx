@@ -75,7 +75,7 @@ const TRANSLATIONS = {
     "Semi-final I":"Demi-finale I","Semi-final II":"Demi-finale II",
     "Lower round I · match I":"Repêchage · match I","Lower round I · match II":"Repêchage · match II","Lower round II · match I":"Repêchage · match III","Lower round II · match II":"Repêchage · match IV",
     "Winners bracket final":"Finale du tableau des vainqueurs","Lower bracket semi-final":"Demi-finale des repêchés","Lower bracket final":"Finale des repêchés","Grand final":"Grande finale","Grand final · reset":"Grande finale · revanche",
-    "COMPANY":"COMPAGNIE","FIGHTER":"COMBATTANT","Remove company":"Retirer la compagnie","Fighter":"Combattant","Winner":"Vainqueur","Unnamed fighter":"Combattant sans nom","Unnamed company":"Compagnie sans nom","Company":"Compagnie",
+    "COMPANY":"COMPAGNIE","FIGHTER":"COMBATTANT","Remove company":"Retirer la compagnie","Fighter":"Combattant","Winner":"Vainqueur","coat of arms":"armoiries","Fighter coat of arms":"Armoiries du combattant","Unnamed fighter":"Combattant sans nom","Unnamed company":"Compagnie sans nom","Company":"Compagnie",
     "Close":"Fermer","RESTRICTED ACCESS":"ACCÈS RÉSERVÉ","The Steward's Office":"Le Bureau du Connétable","Enter the four-digit steward's seal to continue.":"Saisissez le sceau à quatre chiffres du Connétable pour continuer.",
     "FOUR-DIGIT PIN":"CODE À QUATRE CHIFFRES","Checking...":"Vérification...","Unlock the office":"Ouvrir le bureau","The lists remain open to all visitors.":"Les lices restent ouvertes à tous les visiteurs.",
     "Enter all four digits of the steward's PIN.":"Saisissez les quatre chiffres du code du Connétable.",
@@ -168,7 +168,7 @@ const TRANSLATIONS = {
     "Semi-final I":"Полуфинал I","Semi-final II":"Полуфинал II",
     "Lower round I · match I":"Нижняя сетка · матч I","Lower round I · match II":"Нижняя сетка · матч II","Lower round II · match I":"Нижняя сетка · матч III","Lower round II · match II":"Нижняя сетка · матч IV",
     "Winners bracket final":"Финал верхней сетки","Lower bracket semi-final":"Полуфинал нижней сетки","Lower bracket final":"Финал нижней сетки","Grand final":"Большой финал","Grand final · reset":"Большой финал · переигровка",
-    "COMPANY":"КОМАНДА","FIGHTER":"БОЕЦ","Remove company":"Удалить команду","Fighter":"Боец","Winner":"Победитель","Unnamed fighter":"Боец без имени","Unnamed company":"Команда без названия","Company":"Команда",
+    "COMPANY":"КОМАНДА","FIGHTER":"БОЕЦ","Remove company":"Удалить команду","Fighter":"Боец","Winner":"Победитель","coat of arms":"герб","Fighter coat of arms":"Герб бойца","Unnamed fighter":"Боец без имени","Unnamed company":"Команда без названия","Company":"Команда",
     "Close":"Закрыть","RESTRICTED ACCESS":"ДОСТУП ОГРАНИЧЕН","The Steward's Office":"Канцелярия распорядителя","Enter the four-digit steward's seal to continue.":"Введите четырёхзначный код распорядителя, чтобы продолжить.",
     "FOUR-DIGIT PIN":"ЧЕТЫРЁХЗНАЧНЫЙ PIN-КОД","Checking...":"Проверка...","Unlock the office":"Открыть канцелярию","The lists remain open to all visitors.":"Ристалище открыто для всех посетителей.",
     "Enter all four digits of the steward's PIN.":"Введите все четыре цифры PIN-кода распорядителя.",
@@ -260,7 +260,7 @@ const TRANSLATIONS = {
     "Semi-final I":"Semifinal I","Semi-final II":"Semifinal II",
     "Lower round I · match I":"Cuadro inferior · duelo I","Lower round I · match II":"Cuadro inferior · duelo II","Lower round II · match I":"Cuadro inferior · duelo III","Lower round II · match II":"Cuadro inferior · duelo IV",
     "Winners bracket final":"Final del cuadro de ganadores","Lower bracket semi-final":"Semifinal del cuadro de perdedores","Lower bracket final":"Final del cuadro de perdedores","Grand final":"Gran final","Grand final · reset":"Gran final · reinicio",
-    "COMPANY":"COMPAÑÍA","FIGHTER":"COMBATIENTE","Remove company":"Eliminar compañía","Fighter":"Combatiente","Winner":"Vencedor","Unnamed fighter":"Combatiente sin nombre","Unnamed company":"Compañía sin nombre","Company":"Compañía",
+    "COMPANY":"COMPAÑÍA","FIGHTER":"COMBATIENTE","Remove company":"Eliminar compañía","Fighter":"Combatiente","Winner":"Vencedor","coat of arms":"escudo","Fighter coat of arms":"Escudo del combatiente","Unnamed fighter":"Combatiente sin nombre","Unnamed company":"Compañía sin nombre","Company":"Compañía",
     "Close":"Cerrar","RESTRICTED ACCESS":"ACCESO RESTRINGIDO","The Steward's Office":"Despacho del Maestre","Enter the four-digit steward's seal to continue.":"Introduce el código de cuatro cifras del Maestre para continuar.",
     "FOUR-DIGIT PIN":"CÓDIGO PIN DE CUATRO CIFRAS","Checking...":"Comprobando...","Unlock the office":"Abrir el despacho","The lists remain open to all visitors.":"La liza permanece abierta a todos los visitantes.",
     "Enter all four digits of the steward's PIN.":"Introduce las cuatro cifras del código PIN del Maestre.",
@@ -924,7 +924,7 @@ function PageHeading({ icon, kicker, title, text, language = "en" }) {
 function FighterPortrait({ player, compact = false, language = "en" }) {
   return <div className={compact ? "fighter-portrait compact" : "fighter-portrait"}>
     <div className="fighter-crest">
-      {player?.crest ? <img src={player.crest} alt={(player.name || tr(language,"Fighter")) + " coat of arms"}/> : <Shield size={compact ? 14 : 31} strokeWidth={1}/>}
+      {player?.crest ? <img src={player.crest} alt={(player.name || tr(language,"Fighter")) + " · " + tr(language,"coat of arms")}/> : <Shield size={compact ? 14 : 31} strokeWidth={1}/>}
     </div>
     <span>{player?.name || tr(language,"Unnamed fighter")}</span>
   </div>;
@@ -1171,7 +1171,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
           <div className="fighter-edit-title"><span>{tr(language,"FIGHTER")} {fighterIndex + 1}</span><small>{tr(language,"RANDOM PAIRING")}</small></div>
           <div className="fighter-portrait-stage">
             {player.crest
-              ? <img className="fighter-portrait-image" src={player.crest} alt={player.name ? player.name + " coat of arms" : "Fighter coat of arms"}/>
+              ? <img className="fighter-portrait-image" src={player.crest} alt={player.name ? player.name + " · " + tr(language,"coat of arms") : tr(language,"Fighter coat of arms")}/>
               : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>{tr(language,"NO ARMS UPLOADED")}</span></div>}
           </div>
           <label className="fighter-name-field"><span>{tr(language,"FIGHTER'S NAME")}</span><input disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={tr(language,fighterIndex === 0 ? "First fighter's name" : "Second fighter's name")}/></label>
