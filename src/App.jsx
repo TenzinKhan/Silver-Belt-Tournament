@@ -510,9 +510,9 @@ function App() {
         <article className="law-article">
           <div className="law-number">I</div>
           <div className="law-content">
-            <h2>The Honour of the Company</h2>
-            <p>Each Company shall entrust its honour to two chosen champions. Their courage and skill shall be tested in the lists, where victory belongs to those who prove themselves in single combat.</p>
-            <p className="law-mechanics">(Each Company consists of two fighters. Every encounter is contested through individual duels.)</p>
+            <h2>The Making of a Company</h2>
+            <p>Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.</p>
+            <p className="law-mechanics">(A Company is a team of two fighters. Its members do not need to belong to the same House.)</p>
           </div>
         </article>
 
