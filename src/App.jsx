@@ -895,7 +895,7 @@ function App() {
       <PageHeading language={language} icon={<Trophy/>} kicker="THE TOURNAMENT PRIZE" title="The Silver Belt" text="Two matching belts, made for the two champions of the victorious Company."/>
       <section className="prize-showcase">
         <figure className="prize-image-frame">
-          <img className="prize-image" src="/silver-belt-prize.webp" alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
+          <img className="prize-image" src="/silver-belt-prize-verified.webp" alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
           <figcaption className="prize-image-caption">{tr(language,"THE CHAMPIONS' REWARD")}</figcaption>
         </figure>
         <div className="prize-presentation">

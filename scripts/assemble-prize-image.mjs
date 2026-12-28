@@ -26,5 +26,5 @@ if (sha256 !== expectedSha256) {
   throw new Error(`Prize image SHA-256 mismatch: got ${sha256}.`);
 }
 
-await writeFile("public/silver-belt-prize.webp", image);
+await writeFile("public/silver-belt-prize-verified.webp", image);
 console.log("Prize image verified and assembled: 640x360 WebP, 22,608 bytes.");
