@@ -29,7 +29,7 @@ const TRANSLATIONS = {
     "COMPANIES":"COMPAGNIES","COMPETITORS":"COMBATTANTS","DEFEATS TO ELIMINATION":"DÉFAITES AVANT ÉLIMINATION",
     "View the draw":"Voir le tirage","See the published matches":"Voir les rencontres publiées","The first draw has not yet been made":"Le premier tirage n'a pas encore eu lieu",
     "Meet the companies":"Découvrir les compagnies","Names and the individual arms of all sixteen fighters":"Noms et armoiries des seize combattants",
-    "THE COMPANIES":"LES COMPAGNIES","Houses entered":"Compagnies inscrites","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Chaque compagnie engage deux combattants. Chacun porte ses propres armoiries.",
+    "THE COMPANIES":"LES COMPAGNIES","Companies entered":"Compagnies inscrites","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Chaque compagnie engage deux combattants. Chacun porte ses propres armoiries.",
     "THE TOURNAMENT CHARTER":"LA CHARTE DU TOURNOI","The Laws of the Arena":"Les Lois de l'Arène","Let every Company and champion heed these articles, by which each contest shall be governed.":"Que chaque compagnie et chaque champion prennent connaissance de ces articles, qui régissent toutes les rencontres.",
     "The Making of a Company":"La Formation d'une Compagnie",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Deux combattants uniront leurs forces et prendront part au tournoi sous le nom d'une seule compagnie. Qu'ils viennent de la même Maison ou de Maisons différentes importe peu ; une fois inscrits, ils combattront sous la même bannière, partageant victoire comme défaite.",
@@ -123,7 +123,7 @@ const TRANSLATIONS = {
     "COMPANIES":"КОМАНДЫ","COMPETITORS":"УЧАСТНИКИ","DEFEATS TO ELIMINATION":"ПОРАЖЕНИЯ ДО ВЫЛЕТА",
     "View the draw":"Посмотреть жеребьёвку","See the published matches":"Посмотреть опубликованные матчи","The first draw has not yet been made":"Первая жеребьёвка ещё не проведена",
     "Meet the companies":"Участники турнира","Names and the individual arms of all sixteen fighters":"Имена и гербы всех шестнадцати бойцов",
-    "THE COMPANIES":"КОМАНДЫ","Houses entered":"Заявленные команды","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Каждая команда выставляет двух бойцов. У каждого бойца есть собственный герб.",
+    "THE COMPANIES":"КОМАНДЫ","Companies entered":"Заявленные команды","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Каждая команда выставляет двух бойцов. У каждого бойца есть собственный герб.",
     "THE TOURNAMENT CHARTER":"УСТАВ ТУРНИРА","The Laws of the Arena":"Законы арены","Let every Company and champion heed these articles, by which each contest shall be governed.":"Пусть каждая команда и каждый чемпион внемлют этим статьям, по которым проводятся все состязания.",
     "The Making of a Company":"Создание команды",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Два бойца объединят силы и вступят в турнир как одна команда. Неважно, принадлежат ли они к одному Дому или к разным Домам: после регистрации они будут сражаться под общим знаменем, разделяя и победу, и поражение.",
@@ -216,7 +216,7 @@ const TRANSLATIONS = {
     "COMPANIES":"COMPAÑÍAS","COMPETITORS":"COMPETIDORES","DEFEATS TO ELIMINATION":"DERROTAS PARA QUEDAR ELIMINADO",
     "View the draw":"Ver el sorteo","See the published matches":"Ver los enfrentamientos publicados","The first draw has not yet been made":"Todavía no se ha celebrado el primer sorteo",
     "Meet the companies":"Conocer las compañías","Names and the individual arms of all sixteen fighters":"Nombres y escudos individuales de los dieciséis combatientes",
-    "THE COMPANIES":"LAS COMPAÑÍAS","Houses entered":"Compañías inscritas","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Cada compañía presenta a dos combatientes. Cada combatiente porta su propio escudo.",
+    "THE COMPANIES":"LAS COMPAÑÍAS","Companies entered":"Compañías inscritas","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Cada compañía presenta a dos combatientes. Cada combatiente porta su propio escudo.",
     "THE TOURNAMENT CHARTER":"LA CARTA DEL TORNEO","The Laws of the Arena":"Las Leyes de la Arena","Let every Company and champion heed these articles, by which each contest shall be governed.":"Que cada compañía y cada campeón atiendan estos artículos, por los que se regirá cada contienda.",
     "The Making of a Company":"La Formación de una Compañía",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Dos combatientes unirán sus fuerzas y participarán en el torneo como una sola compañía. Poco importa que procedan de la misma Casa o de Casas distintas; una vez inscritos, lucharán bajo el estandarte de su compañía, compartiendo tanto la victoria como la derrota.",
@@ -820,7 +820,7 @@ function App() {
     </main>}
 
     {view === "houses" && <main className="page-wrap">
-      <PageHeading language={language} icon={<Shield/>} kicker="THE COMPANIES" title="Houses entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
+      <PageHeading language={language} icon={<Shield/>} kicker="THE COMPANIES" title="Companies entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
       <div className="house-grid">{teams.map((team, index) => <HouseCard key={team.id} team={team} index={index} language={language}/>)}</div>
     </main>}
 
