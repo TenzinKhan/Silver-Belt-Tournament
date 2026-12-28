@@ -14,7 +14,8 @@ const LANGUAGE_OPTIONS = [
 
 const TRANSLATIONS = {
   fr: {
-    "The Lists":"Les Lices","The Draw":"Le Tirage","The Companies":"Les Compagnies","The Rules":"Les Règles",
+    "The Lists":"Les Lices","The Draw":"Le Tirage","The Companies":"Les Compagnies","The Rules":"Les Règles","Prize":"Prix",
+    "THE TOURNAMENT PRIZE":"LE PRIX DU TOURNOI","The Silver Belt":"Le Ceinturon d'argent","Two matching belts, made for the two champions of the victorious Company.":"Deux ceinturons assortis, destinés aux deux champions de la Compagnie victorieuse.","THE CHAMPIONS' REWARD":"LA RÉCOMPENSE DES CHAMPIONS","A PAIR OF CHAMPIONS' BELTS":"LA PAIRE DES CEINTURONS DES CHAMPIONS","Two champions. One Company. Two Silver Belts.":"Deux champions. Une compagnie. Deux ceinturons d'argent.","At the close of the Grand Final, each champion of the victorious Company shall receive one of these two matching belts.":"Au terme de la grande finale, chacun des deux champions de la Compagnie victorieuse recevra l'un de ces ceinturons assortis.","Each belt is fashioned in crimson leather, adorned with finely worked silver plaques and a master-crafted silver fastening.":"Chaque ceinturon est réalisé en cuir rouge, orné de plaquettes d'argent finement travaillées et d'un fermoir façonné par un maître artisan.","CRIMSON LEATHER":"CUIR ROUGE","Deep red leather band":"Bande de cuir rouge profond","SILVER PLAQUES":"PLAQUETTES D'ARGENT","Finely worked silver plates set around the belt":"Plaquettes d'argent finement travaillées sur toute la ceinture","MASTER-CRAFTED CLASP":"FERMOIR D'ARTISAN","An ornate fastening in matching silver":"Un fermoir ouvragé en argent assorti","Two ornate silver belts displayed on navy velvet":"Deux ceinturons d'argent ouvragés présentés sur du velours bleu nuit","One belt for each champion, awarded in honour of their Company's victory.":"Un ceinturon pour chaque champion, remis en l'honneur de la victoire de leur compagnie.",
     "LIVE":"EN DIRECT","SAVING":"ENREGISTREMENT","SYNC ERROR":"ERREUR DE SYNC","SETUP NEEDED":"CONFIGURATION REQUISE","OFFLINE":"HORS LIGNE","CONNECTING":"CONNEXION",
     "Steward's office":"Bureau du Connétable",
     "A CHAMPIONSHIP OF ARMS":"UN TOURNOI D'ARMES",
@@ -107,7 +108,8 @@ const TRANSLATIONS = {
     "COMPANY":"COMPAGNIE"
   },
   ru: {
-    "The Lists":"Арена","The Draw":"Жеребьёвка","The Companies":"Команды","The Rules":"Правила",
+    "The Lists":"Арена","The Draw":"Жеребьёвка","The Companies":"Команды","The Rules":"Правила","Prize":"Награда",
+    "THE TOURNAMENT PRIZE":"НАГРАДА ТУРНИРА","The Silver Belt":"Серебряный пояс","Two matching belts, made for the two champions of the victorious Company.":"Два одинаковых пояса, предназначенных двум чемпионам победившей команды.","THE CHAMPIONS' REWARD":"НАГРАДА ЧЕМПИОНОВ","A PAIR OF CHAMPIONS' BELTS":"ПАРА ПОЯСОВ ЧЕМПИОНОВ","Two champions. One Company. Two Silver Belts.":"Два чемпиона. Одна команда. Два серебряных пояса.","At the close of the Grand Final, each champion of the victorious Company shall receive one of these two matching belts.":"По окончании большого финала каждый из двух чемпионов победившей команды получит один из этих двух одинаковых поясов.","Each belt is fashioned in crimson leather, adorned with finely worked silver plaques and a master-crafted silver fastening.":"Каждый пояс выполнен из алой кожи, украшен искусно обработанными серебряными пластинами и мастерски изготовленной серебряной застёжкой.","CRIMSON LEATHER":"АЛАЯ КОЖА","Deep red leather band":"Пояс из тёмно-красной кожи","SILVER PLAQUES":"СЕРЕБРЯНЫЕ ПЛАСТИНЫ","Finely worked silver plates set around the belt":"Искусно украшенные серебряные пластины по всей длине пояса","MASTER-CRAFTED CLASP":"МАСТЕРСКАЯ ЗАСТЁЖКА","An ornate fastening in matching silver":"Изысканная застёжка из серебра","Two ornate silver belts displayed on navy velvet":"Два искусно украшенных серебряных пояса на тёмно-синем бархате","One belt for each champion, awarded in honour of their Company's victory.":"По одному поясу каждому чемпиону в честь победы их команды.",
     "LIVE":"В ЭФИРЕ","SAVING":"СОХРАНЕНИЕ","SYNC ERROR":"ОШИБКА СИНХРОНИЗАЦИИ","SETUP NEEDED":"ТРЕБУЕТСЯ НАСТРОЙКА","OFFLINE":"НЕТ СВЯЗИ","CONNECTING":"ПОДКЛЮЧЕНИЕ",
     "Steward's office":"Канцелярия распорядителя",
     "A CHAMPIONSHIP OF ARMS":"СОСТЯЗАНИЕ В ВОИНСКОМ ИСКУССТВЕ",
@@ -199,7 +201,8 @@ const TRANSLATIONS = {
     "A tournament record in a historical manner · c. 1400":"Летопись турнира в историческом стиле · ок. 1400 г."
   },
   es: {
-    "The Lists":"La Arena","The Draw":"El Sorteo","The Companies":"Las Compañías","The Rules":"Las Reglas",
+    "The Lists":"La Arena","The Draw":"El Sorteo","The Companies":"Las Compañías","The Rules":"Las Reglas","Prize":"Premio",
+    "THE TOURNAMENT PRIZE":"EL PREMIO DEL TORNEO","The Silver Belt":"El Cinturón de Plata","Two matching belts, made for the two champions of the victorious Company.":"Dos cinturones iguales, creados para los dos campeones de la Compañía vencedora.","THE CHAMPIONS' REWARD":"EL PREMIO DE LOS CAMPEONES","A PAIR OF CHAMPIONS' BELTS":"LOS CINTURONES DE LOS CAMPEONES","Two champions. One Company. Two Silver Belts.":"Dos campeones. Una Compañía. Dos cinturones de plata.","At the close of the Grand Final, each champion of the victorious Company shall receive one of these two matching belts.":"Al término de la Gran Final, cada uno de los dos campeones de la Compañía vencedora recibirá uno de estos cinturones iguales.","Each belt is fashioned in crimson leather, adorned with finely worked silver plaques and a master-crafted silver fastening.":"Cada cinturón está confeccionado en cuero carmesí, adornado con placas de plata finamente trabajadas y un cierre de plata elaborado por un maestro artesano.","CRIMSON LEATHER":"CUERO CARMESÍ","Deep red leather band":"Banda de cuero rojo oscuro","SILVER PLAQUES":"PLACAS DE PLATA","Finely worked silver plates set around the belt":"Placas de plata finamente trabajadas a lo largo del cinturón","MASTER-CRAFTED CLASP":"HEBILLA ARTESANAL","An ornate fastening in matching silver":"Un cierre ornamentado de plata a juego","Two ornate silver belts displayed on navy velvet":"Dos cinturones de plata ornamentados sobre terciopelo azul marino","One belt for each champion, awarded in honour of their Company's victory.":"Un cinturón para cada campeón, otorgado en honor a la victoria de su Compañía.",
     "LIVE":"EN DIRECTO","SAVING":"GUARDANDO","SYNC ERROR":"ERROR DE SINCRONIZACIÓN","SETUP NEEDED":"CONFIGURACIÓN PENDIENTE","OFFLINE":"SIN CONEXIÓN","CONNECTING":"CONECTANDO",
     "Steward's office":"Despacho del Maestre",
     "A CHAMPIONSHIP OF ARMS":"UN TORNEO DE ARMAS",
@@ -441,6 +444,7 @@ function getChampion(state) {
 
 function App() {
   const [view, setView] = useState("home");
+  const [prizeImageSrc, setPrizeImageSrc] = useState("");
   const [language, setLanguage] = useState(() => {
     try {
       const saved = window.localStorage.getItem("silver-belt-language");
@@ -465,6 +469,23 @@ function App() {
     try { window.localStorage.setItem("silver-belt-language", language); } catch {}
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch("/prize-image/part-01.txt").then(response => response.text()),
+      fetch("/prize-image/part-02.txt").then(response => response.text()),
+      fetch("/prize-image/part-03.txt").then(response => response.text()),
+      fetch("/prize-image/part-04.txt").then(response => response.text())
+    ]).then(parts => {
+      if (!active) return;
+      const base64 = parts[0] + parts[1].slice(500) + parts[2] + parts[3];
+      setPrizeImageSrc("data:image/webp;base64," + base64);
+    }).catch(error => {
+      console.error("Could not load the Prize image.", error);
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -776,6 +797,7 @@ function App() {
         <button className={view === "bracket" ? "nav-link active" : "nav-link"} onClick={() => setView("bracket")}>{tr(language,"The Draw")}</button>
         <button className={view === "houses" ? "nav-link active" : "nav-link"} onClick={() => setView("houses")}>{tr(language,"The Companies")}</button>
         <button className={view === "rules" ? "nav-link active" : "nav-link"} onClick={() => setView("rules")}>{tr(language,"The Rules")}</button>
+        <button className={view === "prize" ? "nav-link active" : "nav-link"} onClick={() => setView("prize")}>{tr(language,"Prize")}</button>
       </nav>
       <div className="language-switcher">
         <button type="button" className="language-current" aria-label="Change language" aria-expanded={languageMenuOpen} onClick={() => setLanguageMenuOpen(open => !open)}>
@@ -884,6 +906,31 @@ function App() {
         <p>{tr(language,"Thus are the laws proclaimed. Let each champion enter the lists in honour.")}</p>
         <span/>
       </div>
+    </main>}
+
+    {view === "prize" && <main className="page-wrap prize-page">
+      <PageHeading language={language} icon={<Trophy/>} kicker="THE TOURNAMENT PRIZE" title="The Silver Belt" text="Two matching belts, made for the two champions of the victorious Company."/>
+      <section className="prize-showcase">
+        <figure className="prize-image-frame">
+          {prizeImageSrc
+            ? <img className="prize-image" src={prizeImageSrc} alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
+            : <div className="prize-image-loading"><Trophy size={30}/></div>}
+          <figcaption className="prize-image-caption">{tr(language,"THE CHAMPIONS' REWARD")}</figcaption>
+        </figure>
+        <div className="prize-presentation">
+          <div className="prize-medallion"><Trophy size={22}/></div>
+          <span className="section-kicker">{tr(language,"A PAIR OF CHAMPIONS' BELTS")}</span>
+          <h2>{tr(language,"Two champions. One Company. Two Silver Belts.")}</h2>
+          <p>{tr(language,"At the close of the Grand Final, each champion of the victorious Company shall receive one of these two matching belts.")}</p>
+          <p>{tr(language,"Each belt is fashioned in crimson leather, adorned with finely worked silver plaques and a master-crafted silver fastening.")}</p>
+          <div className="prize-details">
+            <div className="prize-detail"><span>01</span><b>{tr(language,"CRIMSON LEATHER")}</b><small>{tr(language,"Deep red leather band")}</small></div>
+            <div className="prize-detail"><span>02</span><b>{tr(language,"SILVER PLAQUES")}</b><small>{tr(language,"Finely worked silver plates set around the belt")}</small></div>
+            <div className="prize-detail"><span>03</span><b>{tr(language,"MASTER-CRAFTED CLASP")}</b><small>{tr(language,"An ornate fastening in matching silver")}</small></div>
+          </div>
+          <div className="prize-presentation-rule"><span/><p>{tr(language,"One belt for each champion, awarded in honour of their Company's victory.")}</p><span/></div>
+        </div>
+      </section>
     </main>}
 
     {view === "bracket" && <main className="page-wrap bracket-page">

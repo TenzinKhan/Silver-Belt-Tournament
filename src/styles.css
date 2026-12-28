@@ -1276,3 +1276,29 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .language-current>span:first-child{font-size:15px}
   .language-current b{font-size:8px}
 }
+
+
+/* The Silver Belt prize showcase */
+.prize-page{max-width:1280px}
+.prize-showcase{display:grid;grid-template-columns:minmax(0,640px) minmax(340px,1fr);gap:24px;align-items:stretch}
+.prize-image-frame{position:relative;min-width:0;margin:0;padding:8px;overflow:hidden;border:1px solid #bca47f;background:#211b16;box-shadow:inset 0 0 0 1px rgba(235,216,180,.12)}
+.prize-image-frame:before{content:"";position:absolute;inset:15px;z-index:1;border:1px solid rgba(218,190,143,.32);pointer-events:none}
+.prize-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.prize-image-loading{display:grid;place-items:center;aspect-ratio:16/9;color:#b99a69}
+.prize-image-caption{position:absolute;z-index:2;left:26px;bottom:25px;padding:8px 13px;background:rgba(31,24,18,.82);border:1px solid rgba(196,164,116,.55);color:#e7d8bd;font:700 8px Inter,sans-serif;letter-spacing:2px}
+.prize-presentation{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 34px 30px;text-align:center;border:1px solid #c8b99f;background:linear-gradient(145deg,#e8dece 0%,#ded2bf 100%)}
+.prize-medallion{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border:1px solid #b49a70;border-radius:50%;color:#9a784b}
+.prize-presentation .section-kicker{margin-bottom:13px}
+.prize-presentation h2{margin:0 0 18px;color:#30251c;font:500 clamp(31px,3vw,43px)/1.02 'Cormorant Garamond',serif}
+.prize-presentation>p{max-width:490px;margin:0 0 13px;color:#665642;font:16px/1.65 'Cormorant Garamond',serif}
+.prize-details{width:100%;display:grid;grid-template-columns:1fr;gap:0;margin-top:12px;border-top:1px solid #c5b394;border-bottom:1px solid #c5b394}
+.prize-detail{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:11px 3px;text-align:left;border-bottom:1px solid rgba(190,171,140,.55)}
+.prize-detail:last-child{border-bottom:0}
+.prize-detail>span{grid-row:1 / span 2;color:#a38559;font:italic 17px 'Cormorant Garamond',serif}
+.prize-detail>b{color:#65523a;font:700 8px Inter,sans-serif;letter-spacing:1.55px}
+.prize-detail>small{margin-top:3px;color:#796952;font:italic 14px 'Cormorant Garamond',serif}
+.prize-presentation-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+.prize-presentation-rule>span{width:22px;height:1px;background:#b59b70}
+.prize-presentation-rule p{margin:0;color:#95764c;font:italic 15px/1.35 'Cormorant Garamond',serif}
+@media(max-width:900px){.prize-showcase{grid-template-columns:1fr;gap:18px}.prize-presentation{padding:30px 26px}}
+@media(max-width:500px){.prize-page{padding-left:17px;padding-right:17px}.prize-image-frame{padding:5px}.prize-image-frame:before{inset:11px}.prize-image-caption{left:16px;bottom:15px;font-size:7px;padding:7px 9px}.prize-presentation{padding:25px 18px 22px}.prize-presentation h2{font-size:32px}.prize-presentation>p{font-size:15px}.prize-detail{padding:10px 0}}
