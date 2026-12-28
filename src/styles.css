@@ -1377,3 +1377,59 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   overflow-wrap:anywhere;
 }
 .house-name-field{margin-top:-2px!important}
+
+
+/* Automatic byes: a vacant opponent place advances without adding a bout or loss */
+.bracket-bye-advance{
+  flex:1;
+  min-height:170px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:18px 12px;
+  border:1px dashed #b7a17c;
+  background:linear-gradient(145deg,#eee7da,#e4dac9);
+  text-align:center;
+}
+.bracket-bye-label{
+  color:#98794f;
+  font:700 10px Inter,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.bracket-bye-advance>strong{
+  max-width:100%;
+  color:#3e3225;
+  font:600 23px/1.05 'Cormorant Garamond',serif;
+  overflow-wrap:anywhere;
+}
+.bracket-bye-advance>small{
+  color:#5f704d;
+  font:700 9px Inter,sans-serif;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.bracket-bye-advance>em{
+  color:#89765d;
+  font:italic 13px/1.25 'Cormorant Garamond',serif;
+}
+.match-not-required{
+  align-self:center;
+  margin:auto;
+  color:#b0a18a;
+  font-style:italic;
+}
+.bye-admin-note{
+  margin:12px 0 15px;
+  padding:11px 13px;
+  border-left:2px solid #a68a60;
+  background:#eee5d6;
+  color:#78664e;
+  font:italic 14px/1.45 'Cormorant Garamond',serif;
+}
+.bye-result-note{
+  color:#62744f;
+  font:700 11px/1.4 Inter,sans-serif;
+}

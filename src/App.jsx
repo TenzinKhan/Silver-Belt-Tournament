@@ -54,8 +54,8 @@ const TRANSLATIONS = {
     "(If the Winners Bracket finalist wins the first Grand Final, it becomes champion. If the Losers Bracket finalist wins, a second Grand Final is played. Both Companies then have one defeat, and the winner of the second encounter is crowned champion.)":"(Si le finaliste du tableau des vainqueurs remporte la première grande finale, il devient champion. Si le finaliste du tableau des repêchés l'emporte, une seconde grande finale est disputée. Les deux compagnies comptent alors une défaite, et le vainqueur de la seconde rencontre est couronné champion.)",
     "Thus are the laws proclaimed. Let each champion enter the lists in honour.":"Ainsi sont proclamées les lois. Que chaque champion entre dans les lices avec honneur.",
     "THE COURSE OF THE TOURNAMENT":"LE PARCOURS DU TOURNOI","The draw":"Le Tirage",
-    "Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"Huit compagnies sont appariées par tirage au sort. Chaque rencontre comprend deux duels individuels dont les adversaires sont tirés au sort. Si chaque compagnie remporte un duel, les deux vainqueurs s'affrontent dans un duel décisif. Une première défaite envoie une compagnie dans le tableau des repêchés ; une seconde l'élimine.",
-    "The lists await their draw":"Les lices attendent le tirage","The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.":"Le Connétable doit inscrire huit compagnies et les noms de seize combattants avant que le premier tirage puisse avoir lieu. Les armoiries peuvent être ajoutées ultérieurement.",
+    "Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"Jusqu'à huit compagnies prennent part au tirage. Une place adverse vacante donne lieu à une exemption : la compagnie avance automatiquement, sans victoire de duel ni défaite enregistrée. Chaque rencontre entre deux compagnies comprend deux duels individuels dont les adversaires sont tirés au sort. Si chaque compagnie remporte un duel, les deux vainqueurs s'affrontent dans un duel décisif. Une première défaite d'équipe envoie la compagnie dans le tableau des repêchés ; une seconde l'élimine.",
+    "The lists await their draw":"Les lices attendent le tirage","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"Le Connétable peut inscrire entre une et huit compagnies, avec deux combattants nommés chacune. Les places adverses vacantes donnent lieu à une exemption ; les armoiries peuvent être ajoutées ultérieurement.",
     "Open steward's office":"Ouvrir le bureau du Connétable","CHAMPION OF THE SILVER BELT":"CHAMPION DU TOURNOI SILVER BELT",
     "WINNERS BRACKET":"TABLEAU DES VAINQUEURS","LOSERS BRACKET":"TABLEAU DES REPÊCHÉS",
     "Victory advances a company through the upper course.":"La victoire fait avancer une compagnie dans le parcours supérieur.",
@@ -84,12 +84,12 @@ const TRANSLATIONS = {
     "Please choose a PNG, JPG or WebP image.":"Veuillez choisir une image PNG, JPG ou WebP.",
     "Please choose an image smaller than 8 MB.":"Veuillez choisir une image de moins de 8 Mo.",
     "This image could not be processed. Please try a PNG, JPG or WebP file.":"Cette image n'a pas pu être traitée. Veuillez choisir un fichier PNG, JPG ou WebP.",
-    "The first draw requires exactly eight teams.":"Le premier tirage nécessite exactement huit compagnies.",
+    "The draw requires at least one company and no more than eight.":"Le tirage nécessite au moins une compagnie et au maximum huit.",
     "Every company needs a name and two fighter names. Coat-of-arms images are optional.":"Chaque compagnie doit avoir un nom et deux noms de combattants. Les images d'armoiries sont facultatives.",
     "A draw already exists. Replace it and erase all recorded results?":"Un tirage existe déjà. Le remplacer et effacer tous les résultats enregistrés ?",
     "Clear the draw and all match results? Company registrations will be preserved.":"Effacer le tirage et tous les résultats ? Les inscriptions des compagnies seront conservées.",
     "Delete all eight company registrations, the draw and every recorded result?":"Supprimer les inscriptions des huit compagnies, le tirage et tous les résultats enregistrés ?",
-    "PRIVATE ADMINISTRATION":"ADMINISTRATION PRIVÉE","Register eight companies and their two fighters. Coats of arms are optional. Changes are shared with everyone when the live database is connected.":"Inscrivez huit compagnies et leurs deux combattants. Les armoiries sont facultatives. Lorsque la base en direct est connectée, les modifications sont partagées avec tous les visiteurs.",
+    "PRIVATE ADMINISTRATION":"ADMINISTRATION PRIVÉE","Register between one and eight companies, each with two named fighters. Unfilled opponent places are awarded as byes. Coats of arms are optional. Changes are shared with everyone when the live database is connected.":"Inscrivez entre une et huit compagnies, avec deux combattants nommés chacune. Les places adverses vacantes donnent lieu à une exemption. Les armoiries sont facultatives. Lorsque la base en direct est connectée, les modifications sont partagées avec tous les visiteurs.",
     "The latest change could not be saved. Check the connection before closing.":"La dernière modification n'a pas pu être enregistrée. Vérifiez la connexion avant de fermer.",
     "Shared tournament storage is connected. Saved changes appear for all visitors.":"Le stockage partagé du tournoi est connecté. Les modifications enregistrées apparaissent chez tous les visiteurs.",
     "Shared storage is not configured yet. Finish the Supabase setup before entering real tournament data.":"Le stockage partagé n'est pas encore configuré. Terminez la configuration Supabase avant de saisir les véritables données du tournoi.",
@@ -105,7 +105,9 @@ const TRANSLATIONS = {
     "Awaiting preceding match results":"En attente des résultats des rencontres précédentes",
     "Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.":"Seule votre session de Connétable peut modifier le tournoi. Tous les autres visiteurs voient le même tableau et les mêmes résultats ; les mises à jour sont transmises en direct lorsque la page reste ouverte.",
     "A tournament record in a historical manner · c. 1500":"Registre du tournoi dans un style historique · vers 1500",
-    "COMPANY":"COMPAGNIE"
+    "COMPANY":"COMPAGNIE",
+    "BYE":"EXEMPTION","ADVANCES BY DEFAULT":"SE QUALIFIE D'OFFICE","NO DUEL OR DEFEAT RECORDED":"Aucun duel ni aucune défaite n'est enregistré.","NO COMPANY ENTERED":"AUCUNE COMPAGNIE INSCRITE","CHAMPION BY DEFAULT":"CHAMPION PAR DÉFAUT",
+    "Unfilled places are awarded as byes. A bye is an automatic advancement, not a duel victory or a defeat.":"Les places vacantes donnent lieu à une exemption. Celle-ci permet d'avancer sans compter comme une victoire de duel ni une défaite.","Only one company is entered. It will be crowned champion by default.":"Une seule compagnie est inscrite. Elle sera déclarée championne par défaut."
   },
   ru: {
     "The Lists":"Арена","The Draw":"Жеребьёвка","The Companies":"Команды","The Rules":"Правила","Prize":"Награда",
@@ -148,8 +150,8 @@ const TRANSLATIONS = {
     "(If the Winners Bracket finalist wins the first Grand Final, it becomes champion. If the Losers Bracket finalist wins, a second Grand Final is played. Both Companies then have one defeat, and the winner of the second encounter is crowned champion.)":"(Если финалист верхней сетки выигрывает первую большую финальную встречу, он становится чемпионом. Если побеждает финалист нижней сетки, проводится второй финал. К этому моменту у обеих команд по одному поражению, а победитель второй встречи становится чемпионом.)",
     "Thus are the laws proclaimed. Let each champion enter the lists in honour.":"Так провозглашаются законы. Пусть каждый чемпион вступает на ристалище с честью.",
     "THE COURSE OF THE TOURNAMENT":"ХОД ТУРНИРА","The draw":"Жеребьёвка",
-    "Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"Восемь команд распределяются жеребьёвкой. В каждой встрече случайно назначаются пары для двух индивидуальных поединков. Если каждая команда выигрывает по одному бою, победители встречаются в решающем поединке. Первое командное поражение переводит команду в нижнюю сетку; второе приводит к вылету.",
-    "The lists await their draw":"Ристалище ждёт жеребьёвки","The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.":"Распорядитель должен зарегистрировать восемь команд и имена шестнадцати бойцов, прежде чем можно будет провести первую жеребьёвку. Гербы можно добавить позднее.",
+    "Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"В жеребьёвку можно включить до восьми команд. Если соперника нет, команда получает проход без боя и автоматически переходит дальше; такой проход не считается победой в поединке или поражением. В каждой встрече двух команд случайно назначаются пары для двух индивидуальных поединков. Если каждая команда выигрывает по одному бою, победители встречаются в решающем поединке. Первое командное поражение переводит команду в нижнюю сетку; второе приводит к вылету.",
+    "The lists await their draw":"Ристалище ждёт жеребьёвки","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"Распорядитель может зарегистрировать от одной до восьми команд, указав имена двух бойцов в каждой. Пустые места соперников становятся проходами без боя; гербы можно добавить позднее.",
     "Open steward's office":"Открыть канцелярию распорядителя","CHAMPION OF THE SILVER BELT":"ЧЕМПИОН SILVER BELT",
     "WINNERS BRACKET":"ВЕРХНЯЯ СЕТКА","LOSERS BRACKET":"НИЖНЯЯ СЕТКА",
     "Victory advances a company through the upper course.":"Победа продвигает команду по верхней сетке.",
@@ -178,12 +180,12 @@ const TRANSLATIONS = {
     "Please choose a PNG, JPG or WebP image.":"Выберите изображение PNG, JPG или WebP.",
     "Please choose an image smaller than 8 MB.":"Выберите изображение размером менее 8 МБ.",
     "This image could not be processed. Please try a PNG, JPG or WebP file.":"Не удалось обработать это изображение. Попробуйте файл PNG, JPG или WebP.",
-    "The first draw requires exactly eight teams.":"Для первой жеребьёвки требуется ровно восемь команд.",
+    "The draw requires at least one company and no more than eight.":"Для жеребьёвки требуется не менее одной и не более восьми команд.",
     "Every company needs a name and two fighter names. Coat-of-arms images are optional.":"У каждой команды должно быть название и имена двух бойцов. Изображения гербов необязательны.",
     "A draw already exists. Replace it and erase all recorded results?":"Жеребьёвка уже проведена. Заменить её и удалить все записанные результаты?",
     "Clear the draw and all match results? Company registrations will be preserved.":"Очистить жеребьёвку и все результаты матчей? Регистрации команд сохранятся.",
     "Delete all eight company registrations, the draw and every recorded result?":"Удалить регистрации всех восьми команд, жеребьёвку и все записанные результаты?",
-    "PRIVATE ADMINISTRATION":"ЗАКРЫТОЕ УПРАВЛЕНИЕ","Register eight companies and their two fighters. Coats of arms are optional. Changes are shared with everyone when the live database is connected.":"Зарегистрируйте восемь команд и двух бойцов в каждой. Гербы необязательны. При подключённой базе данных изменения видны всем посетителям.",
+    "PRIVATE ADMINISTRATION":"ЗАКРЫТОЕ УПРАВЛЕНИЕ","Register between one and eight companies, each with two named fighters. Unfilled opponent places are awarded as byes. Coats of arms are optional. Changes are shared with everyone when the live database is connected.":"Зарегистрируйте от одной до восьми команд, указав имена двух бойцов в каждой. Пустые места соперников дают проход без боя. Гербы необязательны. При подключённой базе данных изменения видны всем посетителям.",
     "The latest change could not be saved. Check the connection before closing.":"Последнее изменение не удалось сохранить. Проверьте соединение перед закрытием.",
     "Shared tournament storage is connected. Saved changes appear for all visitors.":"Общее хранилище турнира подключено. Сохранённые изменения видны всем посетителям.",
     "Shared storage is not configured yet. Finish the Supabase setup before entering real tournament data.":"Общее хранилище ещё не настроено. Завершите настройку Supabase до внесения настоящих данных турнира.",
@@ -198,7 +200,9 @@ const TRANSLATIONS = {
     "Both opening duels won.":"Оба первых поединка выиграла команда","advances 2–0.":"проходит дальше со счётом 2–0.","advances 2–1.":"проходит дальше со счётом 2–1.",
     "Awaiting preceding match results":"Ожидание результатов предыдущих матчей",
     "Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.":"Изменять данные турнира может только сессия распорядителя. Остальные видят ту же сетку и результаты; обновления поступают в реальном времени, пока страница открыта.",
-    "A tournament record in a historical manner · c. 1500":"Летопись турнира в историческом стиле · ок. 1500 г."
+    "A tournament record in a historical manner · c. 1500":"Летопись турнира в историческом стиле · ок. 1500 г.",
+    "BYE":"БЕЗ БОЯ","ADVANCES BY DEFAULT":"ПРОХОДИТ АВТОМАТИЧЕСКИ","NO DUEL OR DEFEAT RECORDED":"Поединок и поражение не засчитываются.","NO COMPANY ENTERED":"НЕТ ЗАРЕГИСТРИРОВАННЫХ КОМАНД","CHAMPION BY DEFAULT":"ЧЕМПИОН ПО УМОЛЧАНИЮ",
+    "Unfilled places are awarded as byes. A bye is an automatic advancement, not a duel victory or a defeat.":"Пустые места дают проход без боя. Команда проходит дальше автоматически; это не считается победой в поединке или поражением.","Only one company is entered. It will be crowned champion by default.":"Зарегистрирована только одна команда. Она будет объявлена чемпионом по умолчанию."
   },
   es: {
     "The Lists":"La Arena","The Draw":"El Sorteo","The Companies":"Las Compañías","The Rules":"Las Reglas","Prize":"Premio",
@@ -241,8 +245,8 @@ const TRANSLATIONS = {
     "(If the Winners Bracket finalist wins the first Grand Final, it becomes champion. If the Losers Bracket finalist wins, a second Grand Final is played. Both Companies then have one defeat, and the winner of the second encounter is crowned champion.)":"(Si el finalista del cuadro de ganadores vence en la primera gran final, será campeón. Si vence el finalista del cuadro de perdedores, se disputará una segunda gran final. Ambas compañías tendrán entonces una derrota, y el vencedor del segundo encuentro será coronado campeón.)",
     "Thus are the laws proclaimed. Let each champion enter the lists in honour.":"Así quedan proclamadas las leyes. Que cada campeón entre en la liza con honor.",
     "THE COURSE OF THE TOURNAMENT":"EL DESARROLLO DEL TORNEO","The draw":"El sorteo",
-    "Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"Ocho compañías se emparejan mediante sorteo. Cada encuentro consta de dos duelos individuales con parejas asignadas al azar. Si cada compañía gana un duelo, los dos vencedores se enfrentan en un combate decisivo. Una derrota de equipo envía a la compañía al cuadro inferior; una segunda derrota la elimina.",
-    "The lists await their draw":"La liza espera el sorteo","The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.":"El Maestre debe inscribir ocho compañías y los nombres de dieciséis combatientes antes de realizar el primer sorteo. Los escudos pueden añadirse más tarde.",
+    "Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"En el sorteo pueden participar hasta ocho compañías. Si no hay adversario para una plaza, la compañía obtiene un pase directo y avanza automáticamente; no se registra como victoria de duelo ni como derrota. Cada encuentro entre dos compañías consta de dos duelos individuales con parejas asignadas al azar. Si cada compañía gana un duelo, los dos vencedores se enfrentan en un combate decisivo. Una primera derrota de equipo envía a la compañía al cuadro inferior; una segunda la elimina.",
+    "The lists await their draw":"La liza espera el sorteo","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"El Maestre puede inscribir entre una y ocho compañías, con dos combatientes identificados en cada una. Las plazas de adversario vacantes se resuelven mediante un pase directo; los escudos pueden añadirse más tarde.",
     "Open steward's office":"Abrir el despacho del Maestre","CHAMPION OF THE SILVER BELT":"CAMPEÓN DEL SILVER BELT",
     "WINNERS BRACKET":"CUADRO DE GANADORES","LOSERS BRACKET":"CUADRO DE PERDEDORES",
     "Victory advances a company through the upper course.":"La victoria hace avanzar a una compañía por el cuadro superior.",
@@ -271,12 +275,12 @@ const TRANSLATIONS = {
     "Please choose a PNG, JPG or WebP image.":"Elige una imagen PNG, JPG o WebP.",
     "Please choose an image smaller than 8 MB.":"Elige una imagen de menos de 8 MB.",
     "This image could not be processed. Please try a PNG, JPG or WebP file.":"No se pudo procesar la imagen. Prueba con un archivo PNG, JPG o WebP.",
-    "The first draw requires exactly eight teams.":"El primer sorteo requiere exactamente ocho equipos.",
+    "The draw requires at least one company and no more than eight.":"El sorteo requiere al menos una compañía y un máximo de ocho.",
     "Every company needs a name and two fighter names. Coat-of-arms images are optional.":"Cada compañía necesita un nombre y los nombres de dos combatientes. Las imágenes de escudos son opcionales.",
     "A draw already exists. Replace it and erase all recorded results?":"Ya existe un sorteo. ¿Deseas sustituirlo y borrar todos los resultados registrados?",
     "Clear the draw and all match results? Company registrations will be preserved.":"¿Borrar el sorteo y todos los resultados? Se conservarán las inscripciones de las compañías.",
     "Delete all eight company registrations, the draw and every recorded result?":"¿Eliminar las inscripciones de las ocho compañías, el sorteo y todos los resultados registrados?",
-    "PRIVATE ADMINISTRATION":"ADMINISTRACIÓN PRIVADA","Register eight companies and their two fighters. Coats of arms are optional. Changes are shared with everyone when the live database is connected.":"Registra ocho compañías y sus dos combatientes. Los escudos son opcionales. Cuando la base de datos esté conectada, los cambios se compartirán con todos los visitantes.",
+    "PRIVATE ADMINISTRATION":"ADMINISTRACIÓN PRIVADA","Register between one and eight companies, each with two named fighters. Unfilled opponent places are awarded as byes. Coats of arms are optional. Changes are shared with everyone when the live database is connected.":"Registra entre una y ocho compañías, cada una con dos combatientes identificados. Las plazas de adversario vacantes se resuelven con un pase directo. Los escudos son opcionales. Cuando la base de datos esté conectada, los cambios se compartirán con todos los visitantes.",
     "The latest change could not be saved. Check the connection before closing.":"No se pudo guardar el último cambio. Comprueba la conexión antes de cerrar.",
     "Shared tournament storage is connected. Saved changes appear for all visitors.":"El almacenamiento compartido del torneo está conectado. Los cambios guardados aparecen para todos los visitantes.",
     "Shared storage is not configured yet. Finish the Supabase setup before entering real tournament data.":"El almacenamiento compartido aún no está configurado. Completa la configuración de Supabase antes de introducir datos reales del torneo.",
@@ -291,7 +295,9 @@ const TRANSLATIONS = {
     "Both opening duels won.":"Ganó los dos primeros duelos.","advances 2–0.":"avanza con un resultado de 2–0.","advances 2–1.":"avanza con un resultado de 2–1.",
     "Awaiting preceding match results":"A la espera de los resultados de los enfrentamientos anteriores",
     "Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.":"Solo tu sesión de Maestre puede modificar el torneo. Los demás visitantes pueden ver el mismo cuadro y los mismos resultados; las actualizaciones se muestran en directo mientras la página esté abierta.",
-    "A tournament record in a historical manner · c. 1500":"Crónica del torneo en estilo histórico · ca. 1500"
+    "A tournament record in a historical manner · c. 1500":"Crónica del torneo en estilo histórico · ca. 1500",
+    "BYE":"PASE DIRECTO","ADVANCES BY DEFAULT":"AVANZA AUTOMÁTICAMENTE","NO DUEL OR DEFEAT RECORDED":"No se registra duelo ni derrota.","NO COMPANY ENTERED":"NO HAY COMPAÑÍA INSCRITA","CHAMPION BY DEFAULT":"CAMPEÓN POR DEFECTO",
+    "Unfilled places are awarded as byes. A bye is an automatic advancement, not a duel victory or a defeat.":"Las plazas vacantes se resuelven con un pase directo. La compañía avanza automáticamente; no cuenta como victoria de duelo ni como derrota.","Only one company is entered. It will be crowned champion by default.":"Solo hay una compañía inscrita. Será proclamada campeona por defecto."
   }
 };
 
@@ -349,12 +355,57 @@ function shuffled(items) {
   return result;
 }
 
+function createDrawOrder(teams) {
+  const entrants = shuffled(teams.map(team => team.id));
+  const slots = Array(8).fill(null);
+  const count = entrants.length;
+
+  if (count === 1) {
+    slots[0] = entrants[0];
+    return slots;
+  }
+  if (count === 2) {
+    slots[0] = entrants[0];
+    slots[4] = entrants[1];
+    return slots;
+  }
+  if (count === 3) {
+    slots[0] = entrants[0];
+    slots[1] = entrants[1];
+    slots[2] = entrants[2];
+    return slots;
+  }
+
+  let cursor = 0;
+  const fullFirstRoundMatches = count - 4;
+  for (let matchIndex = 0; matchIndex < 4; matchIndex++) {
+    slots[matchIndex * 2] = entrants[cursor++] || null;
+    if (matchIndex < fullFirstRoundMatches) {
+      slots[matchIndex * 2 + 1] = entrants[cursor++] || null;
+    }
+  }
+  return slots;
+}
+
 function freshTournament(teams) {
   return { teams, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null };
 }
 
-function getMatchWinner(state, matchId) {
-  const pair = getMatchPair(state, matchId);
+const MATCH_SOURCES = {
+  "W2-0": ["W1-0", "W1-1"],
+  "W2-1": ["W1-2", "W1-3"],
+  "L1-0": ["W1-0", "W1-1"],
+  "L1-1": ["W1-2", "W1-3"],
+  "L2-0": ["L1-0", "W2-1"],
+  "L2-1": ["L1-1", "W2-0"],
+  "W3-0": ["W2-0", "W2-1"],
+  "L3-0": ["L2-0", "L2-1"],
+  "L4-0": ["L3-0", "W3-0"],
+  "GF1-0": ["W3-0", "L4-0"],
+  "GF2-0": ["GF1-0", "L4-0"]
+};
+
+function getRecordedMatchWinner(state, matchId, pair) {
   if (!pair.every(Boolean)) return null;
   const record = state.bouts?.[matchId] || {};
   const first = record.first?.teamId || null;
@@ -362,6 +413,26 @@ function getMatchWinner(state, matchId) {
   if (!first || !second) return null;
   if (first === second) return first;
   return record.decider?.teamId || null;
+}
+
+function isMatchResolved(state, matchId, visited = new Set()) {
+  if (visited.has(matchId)) return false;
+  const pair = getMatchPair(state, matchId);
+  if (pair.every(Boolean)) return Boolean(getRecordedMatchWinner(state, matchId, pair));
+  const nextVisited = new Set(visited);
+  nextVisited.add(matchId);
+  return (MATCH_SOURCES[matchId] || []).every(sourceId => isMatchResolved(state, sourceId, nextVisited));
+}
+
+function getMatchWinner(state, matchId) {
+  const pair = getMatchPair(state, matchId);
+  const entrants = pair.filter(Boolean);
+  if (entrants.length === 1) {
+    const sources = MATCH_SOURCES[matchId] || [];
+    return sources.every(sourceId => isMatchResolved(state, sourceId)) ? entrants[0] : null;
+  }
+  if (entrants.length !== 2) return null;
+  return getRecordedMatchWinner(state, matchId, pair);
 }
 
 function getMatchLoser(state, matchId) {
@@ -392,7 +463,11 @@ function getMatchPair(state, matchId) {
     case "GF1-0": return [winner("W3-0"), winner("L4-0")];
     case "GF2-0": {
       const firstFinal = getMatchPair(state, "GF1-0");
-      return winner("GF1-0") === winner("L4-0") ? firstFinal : [null, null];
+      const firstFinalWinner = winner("GF1-0");
+      const lowerChampion = winner("L4-0");
+      return firstFinalWinner && lowerChampion && firstFinalWinner === lowerChampion
+        ? firstFinal
+        : [null, null];
     }
     default: return [null, null];
   }
@@ -434,6 +509,7 @@ function getDuelPairings(state, matchId, pair) {
 }
 
 function getChampion(state) {
+  if (state.drawPublished && state.teams?.length === 1) return state.teams[0].id;
   const upperChampion = getMatchWinner(state, "W3-0");
   const lowerChampion = getMatchWinner(state, "L4-0");
   const firstFinalWinner = getMatchWinner(state, "GF1-0");
@@ -714,14 +790,14 @@ function App() {
     }
   }
   function publishDraw() {
-    if (teams.length !== 8) return alert(tr(language,"The first draw requires exactly eight teams."));
+    if (teams.length < 1 || teams.length > 8) return alert(tr(language,"The draw requires at least one company and no more than eight."));
     const incomplete = teams.some(team =>
       !team.name.trim() ||
       team.players.some(player => !player.name.trim())
     );
     if (incomplete) return alert(tr(language,"Every company needs a name and two fighter names. Coat-of-arms images are optional."));
     if (hasDraw && !window.confirm(tr(language,"A draw already exists. Replace it and erase all recorded results?"))) return;
-    const drawOrder = shuffled(teams.map(team => team.id));
+    const drawOrder = createDrawOrder(teams);
     updateTournament(current => ({ ...current, drawOrder, drawPublished: true, bouts: {}, champion: null, drawId: new Date().toISOString() }));
     setView("bracket");
   }
@@ -942,9 +1018,9 @@ function App() {
     </main>}
 
     {view === "bracket" && <main className="page-wrap bracket-page">
-      <PageHeading language={language} icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
+      <PageHeading language={language} icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
       {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>{tr(language,"The lists await their draw")}</h3><p>{tr(language,"The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.")}</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
-        {championId && <div className="champion-banner"><Trophy/><div><small>{tr(language,"CHAMPION OF THE SILVER BELT")}</small><strong>{teamById(championId)?.name}</strong></div></div>}
+        {championId && <div className="champion-banner"><Trophy/><div><small>{tr(language,state.teams.length === 1 ? "CHAMPION BY DEFAULT" : "CHAMPION OF THE SILVER BELT")}</small><strong>{teamById(championId)?.name}</strong></div></div>}
         <Bracket state={state} teamById={teamById} language={language}/>
       </>}
     </main>}
@@ -1140,7 +1216,19 @@ function BracketBout({ label, contestants, result, teamById, language = "en" }) 
   </div>;
 }
 
+function BracketByeAdvance({ teamId, teamById, language = "en" }) {
+  const team = teamById(teamId);
+  return <div className="bracket-bye-advance">
+    <span className="bracket-bye-label">{tr(language,"BYE")}</span>
+    <strong>{team?.name || tr(language,"Company")}</strong>
+    <small>{tr(language,"ADVANCES BY DEFAULT")}</small>
+    <em>{tr(language,"NO DUEL OR DEFEAT RECORDED")}</em>
+  </div>;
+}
+
 function matchStatus(pair, record, winner, teamById, language = "en") {
+  if (pair.filter(Boolean).length === 1 && winner) return (teamById(winner)?.name || tr(language,"Company")) + " · " + tr(language,"BYE") + " · " + tr(language,"ADVANCES BY DEFAULT");
+  if (pair.every(item => !item)) return tr(language,"NO COMPANY ENTERED"); 
   if (!pair.every(Boolean)) return tr(language,"AWAITING PAIRING");
   const first = record.first;
   const second = record.second;
@@ -1156,6 +1244,9 @@ function matchStatus(pair, record, winner, teamById, language = "en") {
 
 function BracketMatch({ id, pair, winner, loser, record, state, teamById, language = "en", style }) {
   const hasPair = pair.every(Boolean);
+  const entrantCount = pair.filter(Boolean).length;
+  const isBye = entrantCount === 1 && Boolean(winner);
+  const isEmpty = entrantCount === 0 && isMatchResolved(state, id);
   const pairings = hasPair
     ? getDuelPairings(state, id, pair)
     : { first: [], second: [] };
@@ -1175,7 +1266,8 @@ function BracketMatch({ id, pair, winner, loser, record, state, teamById, langua
           </div>}
       <div className="match-status">{matchStatus(pair, record, winner, teamById, language)}</div>
     </>}
-    {!hasPair && <div className="match-status">{tr(language,"AWAITING PRECEDING RESULTS")}</div>}
+    {isBye && <BracketByeAdvance teamId={winner} teamById={teamById} language={language}/>}
+    {!hasPair && !isBye && <div className={"match-status" + (isEmpty ? " match-not-required" : "")}>{isEmpty ? tr(language,"NO COMPANY ENTERED") : tr(language,"AWAITING PRECEDING RESULTS")}</div>}
   </article>;
 }
 
@@ -1259,8 +1351,9 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
         </section>)}</div>
       </div>)}</div>
       {!hasDraw && remoteReady && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> {tr(language,"Add a company")}</button>}
+      {teams.length > 0 && teams.length < 8 && <p className="bye-admin-note">{tr(language,teams.length === 1 ? "Only one company is entered. It will be crowned champion by default." : "Unfilled places are awarded as byes. A bye is an automatic advancement, not a duel victory or a defeat.")}</p>}
       <div className="drawer-actions">
-        <button className="primary-button full" disabled={teams.length !== 8 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {tr(language,hasDraw ? "Redraw teams & fighter pairings" : "Draw teams & fighter pairings")}</button>
+        <button className="primary-button full" disabled={teams.length < 1 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {tr(language,hasDraw ? "Redraw teams & fighter pairings" : "Draw teams & fighter pairings")}</button>
         {hasDraw && remoteReady && <button className="secondary-button full" onClick={onReset}>{tr(language,"Clear draw, retain registrations")}</button>}
         <button className="text-danger" disabled={!remoteReady} onClick={onResetAll}>{tr(language,"Clear all tournament entries")}</button>
       </div>
@@ -1269,11 +1362,18 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
         {SECTIONS.map(section => section.matches.map(matchId => {
           if (matchId === "GF2-0" && !getMatchPair(state, matchId).every(Boolean)) return null;
           const pair = getMatchPair(state, matchId);
+          const entrants = pair.filter(Boolean);
+          const byeWinner = entrants.length === 1 ? getMatchWinner(state, matchId) : null;
+          const emptyResolved = entrants.length === 0 && isMatchResolved(state, matchId);
           return <div className="result-row" key={matchId}>
             <strong>{tr(language,MATCH_LABELS[matchId])}</strong>
             {pair.every(Boolean)
               ? <BoutResultEditor language={language} state={state} matchId={matchId} pair={pair} record={state.bouts?.[matchId] || {}} teamById={teamById} onRecord={onRecordBout}/>
-              : <small>{tr(language,"Awaiting preceding match results")}</small>}
+              : byeWinner
+                ? <small className="bye-result-note">{tr(language,"BYE")} · {teamById(byeWinner)?.name} · {tr(language,"ADVANCES BY DEFAULT")}</small>
+                : emptyResolved
+                  ? <small>{tr(language,"NO COMPANY ENTERED")}</small>
+                  : <small>{tr(language,"Awaiting preceding match results")}</small>}
           </div>;
         }))}
       </section>}
