@@ -1115,3 +1115,84 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
     height:1189.2px;
   }
 }
+
+
+/* The Laws of the Arena */
+.rules-page{max-width:1120px}
+.law-list{
+  border-top:1px solid #c8b99f;
+  margin-top:4px;
+}
+.law-article{
+  display:grid;
+  grid-template-columns:58px minmax(0,1fr);
+  gap:18px;
+  padding:25px 0 23px;
+  border-bottom:1px solid #d5c8b4;
+}
+.law-number{
+  padding-top:2px;
+  color:#a18355;
+  font:500 27px/1 'Cormorant Garamond',serif;
+  text-align:center;
+}
+.law-content{min-width:0}
+.law-content h2{
+  margin:0 0 8px;
+  color:#34281e;
+  font:600 22px/1.1 'Cormorant Garamond',serif;
+}
+.law-content p{
+  margin:0 0 10px;
+  color:#493b2d;
+  font:16px/1.65 'Cormorant Garamond',serif;
+}
+.law-content p:last-child{margin-bottom:0}
+.law-content .law-mechanics{
+  margin:1px 0 12px;
+  padding:8px 12px 9px;
+  border-left:2px solid #b89a6a;
+  background:rgba(207,190,162,.24);
+  color:#78664f;
+  font:italic 14px/1.55 'Cormorant Garamond',serif;
+}
+.law-article:last-child .law-mechanics{margin-bottom:0}
+.rules-closing{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  padding:30px 0 5px;
+  color:#98794f;
+}
+.rules-closing span{
+  width:42px;
+  height:1px;
+  background:#bda984;
+}
+.rules-closing p{
+  margin:0;
+  color:#7a684f;
+  font:italic 17px 'Cormorant Garamond',serif;
+  text-align:center;
+}
+@media(max-width:700px){
+  .rules-page{padding-left:20px;padding-right:20px}
+  .law-article{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:20px 0}
+  .law-number{font-size:22px}
+  .law-content h2{font-size:20px}
+  .law-content p{font-size:15px;line-height:1.55}
+  .law-content .law-mechanics{font-size:13px;padding:7px 9px}
+  .rules-closing{gap:10px}
+  .rules-closing span{width:20px}
+  .rules-closing p{font-size:15px}
+}
+@media(max-width:1050px){
+  .topbar nav{gap:16px}
+  .nav-link{font-size:9px;letter-spacing:1px}
+}
+@media(max-width:760px){
+  .topbar{height:auto;min-height:78px;flex-wrap:wrap;gap:0;padding:10px 18px}
+  .topbar nav{order:3;width:100%;height:48px;justify-content:space-between;gap:8px}
+  .nav-link{font-size:9px;letter-spacing:.8px;padding:0 4px}
+}
