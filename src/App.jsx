@@ -900,19 +900,19 @@ function App() {
   </div>;
 }
 
-function PinGate({ pin, setPin, error, loading, onSubmit, onClose }) {
+function PinGate({ pin, setPin, error, loading, onSubmit, onClose, language = "en" }) {
   return <div className="pin-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <form className="pin-panel" onSubmit={onSubmit}>
-      <button className="pin-close" type="button" onClick={onClose} aria-label="Close">×</button>
+      <button className="pin-close" type="button" onClick={onClose} aria-label={tr(language,"Close")}>×</button>
       <div className="pin-emblem"><Shield size={31} strokeWidth={1.2}/></div>
-      <span className="section-kicker">RESTRICTED ACCESS</span>
-      <h2>The Steward's Office</h2>
-      <p>Enter the four-digit steward's seal to continue.</p>
-      <label className="pin-input-label" htmlFor="steward-pin">FOUR-DIGIT PIN</label>
+      <span className="section-kicker">{tr(language,"RESTRICTED ACCESS")}</span>
+      <h2>{tr(language,"The Steward's Office")}</h2>
+      <p>{tr(language,"Enter the four-digit steward's seal to continue.")}</p>
+      <label className="pin-input-label" htmlFor="steward-pin">{tr(language,"FOUR-DIGIT PIN")}</label>
       <input id="steward-pin" className="pin-input" type="password" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} autoComplete="one-time-code" autoFocus value={pin} onChange={event => setPin(event.target.value)} placeholder="••••" aria-describedby={error ? "pin-error" : undefined}/>
       {error && <div className="pin-error" id="pin-error">{error}</div>}
-      <button className="primary-button pin-submit" type="submit" disabled={loading || pin.length !== 4}>{loading ? "Checking..." : "Unlock the office"} <ChevronRight size={15}/></button>
-      <div className="pin-footnote">The lists remain open to all visitors.</div>
+      <button className="primary-button pin-submit" type="submit" disabled={loading || pin.length !== 4}>{tr(language,loading ? "Checking..." : "Unlock the office")} <ChevronRight size={15}/></button>
+      <div className="pin-footnote">{tr(language,"The lists remain open to all visitors.")}</div>
     </form>
   </div>;
 }
