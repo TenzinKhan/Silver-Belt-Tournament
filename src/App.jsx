@@ -482,7 +482,7 @@ function App() {
       <section className="hero">
         <div className="hero-content">
           <div className="eyebrow"><span/> A CHAMPIONSHIP OF ARMS <span/></div>
-          <h1>The Silver <em>Belt</em><br/>Tournament</h1>
+          <h1><em>The Silver Belt</em><br/>Tournament</h1>
           <p className="hero-subtitle">Eight companies. Sixteen competitors. One champion.</p>
           <p className="hero-copy">A contest of skill and honour, conducted in the lists under the rules of the tournament.</p>
           <button className="primary-button" onClick={() => setView(hasDraw ? "bracket" : "houses")}>Enter the tournament <ChevronRight size={16}/></button>
