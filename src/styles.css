@@ -1098,21 +1098,21 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
 }
 
 
-/* Compact the lower bracket vertically while keeping every feeder connected */
+/* Align the lower bracket's opening round with the winners bracket */
 .loser-lane .bracket-columns,
 .loser-lane .bracket-wires{
-  height:1189.2px;
+  height:879.8px;
 }
 .loser-lane .stage-track{
-  height:1189.2px;
-  grid-template-rows:repeat(4,265px);
+  height:879.8px;
+  grid-template-rows:repeat(3,265px);
   row-gap:42.4px;
 }
 @media(max-width:1300px){
   .loser-lane .bracket-columns,
   .loser-lane .bracket-wires,
   .loser-lane .stage-track{
-    height:1189.2px;
+    height:879.8px;
   }
 }
 
