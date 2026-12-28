@@ -1152,31 +1152,31 @@ function BoutResultEditor({ state, matchId, pair, record, teamById, onRecord, la
   </div>;
 }
 
-function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onRecordBout, teamById }) {
+function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClose, onUpdate, onUpdatePlayer, onAdd, onRemove, onUpload, onDraw, onReset, onResetAll, onRecordBout, teamById, language = "en" }) {
   return <div className="drawer-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
     <aside className="admin-drawer">
-      <div className="drawer-head"><div><span className="section-kicker">PRIVATE ADMINISTRATION</span><h2>Steward's office</h2></div><button className="close-button" onClick={onClose} aria-label="Close"><X/></button></div>
-      <p className="drawer-intro">Register eight companies and their two fighters. Coats of arms are optional. Changes are shared with everyone when the live database is connected.</p>
+      <div className="drawer-head"><div><span className="section-kicker">{tr(language,"PRIVATE ADMINISTRATION")}</span><h2>{tr(language,"Steward's office")}</h2></div><button className="close-button" onClick={onClose} aria-label={tr(language,"Close")}><X/></button></div>
+      <p className="drawer-intro">{tr(language,"Register eight companies and their two fighters. Coats of arms are optional. Changes are shared with everyone when the live database is connected.")}</p>
       <div className={"shared-sync-message " + (remoteReady ? "connected" : "disconnected")}>
         <span className="sync-dot"/>
         {remoteReady
-          ? realtimeStatus === "save-error" ? "The latest change could not be saved. Check the connection before closing." : "Shared tournament storage is connected. Saved changes appear for all visitors."
-          : "Shared storage is not configured yet. Finish the Supabase setup before entering real tournament data."}
+          ? realtimeStatus === "save-error" ? tr(language,"The latest change could not be saved. Check the connection before closing.") : tr(language,"Shared tournament storage is connected. Saved changes appear for all visitors.")
+          : tr(language,"Shared storage is not configured yet. Finish the Supabase setup before entering real tournament data.")}
       </div>
-      <div className="team-count"><strong>{teams.length} / 8</strong><span>COMPANIES ENTERED · {teams.length * 2} FIGHTERS</span></div>
+      <div className="team-count"><strong>{teams.length} / 8</strong><span>{tr(language,"COMPANIES ENTERED")} · {teams.length * 2} {tr(language,"FIGHTERS")}</span></div>
       <div className="admin-team-list">{teams.map((team, index) => <div className="admin-team" key={team.id}>
-        <div className="admin-team-title"><b>Company {index + 1}</b>{!hasDraw && remoteReady && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
-        <label className="company-name-label">Company name<input disabled={hasDraw || !remoteReady} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder="Name of house or company"/></label>
+        <div className="admin-team-title"><b>{tr(language,"Company")} {index + 1}</b>{!hasDraw && remoteReady && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
+        <label className="company-name-label">{tr(language,"Company name")}<input> disabled={hasDraw || !remoteReady} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder={tr(language,"Name of house or company")}/></label>
         <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <section className="fighter-edit" key={fighterIndex}>
-          <div className="fighter-edit-title"><span>FIGHTER {fighterIndex + 1}</span><small>RANDOM PAIRING</small></div>
+          <div className="fighter-edit-title"><span>{tr(language,"FIGHTER")} {fighterIndex + 1}</span><small>{tr(language,"RANDOM PAIRING")}</small></div>
           <div className="fighter-portrait-stage">
             {player.crest
               ? <img className="fighter-portrait-image" src={player.crest} alt={player.name ? player.name + " coat of arms" : "Fighter coat of arms"}/>
-              : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>NO ARMS UPLOADED</span></div>}
+              : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>{tr(language,"NO ARMS UPLOADED")}</span></div>}
           </div>
-          <label className="fighter-name-field"><span>FIGHTER'S NAME</span><input disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={fighterIndex === 0 ? "First fighter's name" : "Second fighter's name"}/></label>
+          <label className="fighter-name-field"><span>{tr(language,"FIGHTER'S NAME")}</span><input> disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={tr(language,fighterIndex === 0 ? "First fighter's name" : "Second fighter's name")}/></label>
           <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw || !remoteReady ? " is-disabled" : "")}>
-            <Upload size={14}/><span>{player.crest ? "Change coat of arms" : "Choose coat of arms"}</span>
+            <Upload size={14}/><span>{tr(language,player.crest ? "Change coat of arms" : "Choose coat of arms")}</span>
             <input disabled={hasDraw || !remoteReady} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
           </label>
         </section>)}</div>
