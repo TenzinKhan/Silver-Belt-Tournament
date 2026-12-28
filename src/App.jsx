@@ -1166,7 +1166,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
       <div className="team-count"><strong>{teams.length} / 8</strong><span>{tr(language,"COMPANIES ENTERED")} · {teams.length * 2} {tr(language,"FIGHTERS")}</span></div>
       <div className="admin-team-list">{teams.map((team, index) => <div className="admin-team" key={team.id}>
         <div className="admin-team-title"><b>{tr(language,"Company")} {index + 1}</b>{!hasDraw && remoteReady && <button className="icon-button danger" onClick={() => onRemove(team.id)} aria-label="Remove company"><Trash2 size={15}/></button>}</div>
-        <label className="company-name-label">{tr(language,"Company name")}<input> disabled={hasDraw || !remoteReady} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder={tr(language,"Name of house or company")}/></label>
+        <label className="company-name-label">{tr(language,"Company name")}<input disabled={hasDraw || !remoteReady} value={team.name} onChange={event => onUpdate(team.id,{name:event.target.value})} placeholder={tr(language,"Name of house or company")}/></label>
         <div className="fighter-edit-grid">{team.players.map((player, fighterIndex) => <section className="fighter-edit" key={fighterIndex}>
           <div className="fighter-edit-title"><span>{tr(language,"FIGHTER")} {fighterIndex + 1}</span><small>{tr(language,"RANDOM PAIRING")}</small></div>
           <div className="fighter-portrait-stage">
@@ -1174,7 +1174,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
               ? <img className="fighter-portrait-image" src={player.crest} alt={player.name ? player.name + " coat of arms" : "Fighter coat of arms"}/>
               : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>{tr(language,"NO ARMS UPLOADED")}</span></div>}
           </div>
-          <label className="fighter-name-field"><span>{tr(language,"FIGHTER'S NAME")}</span><input> disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={tr(language,fighterIndex === 0 ? "First fighter's name" : "Second fighter's name")}/></label>
+          <label className="fighter-name-field"><span>{tr(language,"FIGHTER'S NAME")}</span><input disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={tr(language,fighterIndex === 0 ? "First fighter's name" : "Second fighter's name")}/></label>
           <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw || !remoteReady ? " is-disabled" : "")}>
             <Upload size={14}/><span>{tr(language,player.crest ? "Change coat of arms" : "Choose coat of arms")}</span>
             <input disabled={hasDraw || !remoteReady} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
