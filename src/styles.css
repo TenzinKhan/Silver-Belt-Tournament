@@ -1433,3 +1433,51 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   color:#62744f;
   font:700 11px/1.4 Inter,sans-serif;
 }
+
+
+/* Unpublished draw: keep the complete bracket visible with neutral vacant match cards */
+.match-card-pending{
+  display:flex;
+  flex-direction:column;
+}
+.bracket-pending-draw{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:10px;
+  margin-top:3px;
+  padding:15px 11px;
+  border:1px dashed #c5b69d;
+  background:linear-gradient(145deg,#f1eadf 0%,#e9dfd0 100%);
+}
+.bracket-pending-side{
+  min-height:47px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border:1px solid #d5c8b4;
+  background:rgba(255,255,255,.25);
+  color:#907b5e;
+  font:500 17px 'Cormorant Garamond',serif;
+}
+.bracket-pending-side svg{flex:none;color:#a38b67;stroke-width:1.2}
+.bracket-pending-versus{
+  color:#9b896f;
+  font:700 8px Inter,sans-serif;
+  letter-spacing:1.5px;
+  text-align:center;
+}
+.bracket-pending-draw>small{
+  margin-top:4px;
+  color:#99866a;
+  font:700 8px Inter,sans-serif;
+  letter-spacing:1.3px;
+  text-align:center;
+}
+@media(max-width:1300px){
+  .bracket-pending-side{min-height:43px;padding:7px 8px;font-size:15px}
+}

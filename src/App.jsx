@@ -89,7 +89,7 @@ const TRANSLATIONS = {
     "Thus are the laws proclaimed. Let each champion enter the lists in honour.":"Ainsi sont proclamées les lois. Que chaque champion entre dans les lices avec honneur.",
     "THE COURSE OF THE TOURNAMENT":"LE PARCOURS DU TOURNOI","The draw":"Le Tirage",
     "Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"Jusqu'à huit compagnies prennent part au tirage. Une place adverse vacante donne lieu à une exemption : la compagnie avance automatiquement, sans victoire de duel ni défaite enregistrée. Chaque rencontre entre deux compagnies comprend deux duels individuels dont les adversaires sont tirés au sort. Si chaque compagnie remporte un duel, les deux vainqueurs s'affrontent dans un duel décisif. Une première défaite d'équipe envoie la compagnie dans le tableau des repêchés ; une seconde l'élimine.",
-    "The lists await their draw":"Les lices attendent le tirage","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"Le Connétable peut inscrire entre une et huit compagnies, avec deux combattants nommés chacune. Les places adverses vacantes donnent lieu à une exemption ; les armoiries peuvent être ajoutées ultérieurement.",
+    "The lists await their draw":"Les lices attendent le tirage","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"Le Connétable peut inscrire entre une et huit compagnies, avec deux combattants nommés chacune. Les places adverses vacantes donnent lieu à une exemption ; les armoiries peuvent être ajoutées ultérieurement.","AWAITING RANDOM DRAW":"EN ATTENTE DU TIRAGE AU SORT",
     "Open steward's office":"Ouvrir le bureau du Connétable","CHAMPION OF THE SILVER BELT":"CHAMPION DU TOURNOI SILVER BELT",
     "WINNERS BRACKET":"TABLEAU DES VAINQUEURS","LOSERS BRACKET":"TABLEAU DES REPÊCHÉS",
     "Victory advances a company through the upper course.":"La victoire fait avancer une compagnie dans le parcours supérieur.",
@@ -187,7 +187,7 @@ const TRANSLATIONS = {
     "Thus are the laws proclaimed. Let each champion enter the lists in honour.":"Так провозглашаются законы. Пусть каждый чемпион вступает на ристалище с честью.",
     "THE COURSE OF THE TOURNAMENT":"ХОД ТУРНИРА","The draw":"Жеребьёвка",
     "Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it.":"В жеребьёвку можно включить до восьми команд. Если соперника нет, команда получает проход без боя и автоматически переходит дальше; такой проход не считается победой в поединке или поражением. В каждой встрече двух команд случайно назначаются пары для двух индивидуальных поединков. Если каждая команда выигрывает по одному бою, победители встречаются в решающем поединке. Первое командное поражение переводит команду в нижнюю сетку; второе приводит к вылету.",
-    "The lists await their draw":"Ристалище ждёт жеребьёвки","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"Распорядитель может зарегистрировать от одной до восьми команд, указав имена двух бойцов в каждой. Пустые места соперников становятся проходами без боя; гербы можно добавить позднее.",
+    "The lists await their draw":"Ристалище ждёт жеребьёвки","The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.":"Распорядитель может зарегистрировать от одной до восьми команд, указав имена двух бойцов в каждой. Пустые места соперников становятся проходами без боя; гербы можно добавить позднее.","AWAITING RANDOM DRAW":"ОЖИДАНИЕ ЖЕРЕБЬЁВКИ",
     "Open steward's office":"Открыть канцелярию распорядителя","CHAMPION OF THE SILVER BELT":"ЧЕМПИОН SILVER BELT",
     "WINNERS BRACKET":"ВЕРХНЯЯ СЕТКА","LOSERS BRACKET":"НИЖНЯЯ СЕТКА",
     "Victory advances a company through the upper course.":"Победа продвигает команду по верхней сетке.",
@@ -261,7 +261,7 @@ const TRANSLATIONS = {
     "The Making of a Company":"La Formación de una Compañía",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Dos combatientes unirán sus fuerzas y participarán en el torneo como una sola compañía. Poco importa que procedan de la misma Casa o de Casas distintas; una vez inscritos, lucharán bajo el estandarte de su compañía, compartiendo tanto la victoria como la derrota.",
     "(A Company is a team of two fighters. Its members do not need to belong to the same House.)":"(Una Compañía es un equipo de dos combatientes. Sus miembros no tienen que pertenecer a la misma Casa.)",
-    "The Drawing of Opponents":"El Sorteo de Adversarios",
+    "The Drawing of Opponents":"El Sorteo de Adversarios","AWAITING RANDOM DRAW":"PENDIENTE DEL SORTEO",
     "When two Companies are called to the arena, the names of their champions shall be drawn by lot. Thus shall the adversaries of the first encounter be determined, without favour to either house.":"Cuando dos compañías sean llamadas a la arena, los nombres de sus campeones se decidirán por sorteo. Así se determinarán los adversarios del primer encuentro, sin favorecer a ninguna casa.",
     "Should any place in the draw remain without an opposing Company, the Company assigned to it shall pass directly to the next round without contest. This passage is called a bye. If only one Company enters the lists, it shall be proclaimed champion by default.":"Si una plaza del sorteo queda sin una Compañía rival, la Compañía asignada avanza directamente a la siguiente ronda sin combatir. Este pase se denomina pase directo. Si solo se inscribe una Compañía, será proclamada campeona por defecto.",
     "(A bye is an automatic advancement, not a duel victory or a defeat; it adds no loss to the Company's record.)":"(Un pase directo es un avance automático, no una victoria de duelo ni una derrota; no añade ninguna derrota al registro de la Compañía.)",
@@ -1059,10 +1059,9 @@ function App() {
 
     {view === "bracket" && <main className="page-wrap bracket-page">
       <PageHeading language={language} icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
-      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>{tr(language,"The lists await their draw")}</h3><p>{tr(language,"The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.")}</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
-        {championId && <div className="champion-banner"><Trophy/><div><small>{tr(language,state.teams.length === 1 ? "CHAMPION BY DEFAULT" : "CHAMPION OF THE SILVER BELT")}</small><strong>{teamById(championId)?.name}</strong></div></div>}
-        <Bracket state={state} teamById={teamById} language={language}/>
-      </>}
+      {!hasDraw && <div className="empty-draw"><Shuffle size={32}/><h3>{tr(language,"The lists await their draw")}</h3><p>{tr(language,"The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.")}</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div>}
+      {hasDraw && championId && <div className="champion-banner"><Trophy/><div><small>{tr(language,state.teams.length === 1 ? "CHAMPION BY DEFAULT" : "CHAMPION OF THE SILVER BELT")}</small><strong>{teamById(championId)?.name}</strong></div></div>}
+      <Bracket state={state} teamById={teamById} language={language}/>
     </main>}
 
     {pinOpen && <PinGate language={language} pin={pin} setPin={value => setPin(value.replace(/[^0-9]/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
@@ -1282,7 +1281,17 @@ function matchStatus(pair, record, winner, teamById, language = "en") {
   return tr(language,"TWO INDIVIDUAL DUELS");
 }
 
+function BracketPendingDraw({ language = "en" }) {
+  return <div className="bracket-pending-draw">
+    <div className="bracket-pending-side"><Shield size={17}/><span>{tr(language,"Company")}</span></div>
+    <div className="bracket-pending-versus">{tr(language,"VS")}</div>
+    <div className="bracket-pending-side"><Shield size={17}/><span>{tr(language,"Company")}</span></div>
+    <small>{tr(language,"AWAITING RANDOM DRAW")}</small>
+  </div>;
+}
+
 function BracketMatch({ id, pair, winner, loser, record, state, teamById, language = "en", style }) {
+  const awaitingDraw = !state.drawPublished;
   const hasPair = pair.every(Boolean);
   const entrantCount = pair.filter(Boolean).length;
   const isBye = entrantCount === 1 && Boolean(winner);
@@ -1292,9 +1301,10 @@ function BracketMatch({ id, pair, winner, loser, record, state, teamById, langua
     : { first: [], second: [] };
   const split = Boolean(record.first && record.second && record.first.teamId !== record.second.teamId);
   const sameWinner = Boolean(record.first && record.second && record.first.teamId === record.second.teamId);
-  return <article className="match-card" style={style}>
+  return <article className={"match-card" + (awaitingDraw ? " match-card-pending" : "")} style={style}>
     <div className="match-label">{tr(language,MATCH_LABELS[id])}</div>
-    {hasPair && <>
+    {awaitingDraw && <BracketPendingDraw language={language}/>}
+    {!awaitingDraw && hasPair && <>
       <BracketBout language={language} label="DUEL I" contestants={pairings.first} result={record.first} teamById={teamById}/>
       <BracketBout language={language} label="DUEL II" contestants={pairings.second} result={record.second} teamById={teamById}/>
       {split
@@ -1306,8 +1316,8 @@ function BracketMatch({ id, pair, winner, loser, record, state, teamById, langua
           </div>}
       <div className="match-status">{matchStatus(pair, record, winner, teamById, language)}</div>
     </>}
-    {isBye && <BracketByeAdvance teamId={winner} teamById={teamById} language={language}/>}
-    {!hasPair && !isBye && <div className={"match-status" + (isEmpty ? " match-not-required" : "")}>{isEmpty ? tr(language,"NO COMPANY ENTERED") : tr(language,"AWAITING PRECEDING RESULTS")}</div>}
+    {!awaitingDraw && isBye && <BracketByeAdvance teamId={winner} teamById={teamById} language={language}/>}
+    {!awaitingDraw && !hasPair && !isBye && <div className={"match-status" + (isEmpty ? " match-not-required" : "")}>{isEmpty ? tr(language,"NO COMPANY ENTERED") : tr(language,"AWAITING PRECEDING RESULTS")}</div>}
   </article>;
 }
 
