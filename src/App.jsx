@@ -768,7 +768,7 @@ function App() {
   return <div className="site-shell">
     <header className="topbar">
       <a className="brand" href="#" onClick={event => { event.preventDefault(); setView("home"); }}>
-        <span className="brand-mark"><Shield size={23}/></span>
+        <span className="brand-mark"><img className="brand-crest" src="/silver-belt-crest.webp" alt="Silver Belt heraldic crest"/></span>
         <span><strong>THE SILVER BELT</strong><small>TOURNAMENT OF ARMS</small></span>
       </a>
       <nav>
