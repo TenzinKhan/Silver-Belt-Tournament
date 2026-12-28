@@ -895,8 +895,35 @@ function App() {
       <PageHeading language={language} icon={<Trophy/>} kicker="THE TOURNAMENT PRIZE" title="The Silver Belt" text="Two matching belts, made for the two champions of the victorious Company."/>
       <section className="prize-showcase">
         <figure className="prize-image-frame">
-          <img className="prize-image" src="/silver-belt-prize-verified.webp" alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
-          <figcaption className="prize-image-caption">{tr(language,"THE CHAMPIONS' REWARD")}</figcaption>
+          <div className="prize-main-image-wrap">
+            <img className="prize-image" src="/silver-belt-prize-verified.webp" alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
+          </div>
+          <div className="prize-gallery-divider" aria-hidden="true">
+            <span/>
+            <Shield size={18} strokeWidth={1.5}/>
+            <span/>
+          </div>
+          <div className="prize-detail-gallery" aria-label="Details of the Silver Belts">
+            <div className="prize-detail-card">
+              <div className="prize-detail-crop">
+                <img className="prize-detail-image prize-detail-image-plaques" src="/silver-belt-prize-verified.webp" alt={tr(language,"Finely worked silver plates set around the belt")} loading="lazy"/>
+              </div>
+              <span>{tr(language,"SILVER PLAQUES")}</span>
+            </div>
+            <div className="prize-detail-card">
+              <div className="prize-detail-crop">
+                <img className="prize-detail-image prize-detail-image-clasp" src="/silver-belt-prize-verified.webp" alt={tr(language,"An ornate fastening in matching silver")} loading="lazy"/>
+              </div>
+              <span>{tr(language,"MASTER-CRAFTED CLASP")}</span>
+            </div>
+            <div className="prize-detail-card">
+              <div className="prize-detail-crop">
+                <img className="prize-detail-image prize-detail-image-leather" src="/silver-belt-prize-verified.webp" alt={tr(language,"Deep red leather band")} loading="lazy"/>
+              </div>
+              <span>{tr(language,"CRIMSON LEATHER")}</span>
+            </div>
+          </div>
+          <figcaption className="prize-image-caption"><span>{tr(language,"THE CHAMPIONS' REWARD")}</span></figcaption>
         </figure>
         <div className="prize-presentation">
           <div className="prize-medallion"><Trophy size={22}/></div>
