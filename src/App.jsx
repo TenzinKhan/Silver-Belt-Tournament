@@ -539,9 +539,9 @@ function App() {
         <article className="law-article">
           <div className="law-number">IV</div>
           <div className="law-content">
-            <h2>The Moment of Stilled Blades</h2>
-            <p>There may be moments when the contest is stayed by a sudden blow, leaving a champion dazed and unable to defend himself. In such a moment, let patience prevail over haste. Neither side shall resume the assault until the enchantment of the blow has passed and both champions may once more meet as equals.</p>
-            <p className="law-mechanics">(When the stunned effect occurs, both fighters must wait until it has completely worn off before continuing the same duel. Combat then resumes until one fighter reaches 0%.)</p>
+            <h2>When the Lists Are Stayed</h2>
+            <p>Should the contest be halted before either champion is brought to the end of his strength, let no victory be claimed and no shame be laid upon either fighter. The Marshal shall call a pause, that the cause may be examined and all faulty equipment made sound: a damaged blade replaced, a loosened strap secured, armour adjusted, and every other necessary repair attended. When both champions are ready, the same duel shall resume, and the matter shall remain undecided until one fighter is brought to defeat.</p>
+            <p className="law-mechanics">(If the duel stops in game before either life bar reaches 0%, no result is recorded. Treat the interruption as an equipment or setup issue: inspect, repair or adjust what is needed, then resume the same duel. The duel ends only when one fighter's life bar reaches 0%.)</p>
           </div>
         </article>
 
