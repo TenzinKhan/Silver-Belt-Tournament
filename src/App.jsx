@@ -597,7 +597,7 @@ function App() {
   async function unlockStewardOffice(event) {
     event.preventDefault();
     if (!/^[0-9]{4}$/.test(pin)) {
-      setPinError("Enter all four digits of the steward's PIN.");
+      setPinError(tr(language,"Enter all four digits of the steward's PIN."));
       return;
     }
     setPinLoading(true);
@@ -611,7 +611,7 @@ function App() {
       });
       const data = await response.json();
       if (!response.ok || !data.authenticated) {
-        setPinError(data.error || "The PIN was not accepted.");
+        setPinError(tr(language,data.error || "The PIN was not accepted."));
         return;
       }
       setAdminUnlocked(true);
@@ -619,7 +619,7 @@ function App() {
       setAdminOpen(true);
       setPin("");
     } catch {
-      setPinError("The Steward's Office could not be reached. Please try again.");
+      setPinError(tr(language,"The Steward's Office could not be reached. Please try again."));
     } finally {
       setPinLoading(false);
     }
@@ -689,8 +689,8 @@ function App() {
   }
   async function uploadCrest(teamId, playerIndex, file) {
     if (!file) return;
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return alert("Please choose a PNG, JPG or WebP image.");
-    if (file.size > 8 * 1024 * 1024) return alert("Please choose an image smaller than 8 MB.");
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) return alert(tr(language,"Please choose a PNG, JPG or WebP image."));
+    if (file.size > 8 * 1024 * 1024) return alert(tr(language,"Please choose an image smaller than 8 MB."));
     try {
       const bitmap = await createImageBitmap(file);
       const scale = Math.min(1, 320 / bitmap.width, 420 / bitmap.height);
@@ -706,17 +706,17 @@ function App() {
       reader.onload = () => updatePlayer(teamId, playerIndex, { crest: reader.result });
       reader.readAsDataURL(blob);
     } catch {
-      alert("This image could not be processed. Please try a PNG, JPG or WebP file.");
+      alert(tr(language,"This image could not be processed. Please try a PNG, JPG or WebP file."));
     }
   }
   function publishDraw() {
-    if (teams.length !== 8) return alert("The first draw requires exactly eight teams.");
+    if (teams.length !== 8) return alert(tr(language,"The first draw requires exactly eight teams."));
     const incomplete = teams.some(team =>
       !team.name.trim() ||
       team.players.some(player => !player.name.trim())
     );
-    if (incomplete) return alert("Every company needs a name and two fighter names. Coat-of-arms images are optional.");
-    if (hasDraw && !window.confirm("A draw already exists. Replace it and erase all recorded results?")) return;
+    if (incomplete) return alert(tr(language,"Every company needs a name and two fighter names. Coat-of-arms images are optional."));
+    if (hasDraw && !window.confirm(tr(language,"A draw already exists. Replace it and erase all recorded results?"))) return;
     const drawOrder = shuffled(teams.map(team => team.id));
     updateTournament(current => ({ ...current, drawOrder, drawPublished: true, bouts: {}, champion: null, drawId: new Date().toISOString() }));
     setView("bracket");
@@ -757,11 +757,11 @@ function App() {
     });
   }
   function resetTournament() {
-    if (!window.confirm("Clear the draw and all match results? Company registrations will be preserved.")) return;
+    if (!window.confirm(tr(language,"Clear the draw and all match results? Company registrations will be preserved."))) return;
     updateTournament(current => ({ ...current, drawPublished: false, drawOrder: null, bouts: {}, champion: null, drawId: null }));
   }
   function resetAll() {
-    if (!window.confirm("Delete all eight company registrations, the draw and every recorded result?")) return;
+    if (!window.confirm(tr(language,"Delete all eight company registrations, the draw and every recorded result?"))) return;
     updateTournament(freshTournament([]));
   }
 
