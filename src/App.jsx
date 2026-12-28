@@ -1181,26 +1181,26 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
           </label>
         </section>)}</div>
       </div>)}</div>
-      {!hasDraw && remoteReady && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> Add a company</button>}
+      {!hasDraw && remoteReady && teams.length < 8 && <button className="add-team" onClick={onAdd}><Plus size={16}/> {tr(language,"Add a company")}</button>}
       <div className="drawer-actions">
-        <button className="primary-button full" disabled={teams.length !== 8 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {hasDraw ? "Redraw teams & fighter pairings" : "Draw teams & fighter pairings"}</button>
-        {hasDraw && remoteReady && <button className="secondary-button full" onClick={onReset}>Clear draw, retain registrations</button>}
-        <button className="text-danger" disabled={!remoteReady} onClick={onResetAll}>Clear all tournament entries</button>
+        <button className="primary-button full" disabled={teams.length !== 8 || !remoteReady} onClick={onDraw}><Shuffle size={16}/> {tr(language,hasDraw ? "Redraw teams & fighter pairings" : "Draw teams & fighter pairings")}</button>
+        {hasDraw && remoteReady && <button className="secondary-button full" onClick={onReset}>{tr(language,"Clear draw, retain registrations")}</button>}
+        <button className="text-danger" disabled={!remoteReady} onClick={onResetAll}>{tr(language,"Clear all tournament entries")}</button>
       </div>
       {hasDraw && <section className="result-entry">
-        <div className="bracket-title"><span>✦</span><div><b>RECORD INDIVIDUAL DUELS</b><small>Record both fighter bouts. If the result is 1–1, the two bout winners meet in a deciding duel.</small></div></div>
+        <div className="bracket-title"><span>✦</span><div><b>{tr(language,"RECORD INDIVIDUAL DUELS")}</b><small>{tr(language,"Record both fighter bouts. If the result is 1–1, the two bout winners meet in a deciding duel.")}</small></div></div>
         {SECTIONS.map(section => section.matches.map(matchId => {
           if (matchId === "GF2-0" && !getMatchPair(state, matchId).every(Boolean)) return null;
           const pair = getMatchPair(state, matchId);
           return <div className="result-row" key={matchId}>
-            <strong>{MATCH_LABELS[matchId]}</strong>
+            <strong>{tr(language,MATCH_LABELS[matchId])}</strong>
             {pair.every(Boolean)
-              ? <BoutResultEditor state={state} matchId={matchId} pair={pair} record={state.bouts?.[matchId] || {}} teamById={teamById} onRecord={onRecordBout}/>
-              : <small>Awaiting preceding match results</small>}
+              ? <BoutResultEditor language={language} state={state} matchId={matchId} pair={pair} record={state.bouts?.[matchId] || {}} teamById={teamById} onRecord={onRecordBout}/>
+              : <small>{tr(language,"Awaiting preceding match results")}</small>}
           </div>;
         }))}
       </section>}
-      <p className="local-warning">Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.</p>
+      <p className="local-warning">{tr(language,"Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.")}</p>
     </aside>
   </div>;
 }
