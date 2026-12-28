@@ -1196,3 +1196,82 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .topbar nav{order:3;width:100%;height:48px;justify-content:space-between;gap:8px}
   .nav-link{font-size:9px;letter-spacing:.8px;padding:0 4px}
 }
+
+
+/* Compact country-flag language selector */
+.language-switcher{
+  position:relative;
+  z-index:12;
+  flex:none;
+}
+.language-current{
+  min-height:36px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 10px;
+  border:1px solid #766247;
+  background:rgba(255,255,255,.025);
+  color:#e8dfd0;
+  font:700 9px Inter,sans-serif;
+  letter-spacing:1px;
+}
+.language-current:hover,
+.language-current[aria-expanded="true"]{
+  border-color:#b89764;
+  background:#382c20;
+}
+.language-current>span:first-child{font-size:16px;line-height:1}
+.language-current b{font:700 9px Inter,sans-serif;letter-spacing:1px}
+.language-chevron{color:#c6a575;font-size:13px;line-height:1}
+.language-menu{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  width:174px;
+  padding:6px;
+  border:1px solid #806b4e;
+  background:#251e17;
+  box-shadow:0 12px 30px rgba(0,0,0,.32);
+}
+.language-option{
+  width:100%;
+  min-height:38px;
+  display:grid;
+  grid-template-columns:24px 37px minmax(0,1fr);
+  align-items:center;
+  gap:7px;
+  padding:7px 8px;
+  border:0;
+  background:transparent;
+  color:#d8cbb8;
+  text-align:left;
+}
+.language-option:hover,
+.language-option.selected{background:#403326;color:#f2e7d5}
+.language-option .language-flag{font-size:17px;line-height:1}
+.language-option b{
+  color:#c7a777;
+  font:700 9px Inter,sans-serif;
+  letter-spacing:.7px;
+}
+.language-option small{
+  color:#c9bba5;
+  font:12px 'Cormorant Garamond',serif;
+}
+@media(max-width:1050px){
+  .language-current{padding:7px 8px;gap:5px}
+  .language-current b{font-size:8px}
+}
+@media(max-width:760px){
+  .language-switcher{order:2;margin-left:auto}
+  .live-indicator{order:1}
+  .steward-button{order:2}
+  .topbar nav{order:3}
+  .language-menu{right:0}
+}
+@media(max-width:500px){
+  .language-current{min-height:33px;padding:6px 7px}
+  .language-current>span:first-child{font-size:15px}
+  .language-current b{font-size:8px}
+}
