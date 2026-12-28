@@ -444,7 +444,6 @@ function getChampion(state) {
 
 function App() {
   const [view, setView] = useState("home");
-  const [prizeImageSrc, setPrizeImageSrc] = useState("");
   const [language, setLanguage] = useState(() => {
     try {
       const saved = window.localStorage.getItem("silver-belt-language");
@@ -470,22 +469,6 @@ function App() {
     document.documentElement.lang = language;
   }, [language]);
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([
-      fetch("/prize-image/part-01.txt").then(response => response.text()),
-      fetch("/prize-image/part-02.txt").then(response => response.text()),
-      fetch("/prize-image/part-03.txt").then(response => response.text()),
-      fetch("/prize-image/part-04.txt").then(response => response.text())
-    ]).then(parts => {
-      if (!active) return;
-      const base64 = parts[0] + parts[1].slice(500) + parts[2] + parts[3];
-      setPrizeImageSrc("data:image/webp;base64," + base64);
-    }).catch(error => {
-      console.error("Could not load the Prize image.", error);
-    });
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -912,9 +895,7 @@ function App() {
       <PageHeading language={language} icon={<Trophy/>} kicker="THE TOURNAMENT PRIZE" title="The Silver Belt" text="Two matching belts, made for the two champions of the victorious Company."/>
       <section className="prize-showcase">
         <figure className="prize-image-frame">
-          {prizeImageSrc
-            ? <img className="prize-image" src={prizeImageSrc} alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
-            : <div className="prize-image-loading"><Trophy size={30}/></div>}
+          <img className="prize-image" src="/silver-belt-prize.webp" alt={tr(language,"Two ornate silver belts displayed on navy velvet")}/>
           <figcaption className="prize-image-caption">{tr(language,"THE CHAMPIONS' REWARD")}</figcaption>
         </figure>
         <div className="prize-presentation">

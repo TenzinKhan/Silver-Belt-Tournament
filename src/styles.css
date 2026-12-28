@@ -1284,7 +1284,6 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
 .prize-image-frame{position:relative;min-width:0;margin:0;padding:8px;overflow:hidden;border:1px solid #bca47f;background:#211b16;box-shadow:inset 0 0 0 1px rgba(235,216,180,.12)}
 .prize-image-frame:before{content:"";position:absolute;inset:15px;z-index:1;border:1px solid rgba(218,190,143,.32);pointer-events:none}
 .prize-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.prize-image-loading{display:grid;place-items:center;aspect-ratio:16/9;color:#b99a69}
 .prize-image-caption{position:absolute;z-index:2;left:26px;bottom:25px;padding:8px 13px;background:rgba(31,24,18,.82);border:1px solid rgba(196,164,116,.55);color:#e7d8bd;font:700 8px Inter,sans-serif;letter-spacing:2px}
 .prize-presentation{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 34px 30px;text-align:center;border:1px solid #c8b99f;background:linear-gradient(145deg,#e8dece 0%,#ded2bf 100%)}
 .prize-medallion{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border:1px solid #b49a70;border-radius:50%;color:#9a784b}
