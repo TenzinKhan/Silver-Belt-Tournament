@@ -441,6 +441,13 @@ function getChampion(state) {
 
 function App() {
   const [view, setView] = useState("home");
+  const [language, setLanguage] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem("silver-belt-language");
+      return LANGUAGE_OPTIONS.some(option => option.id === saved) ? saved : "en";
+    } catch { return "en"; }
+  });
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
   const [pinOpen, setPinOpen] = useState(false);
   const [pin, setPin] = useState("");
@@ -453,6 +460,11 @@ function App() {
   const dirtyRef = useRef(false);
   const stateRef = useRef(state);
   stateRef.current = state;
+
+  useEffect(() => {
+    try { window.localStorage.setItem("silver-belt-language", language); } catch {}
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     let active = true;
@@ -760,43 +772,55 @@ function App() {
         <span><strong>THE SILVER BELT</strong><small>TOURNAMENT OF ARMS</small></span>
       </a>
       <nav>
-        <button className={view === "home" ? "nav-link active" : "nav-link"} onClick={() => setView("home")}>The Lists</button>
-        <button className={view === "bracket" ? "nav-link active" : "nav-link"} onClick={() => setView("bracket")}>The Draw</button>
-        <button className={view === "houses" ? "nav-link active" : "nav-link"} onClick={() => setView("houses")}>The Companies</button>
-        <button className={view === "rules" ? "nav-link active" : "nav-link"} onClick={() => setView("rules")}>The Rules</button>
+        <button className={view === "home" ? "nav-link active" : "nav-link"} onClick={() => setView("home")}>{tr(language,"The Lists")}</button>
+        <button className={view === "bracket" ? "nav-link active" : "nav-link"} onClick={() => setView("bracket")}>{tr(language,"The Draw")}</button>
+        <button className={view === "houses" ? "nav-link active" : "nav-link"} onClick={() => setView("houses")}>{tr(language,"The Companies")}</button>
+        <button className={view === "rules" ? "nav-link active" : "nav-link"} onClick={() => setView("rules")}>{tr(language,"The Rules")}</button>
       </nav>
-      <span className={"live-indicator " + realtimeStatus}><i/>{realtimeStatus === "live" ? "LIVE" : realtimeStatus === "saving" ? "SAVING" : realtimeStatus === "save-error" ? "SYNC ERROR" : realtimeStatus === "setup-needed" ? "SETUP NEEDED" : realtimeStatus === "offline" ? "OFFLINE" : "CONNECTING"}</span>
-      <button className="steward-button" onClick={openStewardOffice}><Settings size={15}/> Steward's office</button>
+      <div className="language-switcher">
+        <button type="button" className="language-current" aria-label="Change language" aria-expanded={languageMenuOpen} onClick={() => setLanguageMenuOpen(open => !open)}>
+          <span>{(LANGUAGE_OPTIONS.find(option => option.id === language) || LANGUAGE_OPTIONS[0]).flag}</span>
+          <b>{(LANGUAGE_OPTIONS.find(option => option.id === language) || LANGUAGE_OPTIONS[0]).code}</b>
+          <span className="language-chevron">⌄</span>
+        </button>
+        {languageMenuOpen && <div className="language-menu">
+          {LANGUAGE_OPTIONS.map(option => <button type="button" key={option.id} className={language === option.id ? "language-option selected" : "language-option"} onClick={() => { setLanguage(option.id); setLanguageMenuOpen(false); }}>
+            <span className="language-flag">{option.flag}</span><b>{option.code}</b><small>{option.label}</small>
+          </button>)}
+        </div>}
+      </div>
+      <span className={"live-indicator " + realtimeStatus}><i/>{tr(language,realtimeStatus === "live" ? "LIVE" : realtimeStatus === "saving" ? "SAVING" : realtimeStatus === "save-error" ? "SYNC ERROR" : realtimeStatus === "setup-needed" ? "SETUP NEEDED" : realtimeStatus === "offline" ? "OFFLINE" : "CONNECTING")}</span>
+      <button className="steward-button" onClick={openStewardOffice}><Settings size={15}/> {tr(language,"Steward's office")}</button>
     </header>
 
     {view === "home" && <main>
       <section className="hero">
         <div className="hero-content">
-          <div className="eyebrow"><span/> A CHAMPIONSHIP OF ARMS <span/></div>
+          <div className="eyebrow"><span/> {tr(language,"A CHAMPIONSHIP OF ARMS")} <span/></div>
           <h1><em>The Silver Belt</em><br/>Tournament</h1>
-          <p className="hero-subtitle">Eight companies. Sixteen competitors. One champion.</p>
-          <p className="hero-copy">A contest of skill and honour, conducted in the lists under the rules of the tournament.</p>
-          <button className="primary-button" onClick={() => setView(hasDraw ? "bracket" : "houses")}>Enter the tournament <ChevronRight size={16}/></button>
+          <p className="hero-subtitle">{tr(language,"Eight companies. Sixteen competitors. One champion.")}</p>
+          <p className="hero-copy">{tr(language,"A contest of skill and honour, conducted in the lists under the rules of the tournament.")}</p>
+          <button className="primary-button" onClick={() => setView(hasDraw ? "bracket" : "houses")}>{tr(language,"Enter the tournament")} <ChevronRight size={16}/></button>
         </div>
-        <div className="hero-caption">THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400</div>
+        <div className="hero-caption">{tr(language,"THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400")}</div>
       </section>
       <section className="intro-grid">
-        <div><span className="section-kicker">THE CHAMPIONSHIP</span><h2>A trial in the lists</h2><p>Each company fields two fighters. A random pairing draw decides which opponents meet in the two opening duels. If the score is level at 1–1, the two opening-duel winners meet in a deciding fight. The company whose fighter wins that duel advances.</p></div>
-        <div className="fact-card"><div className="fact"><strong>08</strong><span>COMPANIES</span></div><div className="fact"><strong>16</strong><span>COMPETITORS</span></div><div className="fact"><strong>02</strong><span>DEFEATS TO ELIMINATION</span></div></div>
+        <div><span className="section-kicker">{tr(language,"THE CHAMPIONSHIP")}</span><h2>{tr(language,"A trial in the lists")}</h2><p>{tr(language,"Each company fields two fighters. A random pairing draw decides which opponents meet in the two opening duels. If the score is level at 1–1, the two opening-duel winners meet in a deciding fight. The company whose fighter wins that duel advances.")}</p></div>
+        <div className="fact-card"><div className="fact"><strong>08</strong><span>{tr(language,"COMPANIES")}</span></div><div className="fact"><strong>16</strong><span>{tr(language,"COMPETITORS")}</span></div><div className="fact"><strong>02</strong><span>{tr(language,"DEFEATS TO ELIMINATION")}</span></div></div>
       </section>
       <section className="home-actions">
-        <button className="action-card" onClick={() => setView("bracket")}><Swords/><span><b>View the draw</b><small>{hasDraw ? "See the published matches" : "The first draw has not yet been made"}</small></span><ChevronRight/></button>
-        <button className="action-card" onClick={() => setView("houses")}><Shield/><span><b>Meet the companies</b><small>Names and the individual arms of all sixteen fighters</small></span><ChevronRight/></button>
+        <button className="action-card" onClick={() => setView("bracket")}><Swords/><span><b>{tr(language,"View the draw")}</b><small>{tr(language,hasDraw ? "See the published matches" : "The first draw has not yet been made")}</small></span><ChevronRight/></button>
+        <button className="action-card" onClick={() => setView("houses")}><Shield/><span><b>{tr(language,"Meet the companies")}</b><small>{tr(language,"Names and the individual arms of all sixteen fighters")}</small></span><ChevronRight/></button>
       </section>
     </main>}
 
     {view === "houses" && <main className="page-wrap">
-      <PageHeading icon={<Shield/>} kicker="THE COMPANIES" title="Houses entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
-      <div className="house-grid">{teams.map((team, index) => <HouseCard key={team.id} team={team} index={index}/>)}</div>
+      <PageHeading language={language} icon={<Shield/>} kicker="THE COMPANIES" title="Houses entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
+      <div className="house-grid">{teams.map((team, index) => <HouseCard key={team.id} team={team} index={index} language={language}/>)}</div>
     </main>}
 
     {view === "rules" && <main className="page-wrap rules-page">
-      <PageHeading icon={<ScrollText/>} kicker="THE TOURNAMENT CHARTER" title="The Laws of the Arena" text="Let every Company and champion heed these articles, by which each contest shall be governed."/>
+      <PageHeading language={language} icon={<ScrollText/>} kicker="THE TOURNAMENT CHARTER" title="The Laws of the Arena" text="Let every Company and champion heed these articles, by which each contest shall be governed."/>
       <section className="law-list">
         <article className="law-article">
           <div className="law-number">I</div>
@@ -863,16 +887,16 @@ function App() {
     </main>}
 
     {view === "bracket" && <main className="page-wrap bracket-page">
-      <PageHeading icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
+      <PageHeading language={language} icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
       {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
         {championId && <div className="champion-banner"><Trophy/><div><small>CHAMPION OF THE SILVER BELT</small><strong>{teamById(championId)?.name}</strong></div></div>}
-        <Bracket state={state} teamById={teamById}/>
+        <Bracket state={state} teamById={teamById} language={language}/>
       </>}
     </main>}
 
-    {pinOpen && <PinGate pin={pin} setPin={value => setPin(value.replace(/[^0-9]/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
-    {adminOpen && adminUnlocked && <AdminPanel teams={teams} state={state} hasDraw={hasDraw} remoteReady={remoteReady} realtimeStatus={realtimeStatus} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
-    <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>A tournament record in a historical manner · c. 1400</small></footer>
+    {pinOpen && <PinGate language={language} pin={pin} setPin={value => setPin(value.replace(/[^0-9]/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
+    {adminOpen && adminUnlocked && <AdminPanel language={language} teams={teams} state={state} hasDraw={hasDraw} remoteReady={remoteReady} realtimeStatus={realtimeStatus} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
+    <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>{tr(language,"A tournament record in a historical manner · c. 1400")}</small></footer>
   </div>;
 }
 
