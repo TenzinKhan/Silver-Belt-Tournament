@@ -1025,7 +1025,7 @@ function fighterFor(teamById, teamId, playerIndex) {
   return teamById(teamId)?.players?.[playerIndex] || { name: "Fighter", crest: "" };
 }
 
-function BracketBout({ label, contestants, result, teamById }) {
+function BracketBout({ label, contestants, result, teamById, language = "en" }) {
   if (!contestants || contestants.length !== 2 || !contestants.every(Boolean)) return null;
   const winningTeam = result ? teamById(result.teamId) : null;
   const winningFighter = result
@@ -1034,8 +1034,8 @@ function BracketBout({ label, contestants, result, teamById }) {
 
   return <div className={"bracket-bout" + (result ? " recorded" : "")}>
     <div className="bracket-bout-heading">
-      <strong>{label}</strong>
-      <span>{result ? "VICTORY · " + (winningFighter?.name || winningTeam?.name || "Winner") : "AWAITING RESULT"}</span>
+      <strong>{tr(language,label)}</strong>
+      <span>{result ? tr(language,"VICTORY") + " · " + (winningFighter?.name || winningTeam?.name || tr(language,"Winner")) : tr(language,"AWAITING RESULT")}</span>
     </div>
     <div className="bracket-bout-sides">
       {contestants.map((contestant, index) => {
@@ -1051,36 +1051,34 @@ function BracketBout({ label, contestants, result, teamById }) {
               {fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={12}/>}
             </span>
             <span className="bracket-bout-identity">
-              <strong>{fighter.name || "Unnamed fighter"}</strong>
-              <small>{team?.name || "Company"}</small>
+              <strong>{fighter.name || tr(language,"Unnamed fighter")}</strong>
+              <small>{team?.name || tr(language,"Company")}</small>
             </span>
-            {isWinner && <span className="bracket-bout-mark">WON</span>}
-            {isLoser && <span className="bracket-bout-mark lost">LOST</span>}
+            {isWinner && <span className="bracket-bout-mark">{tr(language,"WON")}</span>}
+            {isLoser && <span className="bracket-bout-mark lost">{tr(language,"LOST")}</span>}
           </div>
-          {index === 0 && <span className="bracket-bout-versus">VS</span>}
+          {index === 0 && <span className="bracket-bout-versus">{tr(language,"VS")}</span>}
         </React.Fragment>;
       })}
     </div>
   </div>;
 }
 
-function matchStatus(pair, record, winner, teamById) {
-  if (!pair.every(Boolean)) return "AWAITING PAIRING";
+function matchStatus(pair, record, winner, teamById, language = "en") {
+  if (!pair.every(Boolean)) return tr(language,"AWAITING PAIRING");
   const first = record.first;
   const second = record.second;
   const sameWinner = first && second && first.teamId === second.teamId;
   const split = first && second && first.teamId !== second.teamId;
   if (winner) {
-    return sameWinner
-      ? (teamById(winner)?.name || "Company") + " ADVANCES · 2–0"
-      : (teamById(winner)?.name || "Company") + " ADVANCES · 2–1";
+    return (teamById(winner)?.name || tr(language,"Company")) + " " + tr(language,"ADVANCES") + (sameWinner ? " · 2–0" : " · 2–1");
   }
-  if (split) return "LEVEL AT 1–1 · DECIDING DUEL";
-  if (first || second) return "ONE OF TWO DUELS RECORDED";
-  return "TWO INDIVIDUAL DUELS";
+  if (split) return tr(language,"LEVEL AT 1–1 · DECIDING DUEL");
+  if (first || second) return tr(language,"ONE OF TWO DUELS RECORDED");
+  return tr(language,"TWO INDIVIDUAL DUELS");
 }
 
-function BracketMatch({ id, pair, winner, loser, record, state, teamById, style }) {
+function BracketMatch({ id, pair, winner, loser, record, state, teamById, language = "en", style }) {
   const hasPair = pair.every(Boolean);
   const pairings = hasPair
     ? getDuelPairings(state, id, pair)
@@ -1088,25 +1086,25 @@ function BracketMatch({ id, pair, winner, loser, record, state, teamById, style 
   const split = Boolean(record.first && record.second && record.first.teamId !== record.second.teamId);
   const sameWinner = Boolean(record.first && record.second && record.first.teamId === record.second.teamId);
   return <article className="match-card" style={style}>
-    <div className="match-label">{MATCH_LABELS[id]}</div>
+    <div className="match-label">{tr(language,MATCH_LABELS[id])}</div>
     {hasPair && <>
-      <BracketBout label="DUEL I" contestants={pairings.first} result={record.first} teamById={teamById}/>
-      <BracketBout label="DUEL II" contestants={pairings.second} result={record.second} teamById={teamById}/>
+      <BracketBout language={language} label="DUEL I" contestants={pairings.first} result={record.first} teamById={teamById}/>
+      <BracketBout language={language} label="DUEL II" contestants={pairings.second} result={record.second} teamById={teamById}/>
       {split
-        ? <BracketBout label="DECIDING DUEL · WINNERS MEET" contestants={[record.first, record.second]} result={record.decider} teamById={teamById}/>
+        ? <BracketBout language={language} label="DECIDING DUEL · WINNERS MEET" contestants={[record.first, record.second]} result={record.decider} teamById={teamById}/>
         : <div className={"bracket-decider-note" + (sameWinner ? " not-needed" : "")}>
             {sameWinner
-              ? "NO DECIDER · " + (teamById(record.first.teamId)?.name || "Company") + " WON BOTH DUELS"
-              : "DECIDER ONLY IF THE SCORE IS 1–1"}
+              ? tr(language,"NO DECIDER") + " · " + (teamById(record.first.teamId)?.name || tr(language,"Company")) + " " + tr(language,"WON BOTH DUELS")
+              : tr(language,"DECIDER ONLY IF THE SCORE IS 1–1")}
           </div>}
-      <div className="match-status">{matchStatus(pair, record, winner, teamById)}</div>
+      <div className="match-status">{matchStatus(pair, record, winner, teamById, language)}</div>
     </>}
-    {!hasPair && <div className="match-status">AWAITING PRECEDING RESULTS</div>}
+    {!hasPair && <div className="match-status">{tr(language,"AWAITING PRECEDING RESULTS")}</div>}
   </article>;
 }
 
 
-function BoutChoice({ matchId, duelKey, contestant, teamById, selected, onRecord }) {
+function BoutChoice({ matchId, duelKey, contestant, teamById, selected, onRecord, language = "en" }) {
   const team = teamById(contestant.teamId);
   const fighter = fighterFor(teamById, contestant.teamId, contestant.playerIndex);
   return <button
@@ -1115,18 +1113,18 @@ function BoutChoice({ matchId, duelKey, contestant, teamById, selected, onRecord
     onClick={() => onRecord(matchId, duelKey, contestant.teamId, contestant.playerIndex)}
   >
     <span className="bout-choice-crest">{fighter.crest ? <img src={fighter.crest} alt=""/> : <Shield size={15}/>}</span>
-    <span><strong>{fighter.name || "Unnamed fighter"}</strong><small>{team?.name || "Company"}</small></span>
+    <span><strong>{fighter.name || tr(language,"Unnamed fighter")}</strong><small>{team?.name || tr(language,"Company")}</small></span>
     {selected && <Flag size={14}/>}
   </button>;
 }
 
-function BoutResultEditor({ state, matchId, pair, record, teamById, onRecord }) {
+function BoutResultEditor({ state, matchId, pair, record, teamById, onRecord, language = "en" }) {
   const pairings = getDuelPairings(state, matchId, pair);
   const split = record.first && record.second && record.first.teamId !== record.second.teamId;
   const sameWinner = record.first && record.second && record.first.teamId === record.second.teamId;
 
   const duel = (label, key, contestants) => <div className="bout-result">
-    <span className="bout-number">{label}</span>
+    <span className="bout-number">{tr(language,label)}</span>
     <div className="bout-choices">
       {contestants.map(contestant => <BoutChoice
         key={contestant.teamId + "-" + contestant.playerIndex}
@@ -1136,6 +1134,7 @@ function BoutResultEditor({ state, matchId, pair, record, teamById, onRecord }) 
         teamById={teamById}
         selected={record[key]?.teamId === contestant.teamId && record[key]?.playerIndex === contestant.playerIndex}
         onRecord={onRecord}
+        language={language}
       />)}
     </div>
   </div>;
@@ -1144,11 +1143,11 @@ function BoutResultEditor({ state, matchId, pair, record, teamById, onRecord }) 
   return <div className="bout-editor">
     {duel("DUEL I · RANDOM PAIRING", "first", pairings.first)}
     {duel("DUEL II · RANDOM PAIRING", "second", pairings.second)}
-    {sameWinner && <div className="bout-outcome"><Flag size={13}/> Both opening duels won. {teamById(record.first.teamId)?.name} advances 2–0.</div>}
+    {sameWinner && <div className="bout-outcome"><Flag size={13}/> {tr(language,"Both opening duels won.")} {teamById(record.first.teamId)?.name} {tr(language,"advances 2–0.")}</div>}
     {split && <>
-      <div className="deciding-divider"><span>THE DECIDING DUEL</span></div>
+      <div className="deciding-divider"><span>{tr(language,"THE DECIDING DUEL")}</span></div>
       {duel("WINNERS OF DUELS I & II", "decider", decidingContestants)}
-      {record.decider && <div className="bout-outcome"><Flag size={13}/> {teamById(record.decider.teamId)?.name} advances 2–1.</div>}
+      {record.decider && <div className="bout-outcome"><Flag size={13}/> {teamById(record.decider.teamId)?.name} {tr(language,"advances 2–1.")}</div>}
     </>}
   </div>;
 }
