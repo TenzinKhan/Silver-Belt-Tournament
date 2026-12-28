@@ -1059,7 +1059,6 @@ function App() {
 
     {view === "bracket" && <main className="page-wrap bracket-page">
       <PageHeading language={language} icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Up to eight companies are drawn into the bracket. An unfilled opponent place is a bye: the company advances automatically, without a duel victory or defeat being recorded. Each encounter between two companies has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. A first team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
-      {!hasDraw && <div className="empty-draw"><Shuffle size={32}/><h3>{tr(language,"The lists await their draw")}</h3><p>{tr(language,"The steward may enter between one and eight companies, each with two named fighters. Empty opponent places are awarded as byes; coats of arms may be added later.")}</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div>}
       {hasDraw && championId && <div className="champion-banner"><Trophy/><div><small>{tr(language,state.teams.length === 1 ? "CHAMPION BY DEFAULT" : "CHAMPION OF THE SILVER BELT")}</small><strong>{teamById(championId)?.name}</strong></div></div>}
       <Bracket state={state} teamById={teamById} language={language}/>
     </main>}
