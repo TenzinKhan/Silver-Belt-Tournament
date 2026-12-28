@@ -1222,7 +1222,7 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   border-color:#b89764;
   background:#382c20;
 }
-.language-current>span:first-child{font-size:16px;line-height:1}
+.language-current .language-flag-svg{display:block;width:24px;height:16px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .language-current b{font:700 9px Inter,sans-serif;letter-spacing:1px}
 .language-chevron{color:#c6a575;font-size:13px;line-height:1}
 .language-menu{
@@ -1250,7 +1250,7 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
 }
 .language-option:hover,
 .language-option.selected{background:#403326;color:#f2e7d5}
-.language-option .language-flag{font-size:17px;line-height:1}
+.language-option .language-flag-svg{display:block;width:24px;height:16px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .language-option b{
   color:#c7a777;
   font:700 9px Inter,sans-serif;
@@ -1273,7 +1273,7 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
 }
 @media(max-width:500px){
   .language-current{min-height:33px;padding:6px 7px}
-  .language-current>span:first-child{font-size:15px}
+  .language-current .language-flag-svg{width:22px;height:15px}
   .language-current b{font-size:8px}
 }
 

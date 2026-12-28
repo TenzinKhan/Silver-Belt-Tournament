@@ -6,11 +6,43 @@ import "./styles.css";
 const TOURNAMENT_ROW_ID = "00000000-0000-4000-8000-000000000001";
 
 const LANGUAGE_OPTIONS = [
-  { id: "en", code: "ENG", flag: "🇬🇧", label: "English" },
-  { id: "ru", code: "RUS", flag: "🇷🇺", label: "Русский" },
-  { id: "fr", code: "FRA", flag: "🇫🇷", label: "Français" },
-  { id: "es", code: "ESP", flag: "🇪🇸", label: "Español" }
+  { id: "en", code: "ENG", label: "English" },
+  { id: "ru", code: "RUS", label: "Русский" },
+  { id: "fr", code: "FRA", label: "Français" },
+  { id: "es", code: "ESP", label: "Español" }
 ];
+
+function LanguageFlag({ language }) {
+  const common = { className: "language-flag-svg", viewBox: "0 0 30 20", role: "img", "aria-label": ({ en: "United Kingdom flag", fr: "French flag", ru: "Russian flag", es: "Spanish flag" })[language] || "Language flag" };
+  return <svg {...common}>
+    {language === "en" && <>
+      <rect width="30" height="20" fill="#012169"/>
+      <path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" strokeWidth="5.5"/>
+      <path d="M0 0 L30 20 M30 0 L0 20" stroke="#C8102E" strokeWidth="2.3"/>
+      <path d="M15 0 V20 M0 10 H30" stroke="#fff" strokeWidth="8"/>
+      <path d="M15 0 V20 M0 10 H30" stroke="#C8102E" strokeWidth="4.3"/>
+    </>}
+    {language === "fr" && <>
+      <rect width="10" height="20" fill="#002395"/>
+      <rect x="10" width="10" height="20" fill="#fff"/>
+      <rect x="20" width="10" height="20" fill="#ED2939"/>
+    </>}
+    {language === "ru" && <>
+      <rect width="30" height="6.67" fill="#fff"/>
+      <rect y="6.67" width="30" height="6.66" fill="#0039A6"/>
+      <rect y="13.33" width="30" height="6.67" fill="#D52B1E"/>
+    </>}
+    {language === "es" && <>
+      <rect width="30" height="5" fill="#AA151B"/>
+      <rect y="5" width="30" height="10" fill="#F1BF00"/>
+      <rect y="15" width="30" height="5" fill="#AA151B"/>
+      <path d="M9.3 6.5 H12.8 V12.4 L11.05 14 L9.3 12.4 Z" fill="#AA151B" stroke="#8C1D22" strokeWidth=".35"/>
+      <path d="M10 7.3 H12.1 V10.9 H10 Z" fill="#F1BF00"/>
+      <path d="M10.45 8 H11.65 M10.45 9 M10.45 10" stroke="#AA151B" strokeWidth=".45"/>
+    </>}
+    <rect x=".35" y=".35" width="29.3" height="19.3" rx="1.15" fill="none" stroke="#d7c7ad" strokeWidth=".7"/>
+  </svg>;
+}
 
 const TRANSLATIONS = {
   fr: {
@@ -866,13 +898,13 @@ function App() {
       </nav>
       <div className="language-switcher">
         <button type="button" className="language-current" aria-label="Change language" aria-expanded={languageMenuOpen} onClick={() => setLanguageMenuOpen(open => !open)}>
-          <span>{(LANGUAGE_OPTIONS.find(option => option.id === language) || LANGUAGE_OPTIONS[0]).flag}</span>
+          <LanguageFlag language={language}/>
           <b>{(LANGUAGE_OPTIONS.find(option => option.id === language) || LANGUAGE_OPTIONS[0]).code}</b>
           <span className="language-chevron">⌄</span>
         </button>
         {languageMenuOpen && <div className="language-menu">
           {LANGUAGE_OPTIONS.map(option => <button type="button" key={option.id} className={language === option.id ? "language-option selected" : "language-option"} onClick={() => { setLanguage(option.id); setLanguageMenuOpen(false); }}>
-            <span className="language-flag">{option.flag}</span><b>{option.code}</b><small>{option.label}</small>
+            <LanguageFlag language={option.id}/><b>{option.code}</b><small>{option.label}</small>
           </button>)}
         </div>}
       </div>
