@@ -1333,3 +1333,47 @@ footer small{font-size:9px;color:#a9977d;letter-spacing:.4px}
   .prize-presentation>p{font-size:15px}
   .prize-detail{padding:10px 0}
 }
+
+
+/* Eight-company register: empty entries reserve places without creating fake teams */
+.empty-company-card{
+  border-style:dashed;
+  border-color:#b9a98e;
+  background:linear-gradient(180deg,#e7dece 0%,#ded3c1 100%);
+}
+.empty-company-card h3{
+  min-height:30px;
+  margin:12px 0 10px;
+  color:#8e795b;
+  font:500 21px 'Cormorant Garamond',serif;
+  font-style:italic;
+}
+.empty-fighter-portrait{color:#8d795c}
+.empty-fighter-crest{
+  border-style:dashed;
+  border-color:#c3b292;
+  background:rgba(246,240,230,.58);
+  color:#ae9873;
+}
+.empty-fighter-portrait>span{
+  color:#8d795c;
+  font:700 8px Inter,sans-serif;
+  letter-spacing:1.15px;
+}
+.empty-fighter-portrait>small{
+  max-width:110px;
+  color:#a18d6d;
+  font:italic 10px/1.2 'Cormorant Garamond',serif;
+  text-align:center;
+}
+.fighter-house{
+  display:block;
+  max-width:100%;
+  color:#9a805d;
+  font:700 7px/1.35 Inter,sans-serif;
+  letter-spacing:.65px;
+  text-align:center;
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+}
+.house-name-field{margin-top:-2px!important}

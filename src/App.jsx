@@ -22,14 +22,14 @@ const TRANSLATIONS = {
     "Eight companies. Sixteen competitors. One champion.":"Huit compagnies. Seize combattants. Un champion.",
     "A contest of skill and honour, conducted in the lists under the rules of the tournament.":"Une épreuve d'adresse et d'honneur, disputée dans les lices selon les règles du tournoi.",
     "Enter the tournament":"Entrer dans le tournoi",
-    "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400":"LES LICES DU TOURNOI · STYLE HISTORIQUE, VERS 1400",
+    "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500":"LES LICES DU TOURNOI · STYLE HISTORIQUE, VERS 1500",
     "THE CHAMPIONSHIP":"LE TOURNOI",
     "A trial in the lists":"L'épreuve des lices",
     "Each company fields two fighters. A random pairing draw decides which opponents meet in the two opening duels. If the score is level at 1–1, the two opening-duel winners meet in a deciding fight. The company whose fighter wins that duel advances.":"Chaque compagnie engage deux combattants. Un tirage au sort détermine les adversaires des deux premiers duels. En cas d'égalité 1–1, les deux vainqueurs s'affrontent dans un duel décisif. La compagnie du vainqueur poursuit le tournoi.",
     "COMPANIES":"COMPAGNIES","COMPETITORS":"COMBATTANTS","DEFEATS TO ELIMINATION":"DÉFAITES AVANT ÉLIMINATION",
     "View the draw":"Voir le tirage","See the published matches":"Voir les rencontres publiées","The first draw has not yet been made":"Le premier tirage n'a pas encore eu lieu",
     "Meet the companies":"Découvrir les compagnies","Names and the individual arms of all sixteen fighters":"Noms et armoiries des seize combattants",
-    "THE COMPANIES":"LES COMPAGNIES","Companies entered":"Compagnies inscrites","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Chaque compagnie engage deux combattants. Chacun porte ses propres armoiries.",
+    "THE COMPANIES":"LES COMPAGNIES","Companies entered":"Compagnies inscrites","Each company fields two fighters. Each fighter bears the arms of their own House; the pair need not share a House.":"Chaque compagnie engage deux combattants. Chacun porte les armoiries de sa propre Maison ; ils ne sont pas tenus d'appartenir à la même Maison.","Awaiting company entry":"En attente d’inscription","FIGHTER’S HOUSE":"MAISON DU COMBATTANT","Name of House":"Nom de la Maison","HOUSE OF":"MAISON DE","House and arms awaiting":"Maison et armoiries en attente",
     "THE TOURNAMENT CHARTER":"LA CHARTE DU TOURNOI","The Laws of the Arena":"Les Lois de l'Arène","Let every Company and champion heed these articles, by which each contest shall be governed.":"Que chaque compagnie et chaque champion prennent connaissance de ces articles, qui régissent toutes les rencontres.",
     "The Making of a Company":"La Formation d'une Compagnie",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Deux combattants uniront leurs forces et prendront part au tournoi sous le nom d'une seule compagnie. Qu'ils viennent de la même Maison ou de Maisons différentes importe peu ; une fois inscrits, ils combattront sous la même bannière, partageant victoire comme défaite.",
@@ -104,7 +104,7 @@ const TRANSLATIONS = {
     "Both opening duels won.":"A remporté les deux premiers duels.","advances 2–0.":"se qualifie sur le score de 2–0.","advances 2–1.":"se qualifie sur le score de 2–1.",
     "Awaiting preceding match results":"En attente des résultats des rencontres précédentes",
     "Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.":"Seule votre session de Connétable peut modifier le tournoi. Tous les autres visiteurs voient le même tableau et les mêmes résultats ; les mises à jour sont transmises en direct lorsque la page reste ouverte.",
-    "A tournament record in a historical manner · c. 1400":"Registre du tournoi dans un style historique · vers 1400",
+    "A tournament record in a historical manner · c. 1500":"Registre du tournoi dans un style historique · vers 1500",
     "COMPANY":"COMPAGNIE"
   },
   ru: {
@@ -116,14 +116,14 @@ const TRANSLATIONS = {
     "Eight companies. Sixteen competitors. One champion.":"Восемь команд. Шестнадцать бойцов. Один чемпион.",
     "A contest of skill and honour, conducted in the lists under the rules of the tournament.":"Состязание мастерства и чести на ристалище по законам турнира.",
     "Enter the tournament":"Войти в турнир",
-    "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400":"ТУРНИРНОЕ РИСТАЛИЩЕ · ИСТОРИЧЕСКИЙ СТИЛЬ, ОК. 1400 Г.",
+    "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500":"ТУРНИРНОЕ РИСТАЛИЩЕ · ИСТОРИЧЕСКИЙ СТИЛЬ, ОК. 1500 Г.",
     "THE CHAMPIONSHIP":"ТУРНИР",
     "A trial in the lists":"Испытание на ристалище",
     "Each company fields two fighters. A random pairing draw decides which opponents meet in the two opening duels. If the score is level at 1–1, the two opening-duel winners meet in a deciding fight. The company whose fighter wins that duel advances.":"Каждая команда выставляет двух бойцов. Случайная жеребьёвка определяет пары соперников в двух первых поединках. При счёте 1–1 победители первых поединков встречаются в решающем бою. Команда победителя проходит дальше.",
     "COMPANIES":"КОМАНДЫ","COMPETITORS":"УЧАСТНИКИ","DEFEATS TO ELIMINATION":"ПОРАЖЕНИЯ ДО ВЫЛЕТА",
     "View the draw":"Посмотреть жеребьёвку","See the published matches":"Посмотреть опубликованные матчи","The first draw has not yet been made":"Первая жеребьёвка ещё не проведена",
     "Meet the companies":"Участники турнира","Names and the individual arms of all sixteen fighters":"Имена и гербы всех шестнадцати бойцов",
-    "THE COMPANIES":"КОМАНДЫ","Companies entered":"Заявленные команды","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Каждая команда выставляет двух бойцов. У каждого бойца есть собственный герб.",
+    "THE COMPANIES":"КОМАНДЫ","Companies entered":"Заявленные команды","Each company fields two fighters. Each fighter bears the arms of their own House; the pair need not share a House.":"Каждая команда выставляет двух бойцов. Каждый носит герб своего Дома; они не обязаны принадлежать к одному Дому.","Awaiting company entry":"Ожидание регистрации команды","FIGHTER’S HOUSE":"ДОМ БОЙЦА","Name of House":"Название Дома","HOUSE OF":"ДОМ","House and arms awaiting":"Герб и Дом ожидают регистрации",
     "THE TOURNAMENT CHARTER":"УСТАВ ТУРНИРА","The Laws of the Arena":"Законы арены","Let every Company and champion heed these articles, by which each contest shall be governed.":"Пусть каждая команда и каждый чемпион внемлют этим статьям, по которым проводятся все состязания.",
     "The Making of a Company":"Создание команды",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Два бойца объединят силы и вступят в турнир как одна команда. Неважно, принадлежат ли они к одному Дому или к разным Домам: после регистрации они будут сражаться под общим знаменем, разделяя и победу, и поражение.",
@@ -198,7 +198,7 @@ const TRANSLATIONS = {
     "Both opening duels won.":"Оба первых поединка выиграла команда","advances 2–0.":"проходит дальше со счётом 2–0.","advances 2–1.":"проходит дальше со счётом 2–1.",
     "Awaiting preceding match results":"Ожидание результатов предыдущих матчей",
     "Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.":"Изменять данные турнира может только сессия распорядителя. Остальные видят ту же сетку и результаты; обновления поступают в реальном времени, пока страница открыта.",
-    "A tournament record in a historical manner · c. 1400":"Летопись турнира в историческом стиле · ок. 1400 г."
+    "A tournament record in a historical manner · c. 1500":"Летопись турнира в историческом стиле · ок. 1500 г."
   },
   es: {
     "The Lists":"La Arena","The Draw":"El Sorteo","The Companies":"Las Compañías","The Rules":"Las Reglas","Prize":"Premio",
@@ -209,14 +209,14 @@ const TRANSLATIONS = {
     "Eight companies. Sixteen competitors. One champion.":"Ocho compañías. Dieciséis combatientes. Un campeón.",
     "A contest of skill and honour, conducted in the lists under the rules of the tournament.":"Una prueba de destreza y honor, celebrada en la liza conforme a las leyes del torneo.",
     "Enter the tournament":"Entrar en el torneo",
-    "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400":"LA LIZA DEL TORNEO · ESTILO HISTÓRICO, CA. 1400",
+    "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500":"LA LIZA DEL TORNEO · ESTILO HISTÓRICO, CA. 1500",
     "THE CHAMPIONSHIP":"EL TORNEO",
     "A trial in the lists":"Una prueba en la liza",
     "Each company fields two fighters. A random pairing draw decides which opponents meet in the two opening duels. If the score is level at 1–1, the two opening-duel winners meet in a deciding fight. The company whose fighter wins that duel advances.":"Cada compañía presenta a dos combatientes. Un sorteo aleatorio determina los adversarios de los dos primeros duelos. Si el marcador queda 1–1, los dos vencedores se enfrentan en un combate decisivo. La compañía cuyo luchador gane ese duelo avanza.",
     "COMPANIES":"COMPAÑÍAS","COMPETITORS":"COMPETIDORES","DEFEATS TO ELIMINATION":"DERROTAS PARA QUEDAR ELIMINADO",
     "View the draw":"Ver el sorteo","See the published matches":"Ver los enfrentamientos publicados","The first draw has not yet been made":"Todavía no se ha celebrado el primer sorteo",
     "Meet the companies":"Conocer las compañías","Names and the individual arms of all sixteen fighters":"Nombres y escudos individuales de los dieciséis combatientes",
-    "THE COMPANIES":"LAS COMPAÑÍAS","Companies entered":"Compañías inscritas","Each company fields two fighters. Each fighter bears an individual coat of arms.":"Cada compañía presenta a dos combatientes. Cada combatiente porta su propio escudo.",
+    "THE COMPANIES":"LAS COMPAÑÍAS","Companies entered":"Compañías inscritas","Each company fields two fighters. Each fighter bears the arms of their own House; the pair need not share a House.":"Cada compañía presenta a dos combatientes. Cada uno porta las armas de su propia Casa; no tienen que pertenecer a la misma Casa.","Awaiting company entry":"Compañía pendiente de inscripción","FIGHTER’S HOUSE":"CASA DEL COMBATIENTE","Name of House":"Nombre de la Casa","HOUSE OF":"CASA DE","House and arms awaiting":"Casa y escudo pendientes de inscripción",
     "THE TOURNAMENT CHARTER":"LA CARTA DEL TORNEO","The Laws of the Arena":"Las Leyes de la Arena","Let every Company and champion heed these articles, by which each contest shall be governed.":"Que cada compañía y cada campeón atiendan estos artículos, por los que se regirá cada contienda.",
     "The Making of a Company":"La Formación de una Compañía",
     "Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.":"Dos combatientes unirán sus fuerzas y participarán en el torneo como una sola compañía. Poco importa que procedan de la misma Casa o de Casas distintas; una vez inscritos, lucharán bajo el estandarte de su compañía, compartiendo tanto la victoria como la derrota.",
@@ -291,7 +291,7 @@ const TRANSLATIONS = {
     "Both opening duels won.":"Ganó los dos primeros duelos.","advances 2–0.":"avanza con un resultado de 2–0.","advances 2–1.":"avanza con un resultado de 2–1.",
     "Awaiting preceding match results":"A la espera de los resultados de los enfrentamientos anteriores",
     "Only your Steward session can write to the tournament. Everyone else can view the same bracket and results; updates are delivered live while the page is open.":"Solo tu sesión de Maestre puede modificar el torneo. Los demás visitantes pueden ver el mismo cuadro y los mismos resultados; las actualizaciones se muestran en directo mientras la página esté abierta.",
-    "A tournament record in a historical manner · c. 1400":"Crónica del torneo en estilo histórico · ca. 1400"
+    "A tournament record in a historical manner · c. 1500":"Crónica del torneo en estilo histórico · ca. 1500"
   }
 };
 
@@ -300,7 +300,7 @@ function tr(language, source) {
 }
 
 function makeBlankPlayer(name) {
-  return { name: name || "", crest: "" };
+  return { name: name || "", crest: "", house: "" };
 }
 
 const SECTIONS = [
@@ -807,7 +807,7 @@ function App() {
           <p className="hero-copy">{tr(language,"A contest of skill and honour, conducted in the lists under the rules of the tournament.")}</p>
           <button className="primary-button" onClick={() => setView(hasDraw ? "bracket" : "houses")}>{tr(language,"Enter the tournament")} <ChevronRight size={16}/></button>
         </div>
-        <div className="hero-caption">{tr(language,"THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1400")}</div>
+        <div className="hero-caption">{tr(language,"THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500")}</div>
       </section>
       <section className="intro-grid">
         <div><span className="section-kicker">{tr(language,"THE CHAMPIONSHIP")}</span><h2>{tr(language,"A trial in the lists")}</h2><p>{tr(language,"Each company fields two fighters. A random pairing draw decides which opponents meet in the two opening duels. If the score is level at 1–1, the two opening-duel winners meet in a deciding fight. The company whose fighter wins that duel advances.")}</p></div>
@@ -820,8 +820,8 @@ function App() {
     </main>}
 
     {view === "houses" && <main className="page-wrap">
-      <PageHeading language={language} icon={<Shield/>} kicker="THE COMPANIES" title="Companies entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
-      <div className="house-grid">{teams.map((team, index) => <HouseCard key={team.id} team={team} index={index} language={language}/>)}</div>
+      <PageHeading language={language} icon={<Shield/>} kicker="THE COMPANIES" title="Companies entered" text="Each company fields two fighters. Each fighter bears the arms of their own House; the pair need not share a House."/>
+      <div className="house-grid">{Array.from({ length: 8 }, (_, index) => teams[index] ? <HouseCard key={teams[index].id} team={teams[index]} index={index} language={language}/> : <EmptyCompanyCard key={"empty-company-" + index} index={index} language={language}/>)}</div>
     </main>}
 
     {view === "rules" && <main className="page-wrap rules-page">
@@ -951,7 +951,7 @@ function App() {
 
     {pinOpen && <PinGate language={language} pin={pin} setPin={value => setPin(value.replace(/[^0-9]/g, "").slice(0, 4))} error={pinError} loading={pinLoading} onSubmit={unlockStewardOffice} onClose={() => { setPinOpen(false); setPin(""); setPinError(""); }}/>}
     {adminOpen && adminUnlocked && <AdminPanel language={language} teams={teams} state={state} hasDraw={hasDraw} remoteReady={remoteReady} realtimeStatus={realtimeStatus} onClose={lockStewardOffice} onUpdate={updateTeam} onUpdatePlayer={updatePlayer} onAdd={addTeam} onRemove={removeTeam} onUpload={uploadCrest} onDraw={publishDraw} onReset={resetTournament} onResetAll={resetAll} onRecordBout={recordBoutWinner} teamById={teamById}/>}
-    <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>{tr(language,"A tournament record in a historical manner · c. 1400")}</small></footer>
+    <footer><div className="footer-rule"/><span>THE SILVER BELT TOURNAMENT</span><small>{tr(language,"A tournament record in a historical manner · c. 1500")}</small></footer>
   </div>;
 }
 
@@ -982,7 +982,28 @@ function FighterPortrait({ player, compact = false, language = "en" }) {
       {player?.crest ? <img src={player.crest} alt={(player.name || tr(language,"Fighter")) + " · " + tr(language,"coat of arms")}/> : <Shield size={compact ? 14 : 31} strokeWidth={1}/>}
     </div>
     <span>{player?.name || tr(language,"Unnamed fighter")}</span>
+    {typeof player?.house === "string" && player.house.trim() && <small className="fighter-house">{tr(language,"HOUSE OF")} {player.house.trim()}</small>}
   </div>;
+}
+
+function EmptyFighterPortrait({ fighterIndex, language = "en" }) {
+  return <div className="fighter-portrait empty-fighter-portrait">
+    <div className="fighter-crest empty-fighter-crest"><Shield size={29} strokeWidth={1}/></div>
+    <span>{tr(language,"FIGHTER")} {fighterIndex + 1}</span>
+    <small>{tr(language,"House and arms awaiting")}</small>
+  </div>;
+}
+
+function EmptyCompanyCard({ index, language = "en" }) {
+  return <article className="house-card empty-company-card">
+    <div className="house-number">{tr(language,"COMPANY")} {String(index + 1).padStart(2, "0")}</div>
+    <h3>{tr(language,"Awaiting company entry")}</h3>
+    <div className="house-rule"/>
+    <div className="house-fighters">
+      <EmptyFighterPortrait fighterIndex={0} language={language}/>
+      <EmptyFighterPortrait fighterIndex={1} language={language}/>
+    </div>
+  </article>;
 }
 
 function HouseCard({ team, index, language = "en" }) {
@@ -1230,6 +1251,7 @@ function AdminPanel({ teams, state, hasDraw, remoteReady, realtimeStatus, onClos
               : <div className="fighter-portrait-empty"><Shield size={34} strokeWidth={1}/><span>{tr(language,"NO ARMS UPLOADED")}</span></div>}
           </div>
           <label className="fighter-name-field"><span>{tr(language,"FIGHTER'S NAME")}</span><input disabled={hasDraw || !remoteReady} value={player.name} onChange={event => onUpdatePlayer(team.id,fighterIndex,{name:event.target.value})} placeholder={tr(language,fighterIndex === 0 ? "First fighter's name" : "Second fighter's name")}/></label>
+          <label className="fighter-name-field house-name-field"><span>{tr(language,"FIGHTER’S HOUSE")}</span><input disabled={hasDraw || !remoteReady} value={player.house || ""} onChange={event => onUpdatePlayer(team.id,fighterIndex,{house:event.target.value})} placeholder={tr(language,"Name of House")}/></label>
           <label className={"fighter-upload-button" + (player.crest ? " has-image" : "") + (hasDraw || !remoteReady ? " is-disabled" : "")}>
             <Upload size={14}/><span>{tr(language,player.crest ? "Change coat of arms" : "Choose coat of arms")}</span>
             <input disabled={hasDraw || !remoteReady} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => onUpload(team.id,fighterIndex,event.target.files?.[0])}/>
