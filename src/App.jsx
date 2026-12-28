@@ -472,6 +472,7 @@ function App() {
         <button className={view === "home" ? "nav-link active" : "nav-link"} onClick={() => setView("home")}>The Lists</button>
         <button className={view === "bracket" ? "nav-link active" : "nav-link"} onClick={() => setView("bracket")}>The Draw</button>
         <button className={view === "houses" ? "nav-link active" : "nav-link"} onClick={() => setView("houses")}>The Companies</button>
+        <button className={view === "rules" ? "nav-link active" : "nav-link"} onClick={() => setView("rules")}>The Rules</button>
       </nav>
       <span className={"live-indicator " + realtimeStatus}><i/>{realtimeStatus === "live" ? "LIVE" : realtimeStatus === "saving" ? "SAVING" : realtimeStatus === "save-error" ? "SYNC ERROR" : realtimeStatus === "setup-needed" ? "SETUP NEEDED" : realtimeStatus === "offline" ? "OFFLINE" : "CONNECTING"}</span>
       <button className="steward-button" onClick={openStewardOffice}><Settings size={15}/> Steward's office</button>
@@ -501,6 +502,73 @@ function App() {
     {view === "houses" && <main className="page-wrap">
       <PageHeading icon={<Shield/>} kicker="THE COMPANIES" title="Houses entered" text="Each company fields two fighters. Each fighter bears an individual coat of arms."/>
       <div className="house-grid">{teams.map((team, index) => <HouseCard key={team.id} team={team} index={index}/>)}</div>
+    </main>}
+
+    {view === "rules" && <main className="page-wrap rules-page">
+      <PageHeading icon={<ScrollText/>} kicker="THE TOURNAMENT CHARTER" title="The Laws of the Arena" text="Let every Company and champion heed these articles, by which each contest shall be governed."/>
+      <section className="law-list">
+        <article className="law-article">
+          <div className="law-number">I</div>
+          <div className="law-content">
+            <h2>The Honour of the Company</h2>
+            <p>Each Company shall entrust its honour to two chosen champions. Their courage and skill shall be tested in the lists, where victory belongs to those who prove themselves in single combat.</p>
+            <p className="law-mechanics">(Each Company consists of two fighters. Every encounter is contested through individual duels.)</p>
+          </div>
+        </article>
+
+        <article className="law-article">
+          <div className="law-number">II</div>
+          <div className="law-content">
+            <h2>The Drawing of Opponents</h2>
+            <p>When two Companies are called to the arena, the names of their champions shall be drawn by lot. Thus shall the adversaries of the first encounter be determined, without favour to either house.</p>
+            <p className="law-mechanics">(The two individual pairings are selected randomly before the encounter and remain unchanged throughout it.)</p>
+          </div>
+        </article>
+
+        <article className="law-article">
+          <div className="law-number">III</div>
+          <div className="law-content">
+            <h2>The Measure of a Victory</h2>
+            <p>Let no herald proclaim a victor whilst both champions remain standing. The first whose strength is wholly spent shall be declared defeated, and his adversary shall receive the honour of victory. Such a defeat shall carry no stain of dishonour upon the fallen.</p>
+            <p className="law-mechanics">(The first fighter whose life bar reaches 0% loses the duel. The opponent is declared the winner. Reaching 0% represents a knockout, not the death of the character.)</p>
+            <p>Should the two Companies each claim one victory, their surviving champions shall return to the field. This final contest shall settle which house may proceed.</p>
+            <p className="law-mechanics">(The first two duels produce a score of either 2–0 or 1–1. In the latter case, their two winners face one another in a deciding duel. Its victor secures advancement for their Company, 2–1.)</p>
+          </div>
+        </article>
+
+        <article className="law-article">
+          <div className="law-number">IV</div>
+          <div className="law-content">
+            <h2>The Moment of Stilled Blades</h2>
+            <p>There may be moments when the contest is stayed by a sudden blow, leaving a champion dazed and unable to defend himself. In such a moment, let patience prevail over haste. Neither side shall resume the assault until the enchantment of the blow has passed and both champions may once more meet as equals.</p>
+            <p className="law-mechanics">(When the stunned effect occurs, both fighters must wait until it has completely worn off before continuing the same duel. Combat then resumes until one fighter reaches 0%.)</p>
+          </div>
+        </article>
+
+        <article className="law-article">
+          <div className="law-number">V</div>
+          <div className="law-content">
+            <h2>The Price of Defeat</h2>
+            <p>Fortune may turn against even the worthiest of houses. A Company overcome in the upper course shall not yet abandon its hopes, but descend to the lower course, where one final opportunity for glory remains. Yet should defeat find it there once more, its banner shall be withdrawn and its tournament ended.</p>
+            <p className="law-mechanics">(The tournament follows double elimination. A first loss sends a Company from the Winners Bracket to the Losers Bracket. A second loss eliminates it.)</p>
+          </div>
+        </article>
+
+        <article className="law-article">
+          <div className="law-number">VI</div>
+          <div className="law-content">
+            <h2>The Last Claim to Glory</h2>
+            <p>The Company that survives the Winners Bracket shall reach the final encounter without having suffered defeat. Its opposing house shall arrive from the Losers Bracket, carrying one defeat already upon its record.</p>
+            <p>Should the latter prevail in the first final encounter, the contest shall be summoned anew. Neither house shall then possess an advantage of remaining undefeated, and the final meeting shall decide the champion beyond dispute.</p>
+            <p className="law-mechanics">(If the Winners Bracket finalist wins the first Grand Final, it becomes champion. If the Losers Bracket finalist wins, a second Grand Final is played. Both Companies then have one defeat, and the winner of the second encounter is crowned champion.)</p>
+          </div>
+        </article>
+      </section>
+      <div className="rules-closing">
+        <span/>
+        <p>Thus are the laws proclaimed. Let each champion enter the lists in honour.</p>
+        <span/>
+      </div>
     </main>}
 
     {view === "bracket" && <main className="page-wrap bracket-page">
