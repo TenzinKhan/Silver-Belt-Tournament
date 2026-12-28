@@ -825,71 +825,71 @@ function App() {
         <article className="law-article">
           <div className="law-number">I</div>
           <div className="law-content">
-            <h2>The Making of a Company</h2>
-            <p>Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.</p>
-            <p className="law-mechanics">(A Company is a team of two fighters. Its members do not need to belong to the same House.)</p>
+            <h2>{tr(language,"The Making of a Company")}</h2>
+            <p>{tr(language,"Two fighters shall join their strength and enter the tournament as one Company. Whether they hail from the same House or from different Houses matters not; once entered, they shall stand together beneath the banner of their Company, sharing both victory and defeat.")}</p>
+            <p className="law-mechanics">{tr(language,"(A Company is a team of two fighters. Its members do not need to belong to the same House.)")}</p>
           </div>
         </article>
 
         <article className="law-article">
           <div className="law-number">II</div>
           <div className="law-content">
-            <h2>The Drawing of Opponents</h2>
-            <p>When two Companies are called to the arena, the names of their champions shall be drawn by lot. Thus shall the adversaries of the first encounter be determined, without favour to either house.</p>
-            <p className="law-mechanics">(The two individual pairings are selected randomly before the encounter and remain unchanged throughout it.)</p>
+            <h2>{tr(language,"The Drawing of Opponents")}</h2>
+            <p>{tr(language,"When two Companies are called to the arena, the names of their champions shall be drawn by lot. Thus shall the adversaries of the first encounter be determined, without favour to either house.")}</p>
+            <p className="law-mechanics">{tr(language,"(The two individual pairings are selected randomly before the encounter and remain unchanged throughout it.)")}</p>
           </div>
         </article>
 
         <article className="law-article">
           <div className="law-number">III</div>
           <div className="law-content">
-            <h2>The Measure of a Victory</h2>
-            <p>Let no herald proclaim a victor whilst both champions remain standing. The first whose strength is wholly spent shall be declared defeated, and his adversary shall receive the honour of victory. Such a defeat shall carry no stain of dishonour upon the fallen.</p>
-            <p className="law-mechanics">(The first fighter whose life bar reaches 0% loses the duel. The opponent is declared the winner.)</p>
-            <p>Should the two Companies each claim one victory, their surviving champions shall return to the field. This final contest shall settle which house may proceed.</p>
-            <p className="law-mechanics">(The first two duels produce a score of either 2–0 or 1–1. In the latter case, their two winners face one another in a deciding duel. Its victor secures advancement for their Company, 2–1.)</p>
+            <h2>{tr(language,"The Measure of a Victory")}</h2>
+            <p>{tr(language,"Let no herald proclaim a victor whilst both champions remain standing. The first whose strength is wholly spent shall be declared defeated, and his adversary shall receive the honour of victory. Such a defeat shall carry no stain of dishonour upon the fallen.")}</p>
+            <p className="law-mechanics">{tr(language,"(The first fighter whose life bar reaches 0% loses the duel. The opponent is declared the winner.)")}</p>
+            <p>{tr(language,"Should the two Companies each claim one victory, their surviving champions shall return to the field. This final contest shall settle which house may proceed.")}</p>
+            <p className="law-mechanics">{tr(language,"(The first two duels produce a score of either 2–0 or 1–1. In the latter case, their two winners face one another in a deciding duel. Its victor secures advancement for their Company, 2–1.)")}</p>
           </div>
         </article>
 
         <article className="law-article">
           <div className="law-number">IV</div>
           <div className="law-content">
-            <h2>When the Lists Are Stayed</h2>
-            <p>Should the contest be halted before either champion is brought to the end of his strength, let no victory be claimed and no shame be laid upon either fighter. The Marshal shall call a pause, that the cause may be examined and all faulty equipment made sound: a damaged blade replaced, a loosened strap secured, armour adjusted, and every other necessary repair attended. When both champions are ready, the same duel shall resume, and the matter shall remain undecided until one fighter is brought to defeat.</p>
-            <p className="law-mechanics">(If the duel stops in game before either life bar reaches 0%, no result is recorded. Treat the interruption as an equipment or setup issue: inspect, repair or adjust what is needed, then resume the same duel. The duel ends only when one fighter's life bar reaches 0%.)</p>
+            <h2>{tr(language,"When the Lists Are Stayed")}</h2>
+            <p>{tr(language,"Should the contest be halted before either champion is brought to the end of his strength, let no victory be claimed and no shame be laid upon either fighter. The Marshal shall call a pause, that the cause may be examined and all faulty equipment made sound: a damaged blade replaced, a loosened strap secured, armour adjusted, and every other necessary repair attended. When both champions are ready, the same duel shall resume, and the matter shall remain undecided until one fighter is brought to defeat.")}</p>
+            <p className="law-mechanics">{tr(language,"(If the duel stops in game before either life bar reaches 0%, no result is recorded. Treat the interruption as an equipment or setup issue: inspect, repair or adjust what is needed, then resume the same duel. The duel ends only when one fighter's life bar reaches 0%.)")}</p>
           </div>
         </article>
 
         <article className="law-article">
           <div className="law-number">V</div>
           <div className="law-content">
-            <h2>The Price of Defeat</h2>
-            <p>Fortune may turn against even the worthiest of houses. A Company overcome in the upper course shall not yet abandon its hopes, but descend to the lower course, where one final opportunity for glory remains. Yet should defeat find it there once more, its banner shall be withdrawn and its tournament ended.</p>
-            <p className="law-mechanics">(The tournament follows double elimination. A first loss sends a Company from the Winners Bracket to the Losers Bracket. A second loss eliminates it.)</p>
+            <h2>{tr(language,"The Price of Defeat")}</h2>
+            <p>{tr(language,"Fortune may turn against even the worthiest of houses. A Company overcome in the upper course shall not yet abandon its hopes, but descend to the lower course, where one final opportunity for glory remains. Yet should defeat find it there once more, its banner shall be withdrawn and its tournament ended.")}</p>
+            <p className="law-mechanics">{tr(language,"(The tournament follows double elimination. A first loss sends a Company from the Winners Bracket to the Losers Bracket. A second loss eliminates it.)")}</p>
           </div>
         </article>
 
         <article className="law-article">
           <div className="law-number">VI</div>
           <div className="law-content">
-            <h2>The Last Claim to Glory</h2>
-            <p>The Company that survives the Winners Bracket shall reach the final encounter without having suffered defeat. Its opposing house shall arrive from the Losers Bracket, carrying one defeat already upon its record.</p>
-            <p>Should the latter prevail in the first final encounter, the contest shall be summoned anew. Neither house shall then possess an advantage of remaining undefeated, and the final meeting shall decide the champion beyond dispute.</p>
-            <p className="law-mechanics">(If the Winners Bracket finalist wins the first Grand Final, it becomes champion. If the Losers Bracket finalist wins, a second Grand Final is played. Both Companies then have one defeat, and the winner of the second encounter is crowned champion.)</p>
+            <h2>{tr(language,"The Last Claim to Glory")}</h2>
+            <p>{tr(language,"The Company that survives the Winners Bracket shall reach the final encounter without having suffered defeat. Its opposing house shall arrive from the Losers Bracket, carrying one defeat already upon its record.")}</p>
+            <p>{tr(language,"Should the latter prevail in the first final encounter, the contest shall be summoned anew. Neither house shall then possess an advantage of remaining undefeated, and the final meeting shall decide the champion beyond dispute.")}</p>
+            <p className="law-mechanics">{tr(language,"(If the Winners Bracket finalist wins the first Grand Final, it becomes champion. If the Losers Bracket finalist wins, a second Grand Final is played. Both Companies then have one defeat, and the winner of the second encounter is crowned champion.)")}</p>
           </div>
         </article>
       </section>
       <div className="rules-closing">
         <span/>
-        <p>Thus are the laws proclaimed. Let each champion enter the lists in honour.</p>
+        <p>{tr(language,"Thus are the laws proclaimed. Let each champion enter the lists in honour.")}</p>
         <span/>
       </div>
     </main>}
 
     {view === "bracket" && <main className="page-wrap bracket-page">
       <PageHeading language={language} icon={<Swords/>} kicker="THE COURSE OF THE TOURNAMENT" title="The draw" text="Eight companies are paired by random draw. Each encounter has two randomly assigned individual pairings. If each company wins one duel, the two duel winners meet in a deciding fight. One team defeat sends a company to the lower bracket; a second team defeat eliminates it."/>
-      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>The lists await their draw</h3><p>The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
-        {championId && <div className="champion-banner"><Trophy/><div><small>CHAMPION OF THE SILVER BELT</small><strong>{teamById(championId)?.name}</strong></div></div>}
+      {!hasDraw ? <div className="empty-draw"><Shuffle size={32}/><h3>{tr(language,"The lists await their draw")}</h3><p>{tr(language,"The steward must enter eight companies and sixteen fighter names before the first pairings can be drawn. Coats of arms may be added later.")}</p><button className="primary-button" onClick={() => setAdminOpen(true)}>Open steward's office <ChevronRight size={16}/></button></div> : <>
+        {championId && <div className="champion-banner"><Trophy/><div><small>{tr(language,"CHAMPION OF THE SILVER BELT")}</small><strong>{teamById(championId)?.name}</strong></div></div>}
         <Bracket state={state} teamById={teamById} language={language}/>
       </>}
     </main>}
