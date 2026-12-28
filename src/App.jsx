@@ -906,7 +906,7 @@ function App() {
           <div className="prize-detail-gallery" aria-label="Details of the Silver Belts">
             <div className="prize-detail-card">
               <div className="prize-detail-crop">
-                <img className="prize-detail-image prize-detail-image-plaques" src="/silver-belt-prize-verified.webp" alt={tr(language,"Finely worked silver plates set around the belt")} loading="lazy"/>
+                <img className="prize-detail-image prize-detail-image-plaques" src="/silver-belt-detail-plaques.webp" alt={tr(language,"Finely worked silver plates set around the belt")} loading="lazy"/>
               </div>
               <span>{tr(language,"SILVER PLAQUES")}</span>
             </div>
@@ -918,7 +918,7 @@ function App() {
             </div>
             <div className="prize-detail-card">
               <div className="prize-detail-crop">
-                <img className="prize-detail-image prize-detail-image-leather" src="/silver-belt-prize-verified.webp" alt={tr(language,"Deep red leather band")} loading="lazy"/>
+                <img className="prize-detail-image prize-detail-image-leather" src="/silver-belt-detail-crimson.webp" alt={tr(language,"Deep red leather band")} loading="lazy"/>
               </div>
               <span>{tr(language,"CRIMSON LEATHER")}</span>
             </div>
