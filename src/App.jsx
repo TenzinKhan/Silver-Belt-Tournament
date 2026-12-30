@@ -51,7 +51,7 @@ const TRANSLATIONS = {
     "LIVE":"EN DIRECT","SAVING":"ENREGISTREMENT","SYNC ERROR":"ERREUR DE SYNC","SETUP NEEDED":"CONFIGURATION REQUISE","OFFLINE":"HORS LIGNE","CONNECTING":"CONNEXION",
     "Steward's office":"Bureau du Connétable",
     "A CHAMPIONSHIP OF ARMS":"UN TOURNOI D'ARMES",
-    "Eight companies. Sixteen competitors. One champion.":"Huit compagnies. Seize combattants. Un champion.",
+    "Eight companies. Sixteen competitors. One champion Company.":"Huit compagnies. Seize combattants. Une compagnie championne.",
     "A contest of skill and honour, conducted in the lists under the rules of the tournament.":"Une épreuve d'adresse et d'honneur, disputée dans les lices selon les règles du tournoi.",
     "Enter the tournament":"Entrer dans le tournoi",
     "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500":"LES LICES DU TOURNOI · STYLE HISTORIQUE, VERS 1500",
@@ -149,7 +149,7 @@ const TRANSLATIONS = {
     "LIVE":"В ЭФИРЕ","SAVING":"СОХРАНЕНИЕ","SYNC ERROR":"ОШИБКА СИНХРОНИЗАЦИИ","SETUP NEEDED":"ТРЕБУЕТСЯ НАСТРОЙКА","OFFLINE":"НЕТ СВЯЗИ","CONNECTING":"ПОДКЛЮЧЕНИЕ",
     "Steward's office":"Канцелярия распорядителя",
     "A CHAMPIONSHIP OF ARMS":"СОСТЯЗАНИЕ В ВОИНСКОМ ИСКУССТВЕ",
-    "Eight companies. Sixteen competitors. One champion.":"Восемь команд. Шестнадцать бойцов. Один чемпион.",
+    "Eight companies. Sixteen competitors. One champion Company.":"Восемь команд. Шестнадцать бойцов. Одна команда-чемпион.",
     "A contest of skill and honour, conducted in the lists under the rules of the tournament.":"Состязание мастерства и чести на ристалище по законам турнира.",
     "Enter the tournament":"Войти в турнир",
     "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500":"ТУРНИРНОЕ РИСТАЛИЩЕ · ИСТОРИЧЕСКИЙ СТИЛЬ, ОК. 1500 Г.",
@@ -246,7 +246,7 @@ const TRANSLATIONS = {
     "LIVE":"EN DIRECTO","SAVING":"GUARDANDO","SYNC ERROR":"ERROR DE SINCRONIZACIÓN","SETUP NEEDED":"CONFIGURACIÓN PENDIENTE","OFFLINE":"SIN CONEXIÓN","CONNECTING":"CONECTANDO",
     "Steward's office":"Despacho del Maestre",
     "A CHAMPIONSHIP OF ARMS":"UN TORNEO DE ARMAS",
-    "Eight companies. Sixteen competitors. One champion.":"Ocho compañías. Dieciséis combatientes. Un campeón.",
+    "Eight companies. Sixteen competitors. One champion Company.":"Ocho compañías. Dieciséis combatientes. Una compañía campeona.",
     "A contest of skill and honour, conducted in the lists under the rules of the tournament.":"Una prueba de destreza y honor, celebrada en la liza conforme a las leyes del torneo.",
     "Enter the tournament":"Entrar en el torneo",
     "THE TOURNAMENT LISTS · A HISTORICAL MANNER, C. 1500":"LA LIZA DEL TORNEO · ESTILO HISTÓRICO, CA. 1500",
@@ -917,7 +917,7 @@ function App() {
         <div className="hero-content">
           <div className="eyebrow"><span/> {tr(language,"A CHAMPIONSHIP OF ARMS")} <span/></div>
           <h1><em>The Silver Belt</em><br/>Tournament</h1>
-          <p className="hero-subtitle">{tr(language,"Eight companies. Sixteen competitors. One champion.")}</p>
+          <p className="hero-subtitle">{tr(language,"Eight companies. Sixteen competitors. One champion Company.")}</p>
           <p className="hero-copy">{tr(language,"A contest of skill and honour, conducted in the lists under the rules of the tournament.")}</p>
           <button className="primary-button" onClick={() => setView(hasDraw ? "bracket" : "houses")}>{tr(language,"Enter the tournament")} <ChevronRight size={16}/></button>
         </div>
